@@ -103,8 +103,8 @@
         <translation>输入显示名称</translation>
     </message>
     <message>
-        <source>City names are for reference only. Names for foreign or smaller cities may be inaccurate or fall back to the original or English name. You can edit the display name at any time; changing it does not affect weather lookup.</source>
-        <translation>城市名称仅供参考。国外或较小城市的名称可能不准确，或回退为原文/英文。您可以随时修改显示名称；修改名称不会影响天气查询。</translation>
+        <source>City names are for reference only. Names for places outside the People's Republic of China or smaller cities may be inaccurate or fall back to the original or English name. You can edit the display name at any time; changing it does not affect weather lookup.</source>
+        <translation>城市名称仅供参考。除中华人民共和国全境外或较小城市的名称可能不准确，或回退为原文/英文。您可以随时修改显示名称；修改名称不会影响天气查询。</translation>
     </message>
     <message>
         <source>Coordinates</source>
