@@ -1,5 +1,8 @@
 <RCC>
   <qresource prefix="/org/deepin/ds/weather">
     <file alias="worldcities.bin.z">worldcities.bin.z</file>
+    <file alias="worldmap_offline_en.png">worldmap_offline_en.png</file>
+    <file alias="worldmap_offline_zh_hans.png">worldmap_offline_zh_hans.png</file>
+    <file alias="worldmap_offline_zh_hant.png">worldmap_offline_zh_hant.png</file>
   </qresource>
 </RCC>

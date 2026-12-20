@@ -118,7 +118,9 @@ GEONAMES_CACHE_DIR=/path/to/cache python3 scripts/generate_world_cities.py
   1. 如果设置了 `DS_WEATHER_TILE_URL`，优先使用该模板（支持 `{z}`、`{x}`、`{y}`，可选 `{s}` 子域占位符）；对应署名可用 `DS_WEATHER_TILE_ATTRIBUTION` 覆盖。
   2. Esri ArcGIS Online CDN（World Street Map）：`https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}`
   3. OpenStreetMap 官方瓦片：`https://tile.openstreetmap.org/{z}/{x}/{y}.png`
-- 地图右下角会根据实际使用的瓦片源显示署名；插件按需缓存最近使用的瓦片到内存。地图瓦片需要网络连接，离线时会显示空白底图但仍可手动输入经纬度。
+- 地图右下角会根据实际使用的瓦片源显示署名；插件按需缓存最近使用的瓦片到内存。
+- 内置轻量离线世界底图 `worldmap_offline_{en,zh_hans,zh_hant}.png`（Natural Earth 1:110m 国家边界与国名，public domain），在线瓦片尚未加载、请求失败、或提供方返回占位瓦片（例如部分区域高缩放级别）时作为底图显示。
+- 地图瓦片需要网络连接；如果放大后仍缺少细节或离线，界面提示用户取消地图后直接手动填写经纬度。
 - 如果城市名称缺失当前语言译名，界面会回退到英文/原文名称并提示用户可手动编辑显示名称；修改显示名称不会改变天气查询使用的坐标和 `tag`。
 
 ## 相关入口

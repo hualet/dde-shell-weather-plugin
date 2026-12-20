@@ -324,8 +324,8 @@ Updated: %4</source>
         <translation>選擇經緯度</translation>
     </message>
     <message>
-        <source>Scroll to zoom, drag to pan, click to select a location.</source>
-        <translation>滾輪縮放，拖曳平移，單擊選擇位置。</translation>
+        <source>Scroll to zoom, drag to pan, click to select a location. If the map has no detail when zoomed in, cancel and enter latitude and longitude manually.</source>
+        <translation>滾輪縮放，拖曳平移，單擊選擇位置。若放大後地圖沒有細節，可取消退出並手動填寫經緯度。</translation>
     </message>
     <message>
         <source>Zoom out</source>

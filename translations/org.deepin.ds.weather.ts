@@ -324,8 +324,8 @@ Updated: %4</translation>
         <translation>Select coordinates</translation>
     </message>
     <message>
-        <source>Scroll to zoom, drag to pan, click to select a location.</source>
-        <translation>Scroll to zoom, drag to pan, click to select a location.</translation>
+        <source>Scroll to zoom, drag to pan, click to select a location. If the map has no detail when zoomed in, cancel and enter latitude and longitude manually.</source>
+        <translation>Scroll to zoom, drag to pan, click to select a location. If the map has no detail when zoomed in, cancel and enter latitude and longitude manually.</translation>
     </message>
     <message>
         <source>Zoom out</source>

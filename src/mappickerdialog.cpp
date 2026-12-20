@@ -48,7 +48,10 @@ MapPickerDialog::MapPickerDialog (bool hasInitialCoordinates, double latitude,
   m_coordinateLabel = new QLabel (this);
   m_coordinateLabel->setTextInteractionFlags (Qt::TextSelectableByMouse);
   m_hintLabel = new QLabel (
-      tr ("Scroll to zoom, drag to pan, click to select a location."), this);
+      tr ("Scroll to zoom, drag to pan, click to select a location. If the "
+          "map has no detail when zoomed in, cancel and enter latitude and "
+          "longitude manually."),
+      this);
   m_hintLabel->setWordWrap (true);
 
   m_mapWidget = new CoordinateMapWidget (this);

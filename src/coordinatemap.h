@@ -73,6 +73,7 @@ private:
   void clampView ();
   void zoomBy (int levelDelta, const QPointF &anchor);
   void loadTileSources ();
+  void loadOfflineMap ();
   QString attributionText () const;
   void requestVisibleTiles ();
   void requestTile (int zoom, int x, int y);
@@ -81,6 +82,7 @@ private:
   void selectAt (const QPointF &position);
 
   QNetworkAccessManager *m_networkManager;
+  QPixmap m_offlineMap;
   QVector<TileSource> m_sources;
   QSet<int> m_usedSources;
   QHash<QString, TileEntry> m_tileCache;

@@ -4,6 +4,8 @@
 #include "coordinatemap.h"
 
 #include <QDateTime>
+#include <QImage>
+#include <QLocale>
 #include <QFontMetrics>
 #include <QMouseEvent>
 #include <QNetworkAccessManager>
@@ -33,6 +35,41 @@ constexpr int kInitialLongitude = 0;
 constexpr int kMaxCachedTiles = 256;
 constexpr double kMaxMercatorLatitude = 85.05112878;
 constexpr double kDragThresholdPx = 3.0;
+
+bool
+isPlaceholderTile (const QPixmap &pixmap)
+{
+  if (pixmap.isNull ())
+    {
+      return true;
+    }
+  const QImage image = pixmap.toImage ().convertToFormat (QImage::Format_RGB32);
+  if (image.isNull ())
+    {
+      return true;
+    }
+  const int stepX = std::max (1, image.width () / 32);
+  const int stepY = std::max (1, image.height () / 32);
+  int total = 0;
+  int placeholder = 0;
+  for (int y = stepY / 2; y < image.height (); y += stepY)
+    {
+      for (int x = stepX / 2; x < image.width (); x += stepX)
+        {
+          const QRgb pixel = image.pixel (x, y);
+          const int red = qRed (pixel);
+          const int green = qGreen (pixel);
+          const int blue = qBlue (pixel);
+          if (std::abs (red - 204) <= 4 && std::abs (green - 204) <= 4
+              && std::abs (blue - 204) <= 4)
+            {
+              ++placeholder;
+            }
+          ++total;
+        }
+    }
+  return total > 0 && placeholder * 100 >= total * 85;
+}
 } // namespace
 
 CoordinateMapWidget::CoordinateMapWidget (QWidget *parent)
@@ -45,6 +82,7 @@ CoordinateMapWidget::CoordinateMapWidget (QWidget *parent)
       m_pressCenterWorld (0, 0)
 {
   loadTileSources ();
+  loadOfflineMap ();
   setMinimumHeight (260);
   setSizePolicy (QSizePolicy::Expanding, QSizePolicy::Expanding);
   setCursor (Qt::CrossCursor);
@@ -75,6 +113,43 @@ CoordinateMapWidget::loadTileSources ()
   m_sources.append (
       TileSource{ QStringLiteral ("https://tile.openstreetmap.org/{z}/{x}/{y}.png"),
                   QStringLiteral ("\u00a9 OpenStreetMap contributors") });
+}
+
+void
+CoordinateMapWidget::loadOfflineMap ()
+{
+  QString suffix = QStringLiteral ("en");
+  const QStringList uiLanguages = QLocale::system ().uiLanguages ();
+  const QString firstLanguage
+      = uiLanguages.isEmpty () ? QString () : uiLanguages.constFirst ();
+  if (firstLanguage.startsWith (QLatin1String ("zh"),
+                                Qt::CaseInsensitive))
+    {
+      if (firstLanguage.contains (QLatin1String ("TW"),
+                                  Qt::CaseInsensitive)
+          || firstLanguage.contains (QLatin1String ("HK"),
+                                     Qt::CaseInsensitive)
+          || firstLanguage.contains (QLatin1String ("MO"),
+                                     Qt::CaseInsensitive)
+          || firstLanguage.contains (QLatin1String ("Hant"),
+                                     Qt::CaseInsensitive))
+        {
+          suffix = QStringLiteral ("zh_hant");
+        }
+      else
+        {
+          suffix = QStringLiteral ("zh_hans");
+        }
+    }
+  m_offlineMap
+      = QPixmap (QStringLiteral (
+          ":/org/deepin/ds/weather/worldmap_offline_%1.png")
+                     .arg (suffix));
+  if (m_offlineMap.isNull ())
+    {
+      m_offlineMap = QPixmap (QStringLiteral (
+          ":/org/deepin/ds/weather/worldmap_offline_en.png"));
+    }
 }
 
 QString
@@ -371,7 +446,8 @@ CoordinateMapWidget::startTileRequest (const QString &key)
     if (networkOk && httpOk && !data.isEmpty ())
       {
         QPixmap pixmap;
-        if (pixmap.loadFromData (data) && !pixmap.isNull ())
+        if (pixmap.loadFromData (data) && !pixmap.isNull ()
+            && !isPlaceholderTile (pixmap))
           {
             entryIt->pixmap = pixmap;
             entryIt->failed = false;
@@ -478,6 +554,25 @@ CoordinateMapWidget::paintEvent (QPaintEvent *event)
 
   const QPointF centerWorld
       = coordinateToWorld (m_centerLatitude, m_centerLongitude, m_zoom);
+  const double worldSize = static_cast<double> (kTileSize)
+                           * static_cast<double> (quint64 (1) << m_zoom);
+  if (!m_offlineMap.isNull () && worldSize > 0.0)
+    {
+      const QRectF sourceRect (
+          (centerWorld.x () - area.width () / 2.0) / worldSize
+              * m_offlineMap.width (),
+          (centerWorld.y () - area.height () / 2.0) / worldSize
+              * m_offlineMap.height (),
+          area.width () / worldSize * m_offlineMap.width (),
+          area.height () / worldSize * m_offlineMap.height ());
+      if (sourceRect.width () >= 0.05 && sourceRect.height () >= 0.05)
+        {
+          painter.save ();
+          painter.setClipRect (area);
+          painter.drawPixmap (area, m_offlineMap, sourceRect);
+          painter.restore ();
+        }
+    }
   const double left = centerWorld.x () - area.width () / 2.0;
   const double top = centerWorld.y () - area.height () / 2.0;
   const double right = centerWorld.x () + area.width () / 2.0;

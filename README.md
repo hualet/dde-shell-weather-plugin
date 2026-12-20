@@ -65,6 +65,7 @@ dpkg-buildpackage -us -uc -b
 - 指定城市时可手动填写显示名称和经纬度，也可以通过 OpenStreetMap 地图点击选择经纬度；地图在设置界面内全屏打开，支持放大/缩小、拖动平移，右下角可完成退出或取消（地图瓦片需要网络连接）。
 - 世界城市库数据来自 [GeoNames](https://www.geonames.org/)（[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)）。
 - 地图选点默认使用 Esri ArcGIS Online CDN 道路瓦片，失败时自动回退到 OpenStreetMap 官方瓦片；相关地图数据和署名归各自提供方所有。
+- 内置轻量离线世界底图（Natural Earth 1:110m 国家边界与中文/英文国名，public domain）：在线瓦片不可用或放大后缺少细节时自动显示，并提示用户可取消后手动填写经纬度。
 - 可通过环境变量 `DS_WEATHER_TILE_URL` 配置自建/国内瓦片服务地址（支持 `{z}/{x}/{y}` 占位符，可选 `{s}`），用于替换默认在线瓦片源。
 - 中国行政区划数据来自 AreaCity-JsSpider-StatsGov（MIT）。
 
