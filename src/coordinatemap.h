@@ -3,11 +3,13 @@
 
 #pragma once
 
+#include <QHash>
+#include <QPixmap>
 #include <QPointF>
-#include <QRectF>
 #include <QWidget>
 
-class QSvgRenderer;
+class QNetworkAccessManager;
+class QNetworkReply;
 
 class CoordinateMapWidget : public QWidget
 {
@@ -15,6 +17,7 @@ class CoordinateMapWidget : public QWidget
 
 public:
   explicit CoordinateMapWidget (QWidget *parent = nullptr);
+  ~CoordinateMapWidget () override;
 
   void setCoordinates (double latitude, double longitude);
   void clearCoordinates ();
@@ -36,30 +39,42 @@ protected:
   void mousePressEvent (QMouseEvent *event) override;
   void mouseMoveEvent (QMouseEvent *event) override;
   void mouseReleaseEvent (QMouseEvent *event) override;
-  void mouseDoubleClickEvent (QMouseEvent *event) override;
   void wheelEvent (QWheelEvent *event) override;
   void resizeEvent (QResizeEvent *event) override;
+  void showEvent (QShowEvent *event) override;
 
 private:
+  struct TileEntry
+  {
+    QPixmap pixmap;
+    bool loading = false;
+    bool failed = false;
+    qint64 lastUsed = 0;
+  };
+
   QRectF mapArea () const;
-  double baseScale () const;
-  double currentScale () const;
-  QPointF coordinateToScreen (double latitude, double longitude) const;
-  bool screenToCoordinate (const QPointF &position, double *latitude,
-                           double *longitude) const;
-  void zoomAt (double factor, const QPointF &anchor);
-  void clampCenter ();
+  static double clampedLatitude (double latitude);
+  static double normalizedLongitude (double longitude);
+  static QPointF worldToCoordinate (const QPointF &worldPosition, int zoom);
+  static QPointF coordinateToWorld (double latitude, double longitude,
+                                    int zoom);
+  void clampView ();
+  void zoomBy (int levelDelta, const QPointF &anchor);
+  void requestVisibleTiles ();
+  void requestTile (int zoom, int x, int y);
+  void pruneCache ();
   void selectAt (const QPointF &position);
 
-  QSvgRenderer *m_renderer;
+  QNetworkAccessManager *m_networkManager;
+  QHash<QString, TileEntry> m_tileCache;
   bool m_hasCoordinates;
   double m_latitude;
   double m_longitude;
-  double m_centerX;
-  double m_centerY;
-  double m_zoom;
+  double m_centerLatitude;
+  double m_centerLongitude;
+  int m_zoom;
   bool m_dragging;
   bool m_dragMoved;
   QPointF m_pressPosition;
-  QPointF m_dragStartCenter;
+  QPointF m_pressCenterWorld;
 };

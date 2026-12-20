@@ -1,6 +1,5 @@
 <RCC>
   <qresource prefix="/org/deepin/ds/weather">
     <file alias="worldcities.bin.z">worldcities.bin.z</file>
-    <file alias="worldmap.svg">worldmap.svg</file>
   </qresource>
 </RCC>

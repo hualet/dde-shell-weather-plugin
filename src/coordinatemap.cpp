@@ -3,46 +3,54 @@
 
 #include "coordinatemap.h"
 
+#include <QDateTime>
+#include <QFontMetrics>
 #include <QMouseEvent>
+#include <QNetworkAccessManager>
+#include <QNetworkReply>
+#include <QNetworkRequest>
 #include <QPainter>
 #include <QPaintEvent>
 #include <QResizeEvent>
-#include <QSvgRenderer>
+#include <QSet>
+#include <QShowEvent>
+#include <QUrl>
 #include <QWheelEvent>
+#include <QtMath>
 
 #include <algorithm>
 #include <cmath>
+#include <limits>
 
 namespace
 {
-constexpr double kWorldWidth = 1000.0;
-constexpr double kWorldHeight = 500.0;
-constexpr double kMinLatitude = -90.0;
-constexpr double kMaxLatitude = 90.0;
-constexpr double kMinLongitude = -180.0;
-constexpr double kMaxLongitude = 180.0;
-constexpr double kMinZoom = 1.0;
-constexpr double kMaxZoom = 128.0;
-constexpr double kZoomStep = 1.5;
-constexpr double kWheelZoomBase = 1.0015;
+constexpr int kTileSize = 256;
+constexpr int kMinZoom = 1;
+constexpr int kMaxZoom = 19;
+constexpr int kInitialZoom = 2;
+constexpr int kInitialLatitude = 20.0;
+constexpr int kInitialLongitude = 0;
+constexpr int kMaxCachedTiles = 256;
+constexpr double kMaxMercatorLatitude = 85.05112878;
 constexpr double kDragThresholdPx = 3.0;
 } // namespace
 
 CoordinateMapWidget::CoordinateMapWidget (QWidget *parent)
     : QWidget (parent),
-      m_renderer (new QSvgRenderer (
-          QStringLiteral (":/org/deepin/ds/weather/worldmap.svg"), this)),
+      m_networkManager (new QNetworkAccessManager (this)),
       m_hasCoordinates (false), m_latitude (0), m_longitude (0),
-      m_centerX (kWorldWidth / 2.0), m_centerY (kWorldHeight / 2.0),
-      m_zoom (1.0), m_dragging (false), m_dragMoved (false),
-      m_pressPosition (0, 0), m_dragStartCenter (m_centerX, m_centerY)
+      m_centerLatitude (kInitialLatitude),
+      m_centerLongitude (kInitialLongitude), m_zoom (kInitialZoom),
+      m_dragging (false), m_dragMoved (false), m_pressPosition (0, 0),
+      m_pressCenterWorld (0, 0)
 {
-  setMinimumHeight (220);
+  setMinimumHeight (260);
   setSizePolicy (QSizePolicy::Expanding, QSizePolicy::Expanding);
-  setMouseTracking (false);
   setCursor (Qt::CrossCursor);
   setFocusPolicy (Qt::StrongFocus);
 }
+
+CoordinateMapWidget::~CoordinateMapWidget () = default;
 
 void
 CoordinateMapWidget::setCoordinates (double latitude, double longitude)
@@ -53,8 +61,8 @@ CoordinateMapWidget::setCoordinates (double latitude, double longitude)
       return;
     }
   m_hasCoordinates = true;
-  m_latitude = std::clamp (latitude, kMinLatitude, kMaxLatitude);
-  m_longitude = std::clamp (longitude, kMinLongitude, kMaxLongitude);
+  m_latitude = clampedLatitude (latitude);
+  m_longitude = normalizedLongitude (longitude);
   update ();
 }
 
@@ -86,76 +94,92 @@ CoordinateMapWidget::longitude () const
 double
 CoordinateMapWidget::zoom () const
 {
-  return m_zoom;
+  return static_cast<double> (m_zoom);
+}
+
+double
+CoordinateMapWidget::clampedLatitude (double latitude)
+{
+  return std::clamp (latitude, -kMaxMercatorLatitude, kMaxMercatorLatitude);
+}
+
+double
+CoordinateMapWidget::normalizedLongitude (double longitude)
+{
+  double normalized = std::fmod (longitude + 180.0, 360.0);
+  if (normalized < 0.0)
+    {
+      normalized += 360.0;
+    }
+  return normalized - 180.0;
+}
+
+QPointF
+CoordinateMapWidget::coordinateToWorld (double latitude, double longitude,
+                                        int zoom)
+{
+  const double worldSize = static_cast<double> (kTileSize)
+                           * static_cast<double> (quint64 (1) << zoom);
+  const double clamped = clampedLatitude (latitude);
+  const double x = (longitude + 180.0) / 360.0 * worldSize;
+  const double latitudeRadians = qDegreesToRadians (clamped);
+  const double mercator
+      = std::log (std::tan (latitudeRadians)
+                  + 1.0 / std::cos (latitudeRadians));
+  const double y = (1.0 - mercator / M_PI) / 2.0 * worldSize;
+  return QPointF (x, y);
+}
+
+QPointF
+CoordinateMapWidget::worldToCoordinate (const QPointF &worldPosition, int zoom)
+{
+  const double worldSize = static_cast<double> (kTileSize)
+                           * static_cast<double> (quint64 (1) << zoom);
+  if (worldSize <= 0.0)
+    {
+      return QPointF (0, 0);
+    }
+  const double longitude
+      = normalizedLongitude (worldPosition.x () / worldSize * 360.0 - 180.0);
+  const double n = M_PI
+                   * (1.0 - 2.0 * worldPosition.y () / worldSize);
+  const double latitude
+      = qRadiansToDegrees (std::atan (std::sinh (n)));
+  return QPointF (longitude, clampedLatitude (latitude));
 }
 
 void
 CoordinateMapWidget::centerOn (double latitude, double longitude, double zoom)
 {
-  const double clampedLatitude
-      = std::clamp (latitude, kMinLatitude, kMaxLatitude);
-  const double clampedLongitude
-      = std::clamp (longitude, kMinLongitude, kMaxLongitude);
-  m_zoom = std::clamp (zoom, kMinZoom, kMaxZoom);
-  m_centerX = (clampedLongitude - kMinLongitude)
-              / (kMaxLongitude - kMinLongitude) * kWorldWidth;
-  m_centerY = (kMaxLatitude - clampedLatitude)
-              / (kMaxLatitude - kMinLatitude) * kWorldHeight;
-  clampCenter ();
+  m_centerLatitude = clampedLatitude (latitude);
+  m_centerLongitude = normalizedLongitude (longitude);
+  m_zoom = std::clamp (qRound (zoom), kMinZoom, kMaxZoom);
+  clampView ();
+  requestVisibleTiles ();
   update ();
 }
 
 void
 CoordinateMapWidget::zoomIn ()
 {
-  zoomAt (kZoomStep, mapArea ().center ());
+  zoomBy (1, mapArea ().center ());
 }
 
 void
 CoordinateMapWidget::zoomOut ()
 {
-  zoomAt (1.0 / kZoomStep, mapArea ().center ());
+  zoomBy (-1, mapArea ().center ());
 }
 
 void
 CoordinateMapWidget::resetView ()
 {
-  m_zoom = kMinZoom;
-  m_centerX = kWorldWidth / 2.0;
-  m_centerY = kWorldHeight / 2.0;
-  clampCenter ();
+  m_centerLatitude = kInitialLatitude;
+  m_centerLongitude = kInitialLongitude;
+  m_zoom = kInitialZoom;
+  clampView ();
+  requestVisibleTiles ();
   update ();
-}
-
-void
-CoordinateMapWidget::clampCenter ()
-{
-  const QRectF area = mapArea ();
-  if (area.isEmpty ())
-    {
-      return;
-    }
-  const double scale = currentScale ();
-  const double halfWidth = area.width () / (2.0 * scale);
-  const double halfHeight = area.height () / (2.0 * scale);
-  if (halfWidth >= kWorldWidth / 2.0)
-    {
-      m_centerX = kWorldWidth / 2.0;
-    }
-  else
-    {
-      m_centerX = std::clamp (m_centerX, halfWidth,
-                              kWorldWidth - halfWidth);
-    }
-  if (halfHeight >= kWorldHeight / 2.0)
-    {
-      m_centerY = kWorldHeight / 2.0;
-    }
-  else
-    {
-      m_centerY = std::clamp (m_centerY, halfHeight,
-                              kWorldHeight - halfHeight);
-    }
 }
 
 QRectF
@@ -164,96 +188,177 @@ CoordinateMapWidget::mapArea () const
   return QRectF (rect ()).adjusted (4, 4, -4, -4);
 }
 
-double
-CoordinateMapWidget::baseScale () const
+void
+CoordinateMapWidget::clampView ()
 {
-  const QRectF area = mapArea ();
-  if (area.width () <= 0 || area.height () <= 0)
-    {
-      return 0.0;
-    }
-  return std::min (area.width () / kWorldWidth,
-                   area.height () / kWorldHeight);
-}
-
-double
-CoordinateMapWidget::currentScale () const
-{
-  return baseScale () * m_zoom;
-}
-
-QPointF
-CoordinateMapWidget::coordinateToScreen (double latitude,
-                                          double longitude) const
-{
-  const QRectF area = mapArea ();
-  const double scale = currentScale ();
-  const double x = (longitude - kMinLongitude)
-                   / (kMaxLongitude - kMinLongitude) * kWorldWidth;
-  const double y = (kMaxLatitude - latitude)
-                   / (kMaxLatitude - kMinLatitude) * kWorldHeight;
-  return QPointF (area.center ().x () + (x - m_centerX) * scale,
-                  area.center ().y () + (y - m_centerY) * scale);
-}
-
-bool
-CoordinateMapWidget::screenToCoordinate (const QPointF &position,
-                                         double *latitude,
-                                         double *longitude) const
-{
-  const QRectF area = mapArea ();
-  const double scale = currentScale ();
-  if (scale <= 0 || area.isEmpty ())
-    {
-      return false;
-    }
-  const double logicalX
-      = m_centerX + (position.x () - area.center ().x ()) / scale;
-  const double logicalY
-      = m_centerY + (position.y () - area.center ().y ()) / scale;
-  if (logicalX < 0.0 || logicalX > kWorldWidth || logicalY < 0.0
-      || logicalY > kWorldHeight)
-    {
-      return false;
-    }
-  if (latitude)
-    {
-      *latitude = kMaxLatitude
-                  - logicalY / kWorldHeight
-                        * (kMaxLatitude - kMinLatitude);
-    }
-  if (longitude)
-    {
-      *longitude = kMinLongitude
-                   + logicalX / kWorldWidth
-                         * (kMaxLongitude - kMinLongitude);
-    }
-  return true;
+  m_centerLatitude = clampedLatitude (m_centerLatitude);
+  m_centerLongitude = normalizedLongitude (m_centerLongitude);
 }
 
 void
-CoordinateMapWidget::zoomAt (double factor, const QPointF &anchor)
+CoordinateMapWidget::zoomBy (int levelDelta, const QPointF &anchor)
+{
+  if (levelDelta == 0)
+    {
+      return;
+    }
+  const int newZoom = std::clamp (m_zoom + levelDelta, kMinZoom, kMaxZoom);
+  if (newZoom == m_zoom)
+    {
+      return;
+    }
+  const QRectF area = mapArea ();
+  if (area.isEmpty ())
+    {
+      m_zoom = newZoom;
+      return;
+    }
+  const QPointF centerWorld
+      = coordinateToWorld (m_centerLatitude, m_centerLongitude, m_zoom);
+  const QPointF anchorOffset = anchor - area.center ();
+  const QPointF anchoredWorld = centerWorld + anchorOffset;
+  const QPointF anchoredCoordinate
+      = worldToCoordinate (anchoredWorld, m_zoom);
+  const QPointF newAnchorWorld
+      = coordinateToWorld (anchoredCoordinate.y (), anchoredCoordinate.x (),
+                           newZoom);
+  const QPointF newCenterWorld = newAnchorWorld - anchorOffset;
+  const QPointF newCenterCoordinate
+      = worldToCoordinate (newCenterWorld, newZoom);
+  m_centerLongitude = newCenterCoordinate.x ();
+  m_centerLatitude = newCenterCoordinate.y ();
+  m_zoom = newZoom;
+  clampView ();
+  requestVisibleTiles ();
+  update ();
+}
+
+void
+CoordinateMapWidget::requestTile (int zoom, int x, int y)
+{
+  const QString key = QStringLiteral ("%1/%2/%3").arg (zoom).arg (x).arg (y);
+  TileEntry &entry = m_tileCache[key];
+  entry.lastUsed = QDateTime::currentMSecsSinceEpoch ();
+  if (entry.loading || !entry.pixmap.isNull () || entry.failed)
+    {
+      return;
+    }
+  entry.loading = true;
+
+  const QUrl url (
+      QStringLiteral ("https://tile.openstreetmap.org/%1/%2/%3.png")
+          .arg (zoom)
+          .arg (x)
+          .arg (y));
+  QNetworkRequest request (url);
+  request.setTransferTimeout (12000);
+  request.setRawHeader (
+      "User-Agent",
+      "dde-shell-weather-plugin/1.6.4 "
+      "(https://github.com/hualet/dde-shell-weather-plugin)");
+  request.setRawHeader ("Accept", "image/png,image/*;q=0.8");
+  QNetworkReply *reply = m_networkManager->get (request);
+  connect (reply, &QNetworkReply::finished, this, [this, reply, key] () {
+    const QVariant httpStatus
+        = reply->attribute (QNetworkRequest::HttpStatusCodeAttribute);
+    const QByteArray data = reply->readAll ();
+    const bool networkOk = reply->error () == QNetworkReply::NoError;
+    reply->deleteLater ();
+
+    auto entryIt = m_tileCache.find (key);
+    if (entryIt == m_tileCache.end ())
+      {
+        return;
+      }
+    entryIt->loading = false;
+    entryIt->lastUsed = QDateTime::currentMSecsSinceEpoch ();
+    if (!networkOk || (httpStatus.isValid () && httpStatus.toInt () != 200)
+        || data.isEmpty ())
+      {
+        entryIt->failed = true;
+        update ();
+        return;
+      }
+    QPixmap pixmap;
+    if (pixmap.loadFromData (data, "PNG") && !pixmap.isNull ())
+      {
+        entryIt->pixmap = pixmap;
+        entryIt->failed = false;
+      }
+    else
+      {
+        entryIt->failed = true;
+      }
+    update ();
+  });
+}
+
+void
+CoordinateMapWidget::pruneCache ()
+{
+  if (m_tileCache.size () <= kMaxCachedTiles)
+    {
+      return;
+    }
+  while (m_tileCache.size () > kMaxCachedTiles)
+    {
+      QString oldestKey;
+      qint64 oldestTime = std::numeric_limits<qint64>::max ();
+      for (auto it = m_tileCache.constBegin (); it != m_tileCache.constEnd ();
+           ++it)
+        {
+          if (it.value ().loading)
+            {
+              continue;
+            }
+          if (it.value ().lastUsed < oldestTime)
+            {
+              oldestTime = it.value ().lastUsed;
+              oldestKey = it.key ();
+            }
+        }
+      if (oldestKey.isEmpty ())
+        {
+          break;
+        }
+      m_tileCache.remove (oldestKey);
+    }
+}
+
+void
+CoordinateMapWidget::requestVisibleTiles ()
 {
   const QRectF area = mapArea ();
-  const double oldScale = currentScale ();
-  if (area.isEmpty () || oldScale <= 0)
+  if (area.isEmpty () || !isVisible ())
     {
       return;
     }
-  const double newZoom = std::clamp (m_zoom * factor, kMinZoom, kMaxZoom);
-  if (qFuzzyCompare (newZoom, m_zoom))
+  const QPointF centerWorld
+      = coordinateToWorld (m_centerLatitude, m_centerLongitude, m_zoom);
+  const double left = centerWorld.x () - area.width () / 2.0;
+  const double right = centerWorld.x () + area.width () / 2.0;
+  const double top = centerWorld.y () - area.height () / 2.0;
+  const double bottom = centerWorld.y () + area.height () / 2.0;
+  const int minTileX = static_cast<int> (std::floor (left / kTileSize));
+  const int maxTileX = static_cast<int> (std::floor (right / kTileSize));
+  const int minTileY = static_cast<int> (std::floor (top / kTileSize));
+  const int maxTileY = static_cast<int> (std::floor (bottom / kTileSize));
+  const int tileCount = 1 << m_zoom;
+  const int minY = std::clamp (minTileY, 0, tileCount - 1);
+  const int maxY = std::clamp (maxTileY, 0, tileCount - 1);
+  for (int y = minY; y <= maxY; ++y)
     {
-      return;
+      for (int x = minTileX; x <= maxTileX; ++x)
+        {
+          int wrappedX = x % tileCount;
+          if (wrappedX < 0)
+            {
+              wrappedX += tileCount;
+            }
+          requestTile (m_zoom, wrappedX, y);
+        }
     }
-  const QPointF anchorOffset = anchor - area.center ();
-  const double logicalX = m_centerX + anchorOffset.x () / oldScale;
-  const double logicalY = m_centerY + anchorOffset.y () / oldScale;
-  m_zoom = newZoom;
-  const double newScale = currentScale ();
-  m_centerX = logicalX - anchorOffset.x () / newScale;
-  m_centerY = logicalY - anchorOffset.y () / newScale;
-  clampCenter ();
-  update ();
+  pruneCache ();
 }
 
 void
@@ -261,7 +366,6 @@ CoordinateMapWidget::paintEvent (QPaintEvent *event)
 {
   Q_UNUSED (event);
   QPainter painter (this);
-  painter.setRenderHint (QPainter::Antialiasing, true);
   painter.setRenderHint (QPainter::SmoothPixmapTransform, true);
 
   const QRectF area = mapArea ();
@@ -270,35 +374,57 @@ CoordinateMapWidget::paintEvent (QPaintEvent *event)
       return;
     }
 
-  painter.setPen (Qt::NoPen);
-  painter.setBrush (palette ().color (QPalette::Base));
-  painter.drawRoundedRect (area, 8, 8);
+  painter.fillRect (area, QColor (0xdc, 0xe7, 0xef));
 
-  const double scale = currentScale ();
-  if (scale > 0 && m_renderer && m_renderer->isValid ())
+  const QPointF centerWorld
+      = coordinateToWorld (m_centerLatitude, m_centerLongitude, m_zoom);
+  const double left = centerWorld.x () - area.width () / 2.0;
+  const double top = centerWorld.y () - area.height () / 2.0;
+  const double right = centerWorld.x () + area.width () / 2.0;
+  const double bottom = centerWorld.y () + area.height () / 2.0;
+  const int minTileX = static_cast<int> (std::floor (left / kTileSize));
+  const int maxTileX = static_cast<int> (std::floor (right / kTileSize));
+  const int minTileY = static_cast<int> (std::floor (top / kTileSize));
+  const int maxTileY = static_cast<int> (std::floor (bottom / kTileSize));
+  const int tileCount = 1 << m_zoom;
+  const int minY = std::clamp (minTileY, 0, tileCount - 1);
+  const int maxY = std::clamp (maxTileY, 0, tileCount - 1);
+
+  painter.save ();
+  painter.setClipRect (area);
+  for (int y = minY; y <= maxY; ++y)
     {
-      painter.save ();
-      painter.setClipRect (area);
-      QTransform transform;
-      transform.translate (area.center ().x (), area.center ().y ());
-      transform.scale (scale, scale);
-      transform.translate (-m_centerX, -m_centerY);
-      painter.setTransform (transform);
-      m_renderer->render (&painter, QRectF (0, 0, kWorldWidth, kWorldHeight));
-      painter.restore ();
+      for (int x = minTileX; x <= maxTileX; ++x)
+        {
+          int wrappedX = x % tileCount;
+          if (wrappedX < 0)
+            {
+              wrappedX += tileCount;
+            }
+          const QString key
+              = QStringLiteral ("%1/%2/%3").arg (m_zoom).arg (wrappedX).arg (y);
+          const auto it = m_tileCache.constFind (key);
+          if (it == m_tileCache.constEnd () || it->pixmap.isNull ())
+            {
+              continue;
+            }
+          const double screenX = area.center ().x ()
+                                 + x * kTileSize - centerWorld.x ();
+          const double screenY = area.center ().y ()
+                                 + y * kTileSize - centerWorld.y ();
+          painter.drawPixmap (QPointF (screenX, screenY), it->pixmap);
+        }
     }
-
-  painter.setPen (QPen (palette ().color (QPalette::Mid), 1));
-  painter.setBrush (Qt::NoBrush);
-  painter.drawRoundedRect (area, 8, 8);
 
   if (m_hasCoordinates)
     {
+      const QPointF markerWorld
+          = coordinateToWorld (m_latitude, m_longitude, m_zoom);
       const QPointF marker
-          = coordinateToScreen (m_latitude, m_longitude);
+          = area.center () + (markerWorld - centerWorld);
       if (area.contains (marker))
         {
-          const QColor accent = palette ().color (QPalette::Highlight);
+          const QColor accent (0xd6, 0x35, 0x2b);
           painter.setPen (QPen (accent, 1.5, Qt::DashLine));
           painter.drawLine (QPointF (marker.x (), area.top ()),
                             QPointF (marker.x (), area.bottom ()));
@@ -309,17 +435,46 @@ CoordinateMapWidget::paintEvent (QPaintEvent *event)
           painter.drawEllipse (marker, 6, 6);
         }
     }
+  painter.restore ();
+
+  painter.setPen (QPen (palette ().color (QPalette::Mid), 1));
+  painter.setBrush (Qt::NoBrush);
+  painter.drawRoundedRect (area, 8, 8);
+
+  // Attribution required by the OpenStreetMap tile usage policy.
+  const QString attribution
+      = QStringLiteral ("\u00a9 OpenStreetMap contributors");
+  QFont attributionFont = painter.font ();
+  attributionFont.setPointSizeF (std::max (8.0, attributionFont.pointSizeF () * 0.85));
+  painter.setFont (attributionFont);
+  const QFontMetrics metrics (painter.font ());
+  const QRect textBounds = metrics.boundingRect (attribution);
+  const QRectF backgroundRect (
+      area.right () - textBounds.width () - 12,
+      area.bottom () - textBounds.height () - 8,
+      textBounds.width () + 8, textBounds.height () + 2);
+  painter.setPen (Qt::NoPen);
+  painter.setBrush (QColor (255, 255, 255, 190));
+  painter.drawRoundedRect (backgroundRect, 3, 3);
+  painter.setPen (QColor (30, 30, 30));
+  painter.drawText (backgroundRect, Qt::AlignCenter, attribution);
 }
 
 void
 CoordinateMapWidget::selectAt (const QPointF &position)
 {
-  double latitude = 0;
-  double longitude = 0;
-  if (!screenToCoordinate (position, &latitude, &longitude))
+  const QRectF area = mapArea ();
+  if (!area.contains (position))
     {
       return;
     }
+  const QPointF centerWorld
+      = coordinateToWorld (m_centerLatitude, m_centerLongitude, m_zoom);
+  const QPointF selectedWorld
+      = centerWorld + (position - area.center ());
+  const QPointF coordinate = worldToCoordinate (selectedWorld, m_zoom);
+  const double longitude = coordinate.x ();
+  const double latitude = coordinate.y ();
   setCoordinates (latitude, longitude);
   Q_EMIT coordinatePicked (latitude, longitude);
 }
@@ -332,7 +487,8 @@ CoordinateMapWidget::mousePressEvent (QMouseEvent *event)
       m_dragging = true;
       m_dragMoved = false;
       m_pressPosition = event->position ();
-      m_dragStartCenter = QPointF (m_centerX, m_centerY);
+      m_pressCenterWorld
+          = coordinateToWorld (m_centerLatitude, m_centerLongitude, m_zoom);
       event->accept ();
       return;
     }
@@ -354,14 +510,14 @@ CoordinateMapWidget::mouseMoveEvent (QMouseEvent *event)
         }
       if (m_dragMoved)
         {
-          const double scale = currentScale ();
-          if (scale > 0)
-            {
-              m_centerX = m_dragStartCenter.x () - delta.x () / scale;
-              m_centerY = m_dragStartCenter.y () - delta.y () / scale;
-              clampCenter ();
-              update ();
-            }
+          const QPointF newCenterWorld = m_pressCenterWorld - delta;
+          const QPointF newCenterCoordinate
+              = worldToCoordinate (newCenterWorld, m_zoom);
+          m_centerLongitude = newCenterCoordinate.x ();
+          m_centerLatitude = newCenterCoordinate.y ();
+          clampView ();
+          requestVisibleTiles ();
+          update ();
           event->accept ();
           return;
         }
@@ -389,18 +545,6 @@ CoordinateMapWidget::mouseReleaseEvent (QMouseEvent *event)
 }
 
 void
-CoordinateMapWidget::mouseDoubleClickEvent (QMouseEvent *event)
-{
-  if (event->button () == Qt::LeftButton)
-    {
-      zoomAt (kZoomStep, event->position ());
-      event->accept ();
-      return;
-    }
-  QWidget::mouseDoubleClickEvent (event);
-}
-
-void
 CoordinateMapWidget::wheelEvent (QWheelEvent *event)
 {
   const int deltaY = event->angleDelta ().y ();
@@ -409,8 +553,7 @@ CoordinateMapWidget::wheelEvent (QWheelEvent *event)
       event->ignore ();
       return;
     }
-  const double factor = std::pow (kWheelZoomBase, deltaY);
-  zoomAt (factor, event->position ());
+  zoomBy (deltaY > 0 ? 1 : -1, event->position ());
   event->accept ();
 }
 
@@ -418,6 +561,14 @@ void
 CoordinateMapWidget::resizeEvent (QResizeEvent *event)
 {
   QWidget::resizeEvent (event);
-  clampCenter ();
+  requestVisibleTiles ();
+  update ();
+}
+
+void
+CoordinateMapWidget::showEvent (QShowEvent *event)
+{
+  QWidget::showEvent (event);
+  requestVisibleTiles ();
   update ();
 }

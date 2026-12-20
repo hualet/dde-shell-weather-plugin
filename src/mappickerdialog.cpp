@@ -55,7 +55,7 @@ MapPickerDialog::MapPickerDialog (bool hasInitialCoordinates, double latitude,
   if (hasInitialCoordinates)
     {
       m_mapWidget->setCoordinates (latitude, longitude);
-      m_mapWidget->centerOn (latitude, longitude, 4.0);
+      m_mapWidget->centerOn (latitude, longitude, 10.0);
     }
 
   m_zoomOutButton = new QPushButton (tr ("Zoom out"), this);

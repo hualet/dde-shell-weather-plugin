@@ -33,7 +33,7 @@ Deepin DDE Shell 的任务栏天气插件，使用 Qt6/C++/QML 构建，提供�
 - 支持自动定位与手动地点搜索
 - 中国地区手动搜索优先使用本地城市数据库，覆盖省/市/区县，支持简体/繁体中文
 - 内置世界城市库，覆盖各国首都/一级行政中心、人口 10 万以上城市以及已有译名城市，按当前界面语言显示
-- 显示名称可随时手动修改；支持手动填写城市名称、经纬度，并可在全屏可缩放的内置世界地图上选点
+- 显示名称可随时手动修改；支持手动填写城市名称、经纬度，并可在全屏可缩放的 OpenStreetMap 地图上选点
 - 使用 `MET Norway` 作为主天气源，`Open-Meteo` 作为运行时兜底
 
 ## 快速开始
@@ -62,8 +62,9 @@ dpkg-buildpackage -us -uc -b
 
 - **城市名称仅供参考**。国外或较小城市可能暂无当前语言译名，名称可能不准确或回退为原文/英文名称。
 - 在位置设置中选中城市后，可随时修改“显示名称”；修改只影响显示文字，不影响经纬度和天气查询。
-- 指定城市时可手动填写显示名称和经纬度，也可以通过内置离线世界地图点击选择经纬度；地图支持全屏打开、放大/缩小、拖动平移，右下角可完成退出或取消。
-- 世界城市库数据来自 [GeoNames](https://www.geonames.org/)（[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)）；离线世界地图轮廓来自 Natural Earth（public domain）。
+- 指定城市时可手动填写显示名称和经纬度，也可以通过 OpenStreetMap 地图点击选择经纬度；地图在设置界面内全屏打开，支持放大/缩小、拖动平移，右下角可完成退出或取消（地图瓦片需要网络连接）。
+- 世界城市库数据来自 [GeoNames](https://www.geonames.org/)（[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)）。
+- 地图选点使用 OpenStreetMap 标准瓦片，地图数据 © OpenStreetMap contributors（[ODbL](https://opendatacommons.org/licenses/odbl/)）。
 - 中国行政区划数据来自 AreaCity-JsSpider-StatsGov（MIT）。
 
 ## 文档
@@ -76,7 +77,7 @@ dpkg-buildpackage -us -uc -b
 - 后端：C++17、Qt6 Network、Qt6 DBus
 - 前端：QML、Qt Quick Controls 2、DTK6
 - 运行模式：DDE Shell 插件
-- 数据源：MET Norway、Open-Meteo；地点数据：AreaCity、GeoNames、Natural Earth
+- 数据源：MET Norway、Open-Meteo；地点数据：AreaCity、GeoNames、OpenStreetMap
 
 项目主要目录：
 
