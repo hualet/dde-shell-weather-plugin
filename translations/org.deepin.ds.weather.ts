@@ -47,6 +47,10 @@
         <translation>Current city filled in.</translation>
     </message>
     <message>
+        <source>No matching city found. Check the spelling.</source>
+        <translation>No matching city found. Check the spelling.</translation>
+    </message>
+    <message>
         <source>Automatic location</source>
         <translation>Automatic location</translation>
     </message>

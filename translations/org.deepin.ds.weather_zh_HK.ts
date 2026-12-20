@@ -47,6 +47,10 @@
         <translation>已填入目前城市。</translation>
     </message>
     <message>
+        <source>No matching city found. Check the spelling.</source>
+        <translation>找不到相符的城市，請檢查拼寫。</translation>
+    </message>
+    <message>
         <source>Automatic location</source>
         <translation>自動定位</translation>
     </message>
