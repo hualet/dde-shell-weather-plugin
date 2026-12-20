@@ -392,4 +392,11 @@ Updated: %4</translation>
         <translation>Tile URL must contain {z}, {x} and {y} placeholders.</translation>
     </message>
 </context>
+<context>
+    <name>CoordinateMapWidget</name>
+    <message>
+        <source>Loading map...</source>
+        <translation>Loading map...</translation>
+    </message>
+</context>
 </TS>

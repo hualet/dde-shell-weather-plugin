@@ -392,4 +392,11 @@ Updated: %4</source>
         <translation>瓦片 URL 必須包含 {z}、{x} 和 {y} 預留位置。</translation>
     </message>
 </context>
+<context>
+    <name>CoordinateMapWidget</name>
+    <message>
+        <source>Loading map...</source>
+        <translation>正在載入地圖…</translation>
+    </message>
+</context>
 </TS>

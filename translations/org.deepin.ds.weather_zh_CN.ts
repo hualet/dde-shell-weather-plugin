@@ -392,4 +392,11 @@ Updated: %4</source>
         <translation>瓦片 URL 必须包含 {z}、{x} 和 {y} 占位符。</translation>
     </message>
 </context>
+<context>
+    <name>CoordinateMapWidget</name>
+    <message>
+        <source>Loading map...</source>
+        <translation>正在加载地图…</translation>
+    </message>
+</context>
 </TS>

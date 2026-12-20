@@ -121,7 +121,7 @@ GEONAMES_CACHE_DIR=/path/to/cache python3 scripts/generate_world_cities.py
   - **自定义瓦片**：输入 URL 模板（必须包含 `{z}`、`{x}`、`{y}`，可选 `{s}` 子域占位符）和署名，用于自建/国内瓦片服务；失败时回退 OpenStreetMap
 - 如果尚未保存过地图源选择，且设置了 `DS_WEATHER_TILE_URL`，则默认使用该自定义源；其署名可用 `DS_WEATHER_TILE_ATTRIBUTION` 覆盖。
 - 地图右下角会根据实际使用的瓦片源显示署名；插件按需缓存最近使用的瓦片到内存。
-- 内置轻量离线世界底图 `worldmap_offline_{en,zh_hans,zh_hant}.png`（Natural Earth 1:110m 国家边界与国名，public domain），在线瓦片尚未加载、请求失败、或提供方返回占位瓦片（例如部分区域高缩放级别）时作为底图显示。
+- 内置轻量离线世界底图 `worldmap_offline_{en,zh_hans,zh_hant}.png`（Natural Earth 1:110m 国家边界与国名，public domain），仅在当前视图所有在线瓦片请求都失败、且没有瓦片仍在加载时作为底图显示；加载中显示“正在加载地图…”，不会用离线底图遮盖或闪烁替代在线瓦片。
 - 地图瓦片需要网络连接；如果放大后仍缺少细节或离线，界面提示用户取消地图后直接手动填写经纬度。
 - 如果城市名称缺失当前语言译名，界面会回退到英文/原文名称并提示用户可手动编辑显示名称；修改显示名称不会改变天气查询使用的坐标和 `tag`。
 

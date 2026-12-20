@@ -699,25 +699,7 @@ CoordinateMapWidget::paintEvent (QPaintEvent *event)
 
   const QPointF centerWorld
       = coordinateToWorld (m_centerLatitude, m_centerLongitude, m_zoom);
-  const double worldSize = static_cast<double> (kTileSize)
-                           * static_cast<double> (quint64 (1) << m_zoom);
-  if (!m_offlineMap.isNull () && worldSize > 0.0)
-    {
-      const QRectF sourceRect (
-          (centerWorld.x () - area.width () / 2.0) / worldSize
-              * m_offlineMap.width (),
-          (centerWorld.y () - area.height () / 2.0) / worldSize
-              * m_offlineMap.height (),
-          area.width () / worldSize * m_offlineMap.width (),
-          area.height () / worldSize * m_offlineMap.height ());
-      if (sourceRect.width () >= 0.05 && sourceRect.height () >= 0.05)
-        {
-          painter.save ();
-          painter.setClipRect (area);
-          painter.drawPixmap (area, m_offlineMap, sourceRect);
-          painter.restore ();
-        }
-    }
+
   const double left = centerWorld.x () - area.width () / 2.0;
   const double top = centerWorld.y () - area.height () / 2.0;
   const double right = centerWorld.x () + area.width () / 2.0;
@@ -729,6 +711,77 @@ CoordinateMapWidget::paintEvent (QPaintEvent *event)
   const int tileCount = 1 << m_zoom;
   const int minY = std::clamp (minTileY, 0, tileCount - 1);
   const int maxY = std::clamp (maxTileY, 0, tileCount - 1);
+
+  int visibleTileCount = 0;
+  bool anyTileLoaded = false;
+  bool anyTileLoading = false;
+  bool allTilesFailed = true;
+  for (int y = minY; y <= maxY; ++y)
+    {
+      for (int x = minTileX; x <= maxTileX; ++x)
+        {
+          int wrappedX = x % tileCount;
+          if (wrappedX < 0)
+            {
+              wrappedX += tileCount;
+            }
+          const QString key
+              = QStringLiteral ("%1/%2/%3").arg (m_zoom).arg (wrappedX).arg (y);
+          const auto it = m_tileCache.constFind (key);
+          if (it == m_tileCache.constEnd ())
+            {
+              allTilesFailed = false;
+              continue;
+            }
+          ++visibleTileCount;
+          if (!it->pixmap.isNull ())
+            {
+              anyTileLoaded = true;
+              allTilesFailed = false;
+            }
+          if (it->loading)
+            {
+              anyTileLoading = true;
+            }
+          if (!it->failed)
+            {
+              allTilesFailed = false;
+            }
+        }
+    }
+  const bool showOfflineFallback = !anyTileLoaded && !anyTileLoading
+                                   && allTilesFailed
+                                   && visibleTileCount > 0
+                                   && !m_offlineMap.isNull ();
+
+  if (showOfflineFallback)
+    {
+      const double worldSize = static_cast<double> (kTileSize)
+                               * static_cast<double> (quint64 (1) << m_zoom);
+      if (worldSize > 0.0)
+        {
+          const QRectF sourceRect (
+              (centerWorld.x () - area.width () / 2.0) / worldSize
+                  * m_offlineMap.width (),
+              (centerWorld.y () - area.height () / 2.0) / worldSize
+                  * m_offlineMap.height (),
+              area.width () / worldSize * m_offlineMap.width (),
+              area.height () / worldSize * m_offlineMap.height ());
+          if (sourceRect.width () >= 0.05 && sourceRect.height () >= 0.05)
+            {
+              painter.save ();
+              painter.setClipRect (area);
+              painter.drawPixmap (area, m_offlineMap, sourceRect);
+              painter.restore ();
+            }
+        }
+    }
+
+  if (!anyTileLoaded && anyTileLoading)
+    {
+      painter.setPen (palette ().color (QPalette::WindowText));
+      painter.drawText (area, Qt::AlignCenter, tr ("Loading map..."));
+    }
 
   painter.save ();
   painter.setClipRect (area);
@@ -782,7 +835,9 @@ CoordinateMapWidget::paintEvent (QPaintEvent *event)
   painter.drawRoundedRect (area, 8, 8);
 
   // Attribution required by the active tile source(s).
-  const QString attribution = attributionText ();
+  const QString attribution
+      = showOfflineFallback ? QStringLiteral ("Natural Earth")
+                            : attributionText ();
   QFont attributionFont = painter.font ();
   attributionFont.setPointSizeF (std::max (8.0, attributionFont.pointSizeF () * 0.85));
   painter.setFont (attributionFont);
