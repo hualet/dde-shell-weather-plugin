@@ -56,6 +56,9 @@ ChinaCityDbTest::districtLevelYongzhouEntriesAreSearchable ()
 
       QCOMPARE (result.value (QStringLiteral ("displayName")).toString (),
                 expectedDisplayName);
+      QVERIFY (result.value (QStringLiteral ("tag"))
+                   .toString ()
+                   .startsWith (QStringLiteral ("cn:")));
       QVERIFY (result.value (QStringLiteral ("latitude")).toDouble () != 0.0);
       QVERIFY (result.value (QStringLiteral ("longitude")).toDouble () != 0.0);
       return;

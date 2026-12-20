@@ -35,6 +35,8 @@ public:
 
   bool autoLocationEnabled () const;
   QString manualCity () const;
+  QString manualCityTag () const;
+  QString manualCityLanguage () const;
   double manualLatitude () const;
   double manualLongitude () const;
 
@@ -78,6 +80,8 @@ private:
   QTimer *m_searchTimer;
   QString m_autoPreviewCity;
   QString m_manualCity;
+  QString m_manualCityTag;
+  QString m_manualCityLanguage;
   double m_manualLatitude;
   double m_manualLongitude;
   bool m_hasManualSelection;

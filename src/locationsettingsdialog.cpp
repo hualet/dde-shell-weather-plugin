@@ -96,6 +96,18 @@ LocationSettingsDialog::manualCity () const
   return m_manualCity.trimmed ();
 }
 
+QString
+LocationSettingsDialog::manualCityTag () const
+{
+  return m_manualCityTag.trimmed ();
+}
+
+QString
+LocationSettingsDialog::manualCityLanguage () const
+{
+  return m_manualCityLanguage.trimmed ();
+}
+
 double
 LocationSettingsDialog::manualLatitude () const
 {
@@ -126,6 +138,8 @@ LocationSettingsDialog::onCityTextEdited (const QString &text)
 
   setBusyState (false);
   m_manualCity = text.trimmed ();
+  m_manualCityTag.clear ();
+  m_manualCityLanguage.clear ();
   m_hasManualSelection = false;
   updateAcceptState ();
   setStatusMessage (QString (), false);
@@ -183,6 +197,13 @@ LocationSettingsDialog::onLocationPreviewResolved (const QString &city,
   m_manualCity = city.trimmed ();
   m_manualLatitude = latitude;
   m_manualLongitude = longitude;
+  m_manualCityTag
+      = isValidCoordinatePair (latitude, longitude)
+            ? QStringLiteral ("geo:%1,%2")
+                  .arg (latitude, 0, 'f', 6)
+                  .arg (longitude, 0, 'f', 6)
+            : QString ();
+  m_manualCityLanguage = m_provider->currentLanguageTag ();
   m_hasManualSelection = isValidCoordinatePair (latitude, longitude)
                          && !m_manualCity.isEmpty ();
   m_cityEdit->setText (m_manualCity);
@@ -372,6 +393,12 @@ LocationSettingsDialog::populateInitialState ()
   const bool providerAutoMode = m_provider->autoLocationEnabled ();
   m_autoPreviewCity = m_provider->autoLocationCity ();
   m_manualCity = m_provider->manualLocationCity ();
+  m_manualCityTag = m_provider->manualLocationTag ();
+  m_manualCityLanguage = m_provider->manualLocationLanguage ();
+  if (m_manualCityLanguage.isEmpty ())
+    {
+      m_manualCityLanguage = m_provider->currentLanguageTag ();
+    }
   m_manualLatitude = m_provider->manualLocationLatitude ();
   m_manualLongitude = m_provider->manualLocationLongitude ();
   m_hasManualSelection
@@ -437,6 +464,20 @@ LocationSettingsDialog::applyManualSuggestion (const QVariantMap &suggestion)
   m_manualCity = suggestion.value ("shortName").toString ().trimmed ();
   m_manualLatitude = suggestion.value ("latitude").toDouble ();
   m_manualLongitude = suggestion.value ("longitude").toDouble ();
+  m_manualCityTag = suggestion.value ("tag").toString ().trimmed ();
+  if (m_manualCityTag.isEmpty ()
+      && isValidCoordinatePair (m_manualLatitude, m_manualLongitude))
+    {
+      m_manualCityTag = QStringLiteral ("geo:%1,%2")
+                            .arg (m_manualLatitude, 0, 'f', 6)
+                            .arg (m_manualLongitude, 0, 'f', 6);
+    }
+  m_manualCityLanguage
+      = suggestion.value ("language").toString ().trimmed ();
+  if (m_manualCityLanguage.isEmpty ())
+    {
+      m_manualCityLanguage = m_provider->currentLanguageTag ();
+    }
   m_hasManualSelection
       = !m_manualCity.isEmpty ()
         && isValidCoordinatePair (m_manualLatitude, m_manualLongitude);

@@ -252,6 +252,7 @@ def build_cities() -> tuple[list[dict], int]:
         seen.add(key)
         cities.append(
             {
+                "tag": f"cn:{row['id']}",
                 "name": name,
                 "prefecture": prefecture,
                 "province": province,
@@ -330,6 +331,7 @@ def generate_cpp(cities: list[dict]) -> str:
         "  const char *initials;   // Pinyin initials, lower-case",
         "  float latitude;",
         "  float longitude;",
+        "  const char *tag;        // stable identifier, e.g. cn:370505",
         "};",
         "",
         "// NOLINTBEGIN(modernize-avoid-c-arrays)",
@@ -340,7 +342,8 @@ def generate_cpp(cities: list[dict]) -> str:
             f'  {{ u8"{cpp_str(c["name"])}", u8"{cpp_str(c["prefecture"])}", '
             f'u8"{cpp_str(c["province"])}", '
             f'"{cpp_str(c["pinyin"])}", "{cpp_str(c["initials"])}", '
-            f'{c["latitude"]:.4f}f, {c["longitude"]:.4f}f }},'
+            f'{c["latitude"]:.4f}f, {c["longitude"]:.4f}f, '
+            f'"{cpp_str(c["tag"])}" }},'
         )
     lines += [
         "};",
@@ -427,6 +430,7 @@ def generate_cpp(cities: list[dict]) -> str:
         "          { QStringLiteral (\"longitude\"),   static_cast<double> (e.longitude) },",
         "          { QStringLiteral (\"country\"),     QStringLiteral (\"中国\") },",
         "          { QStringLiteral (\"admin1\"),      province },",
+        "          { QStringLiteral (\"tag\"),         QString::fromLatin1 (e.tag) },",
         "      });",
         "    }",
         "",
