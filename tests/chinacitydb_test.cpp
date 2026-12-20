@@ -95,18 +95,23 @@ ChinaCityDbTest::currentAdministrativeDivisionNames_data ()
   QTest::addColumn<QString> ("expectedName");
   QTest::addColumn<QString> ("expectedDisplayName");
 
+  for (const char *query : { "qinglongmanzuzizhixian", "qlmzzzx" })
+    QTest::newRow (query) << QString::fromLatin1 (query)
+                          << QStringLiteral ("青龙满族自治县")
+                          << QStringLiteral (
+                                 "青龙满族自治县, 秦皇岛市, 河北省");
   QTest::newRow ("kenli") << QStringLiteral ("垦利")
                           << QStringLiteral ("垦利区")
                           << QStringLiteral ("垦利区, 东营市, 山东省");
-  QTest::newRow ("kenli-pinyin") << QStringLiteral ("kenli")
-                                 << QStringLiteral ("垦利区")
-                                 << QStringLiteral ("垦利区, 东营市, 山东省");
-  QTest::newRow ("wendeng") << QStringLiteral ("文登")
-                            << QStringLiteral ("文登区")
-                            << QStringLiteral ("文登区, 威海市, 山东省");
-  QTest::newRow ("penglai") << QStringLiteral ("蓬莱")
-                            << QStringLiteral ("蓬莱区")
-                            << QStringLiteral ("蓬莱区, 烟台市, 山东省");
+  QTest::newRow ("kenli-pinyin")
+      << QStringLiteral ("kenli") << QStringLiteral ("垦利区")
+      << QStringLiteral ("垦利区, 东营市, 山东省");
+  QTest::newRow ("wendeng")
+      << QStringLiteral ("文登") << QStringLiteral ("文登区")
+      << QStringLiteral ("文登区, 威海市, 山东省");
+  QTest::newRow ("penglai")
+      << QStringLiteral ("蓬莱") << QStringLiteral ("蓬莱区")
+      << QStringLiteral ("蓬莱区, 烟台市, 山东省");
   QTest::newRow ("municipality-district")
       << QStringLiteral ("渝中") << QStringLiteral ("渝中区")
       << QStringLiteral ("渝中区, 重庆市");
@@ -149,14 +154,16 @@ void
 ChinaCityDbTest::abolishedDivisionNamesAreNotSuggested ()
 {
   const QStringList obsoleteNames = {
-    QStringLiteral ("垦利县"), QStringLiteral ("文登市"),
-    QStringLiteral ("长岛县"), QStringLiteral ("蓬莱市"),
+    QStringLiteral ("垦利县"),
+    QStringLiteral ("文登市"),
+    QStringLiteral ("长岛县"),
+    QStringLiteral ("蓬莱市"),
   };
   const QStringList queries = {
-    QStringLiteral ("垦利"), QStringLiteral ("文登"), QStringLiteral ("长岛"),
-    QStringLiteral ("蓬莱"), QStringLiteral ("垦利县"),
-    QStringLiteral ("文登市"), QStringLiteral ("长岛县"),
-    QStringLiteral ("蓬莱市"),
+    QStringLiteral ("垦利"),   QStringLiteral ("文登"),
+    QStringLiteral ("长岛"),   QStringLiteral ("蓬莱"),
+    QStringLiteral ("垦利县"), QStringLiteral ("文登市"),
+    QStringLiteral ("长岛县"), QStringLiteral ("蓬莱市"),
   };
 
   for (const QString &query : queries)
@@ -164,10 +171,9 @@ ChinaCityDbTest::abolishedDivisionNamesAreNotSuggested ()
       const QVariantList results = ChinaCityDb::search (query, 8);
       for (const QVariant &resultValue : results)
         {
-          const QString shortName
-              = resultValue.toMap ()
-                    .value (QStringLiteral ("shortName"))
-                    .toString ();
+          const QString shortName = resultValue.toMap ()
+                                        .value (QStringLiteral ("shortName"))
+                                        .toString ();
           QVERIFY2 (!obsoleteNames.contains (shortName),
                     qPrintable (QStringLiteral ("Obsolete division '%1' "
                                                 "returned for query '%2'")

@@ -10,6 +10,7 @@
 # Affairs, and Amap/Tencent administrative divisions.
 #
 # Usage:
+#   python3 -m pip install pypinyin==0.55.0
 #   python3 scripts/generate_china_cities.py
 #
 # The script downloads ok_data_level3-4.csv.7z and ok_geo.csv.7z from the
@@ -23,6 +24,8 @@ import shutil
 import subprocess
 import sys
 import urllib.request
+
+from pypinyin import lazy_pinyin
 
 SCRIPT_DIR = pathlib.Path(__file__).parent
 PROJECT_DIR = SCRIPT_DIR.parent
@@ -39,29 +42,6 @@ DATA_FILES = {
 }
 
 csv.field_size_limit(sys.maxsize)
-
-# Common administrative suffixes that are not part of the dataset's pinyin
-# column when the short `name` omits the suffix.
-SUFFIX_PINYIN = [
-    ("特别行政区", "te bie xing zheng qu"),
-    ("维吾尔自治区", "wei wu er zi zhi qu"),
-    ("壮族自治区", "zhuang zu zi zhi qu"),
-    ("回族自治区", "hui zu zi zhi qu"),
-    ("自治区", "zi zhi qu"),
-    ("自治州", "zi zhi zhou"),
-    ("自治县", "zi zhi xian"),
-    ("自治旗", "zi zhi qi"),
-    ("地区", "di qu"),
-    ("林区", "lin qu"),
-    ("矿区", "kuang qu"),
-    ("新区", "xin qu"),
-    ("省", "sheng"),
-    ("市", "shi"),
-    ("区", "qu"),
-    ("县", "xian"),
-    ("旗", "qi"),
-    ("盟", "meng"),
-]
 
 # The Amap-derived ok_geo.csv has no coordinates for Taiwan.  Use approximate
 # WGS-84 county/city seat coordinates for the 20 county-level divisions; their
@@ -204,12 +184,12 @@ def make_pinyin(row: dict[str, str]) -> tuple[str, str]:
     syllables = row["pinyin"].split()
     name = row["name"]
     ext_name = row["ext_name"]
-    if ext_name != name and ext_name.startswith(name):
-        suffix = ext_name[len(name):]
-        for suffix_text, suffix_pinyin in SUFFIX_PINYIN:
-            if suffix.endswith(suffix_text):
-                syllables += suffix_pinyin.split()
-                break
+    # Preserve AreaCity's place-specific pronunciation and include every
+    # omitted character, e.g. 满族 as well as 自治县 in 青龙满族自治县.
+    if ext_name.startswith(name):
+        syllables.extend(lazy_pinyin(ext_name[len(name):]))
+    else:
+        syllables = lazy_pinyin(ext_name)
     pinyin = "".join(syllables).lower()
     initials = "".join(syllable[0] for syllable in syllables if syllable).lower()
     return pinyin, initials
