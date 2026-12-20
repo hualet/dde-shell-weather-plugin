@@ -257,6 +257,12 @@ private:
                                 double longitude, quint64 requestSerial);
   void fetchMetNoWeather (double latitude, double longitude,
                           quint64 requestSerial);
+  void requestOpenMeteoCitySearch (const QString &query,
+                                   quint64 requestSerial);
+  void enqueueNominatimCitySearch (const QString &query,
+                                   quint64 requestSerial);
+  void sendNominatimCitySearch (const QString &query,
+                                quint64 requestSerial);
   void fetchOpenMeteoWeather (double latitude, double longitude,
                               quint64 requestSerial);
   void fetchCityName (double latitude, double longitude,
@@ -325,6 +331,10 @@ private:
   QPointer<QNetworkReply> m_citySearchReply;
   bool m_isSearchingCities;
   quint64 m_citySearchRequestSerial;
+  QTimer *m_nominatimSearchTimer;
+  QString m_pendingNominatimQuery;
+  quint64 m_pendingNominatimSearchSerial;
+  qint64 m_lastNominatimSearchAtMs;
   quint64 m_weatherRequestSerial;
   quint64 m_weatherUpdateSerial;
   LocationLookupPurpose m_locationLookupPurpose;

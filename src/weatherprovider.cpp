@@ -191,6 +191,123 @@ uiLanguageCode ()
 }
 
 QString
+nominatimAcceptLanguage ()
+{
+  const QString language = uiLanguageCode ();
+  if (language == QLatin1String ("zh"))
+    {
+      const QStringList uiLanguages = QLocale::system ().uiLanguages ();
+      const QString first
+          = uiLanguages.isEmpty () ? QString () : uiLanguages.constFirst ();
+      if (first.contains (QLatin1String ("TW"), Qt::CaseInsensitive)
+          || first.contains (QLatin1String ("HK"), Qt::CaseInsensitive)
+          || first.contains (QLatin1String ("MO"), Qt::CaseInsensitive)
+          || first.contains (QLatin1String ("Hant"), Qt::CaseInsensitive))
+        {
+          return QStringLiteral ("zh-Hant");
+        }
+      return QStringLiteral ("zh-Hans");
+    }
+  return language.isEmpty () ? QStringLiteral ("en") : language;
+}
+
+bool
+containsCjk (const QString &text)
+{
+  return std::any_of (text.cbegin (), text.cend (), [] (QChar c) {
+    return c.unicode () >= 0x4e00 && c.unicode () <= 0x9fff;
+  });
+}
+
+QVariantList
+parseNominatimCitySearchResults (const QByteArray &data)
+{
+  QJsonParseError parseError;
+  const QJsonDocument doc = QJsonDocument::fromJson (data, &parseError);
+  if (parseError.error != QJsonParseError::NoError || !doc.isArray ())
+    {
+      return {};
+    }
+
+  QVariantList suggestions;
+  const QJsonArray results = doc.array ();
+  for (const QJsonValue &value : results)
+    {
+      const QJsonObject item = value.toObject ();
+      bool latitudeOk = false;
+      bool longitudeOk = false;
+      const double latitude
+          = item.value (QStringLiteral ("lat")).toString ().toDouble (
+              &latitudeOk);
+      const double longitude
+          = item.value (QStringLiteral ("lon")).toString ().toDouble (
+              &longitudeOk);
+      if (!latitudeOk || !longitudeOk || !std::isfinite (latitude)
+          || !std::isfinite (longitude) || latitude < -90.0
+          || latitude > 90.0 || longitude < -180.0 || longitude > 180.0)
+        {
+          continue;
+        }
+
+      QString name
+          = item.value (QStringLiteral ("name")).toString ().trimmed ();
+      if (name.isEmpty ())
+        {
+          continue;
+        }
+      const int slashIndex = name.indexOf (QLatin1Char ('/'));
+      if (slashIndex > 0)
+        {
+          name = name.left (slashIndex).trimmed ();
+        }
+
+      const QJsonObject address
+          = item.value (QStringLiteral ("address")).toObject ();
+      QString admin1
+          = address.value (QStringLiteral ("state")).toString ().trimmed ();
+      if (admin1.isEmpty ())
+        {
+          admin1 = address.value (QStringLiteral ("province"))
+                       .toString ()
+                       .trimmed ();
+        }
+      if (admin1.isEmpty ())
+        {
+          admin1 = address.value (QStringLiteral ("region"))
+                       .toString ()
+                       .trimmed ();
+        }
+      const QString country
+          = address.value (QStringLiteral ("country")).toString ().trimmed ();
+
+      QString displayName = name;
+      if (!admin1.isEmpty () && admin1 != name)
+        {
+          displayName += QStringLiteral (", ") + admin1;
+        }
+      if (!country.isEmpty () && country != name && country != admin1)
+        {
+          displayName += QStringLiteral (", ") + country;
+        }
+
+      suggestions.append (QVariantMap{
+          { QStringLiteral ("name"), name },
+          { QStringLiteral ("shortName"), name },
+          { QStringLiteral ("displayName"), displayName },
+          { QStringLiteral ("latitude"), latitude },
+          { QStringLiteral ("longitude"), longitude },
+          { QStringLiteral ("country"), country },
+          { QStringLiteral ("admin1"), admin1 },
+      });
+      if (suggestions.size () >= 8)
+        {
+          break;
+        }
+    }
+  return suggestions;
+}
+
+QString
 ipApiLanguageCodeForLocale (const QLocale &locale)
 {
   switch (locale.language ())
@@ -322,7 +439,9 @@ WeatherProvider::WeatherProvider (QObject *parent)
       m_manualLongitude (0), m_lastAutoLatitude (0), m_lastAutoLongitude (0),
       m_weatherReply (nullptr), m_ipLocationReply (nullptr),
       m_citySearchReply (nullptr), m_isSearchingCities (false),
-      m_citySearchRequestSerial (0), m_weatherRequestSerial (0),
+      m_citySearchRequestSerial (0), m_nominatimSearchTimer (nullptr),
+      m_pendingNominatimSearchSerial (0), m_lastNominatimSearchAtMs (0),
+      m_weatherRequestSerial (0),
       m_weatherUpdateSerial (0),
       m_locationLookupPurpose (LocationLookupPurpose::WeatherUpdate),
       m_locationRequestSerial (0), m_positionSource (nullptr),
@@ -753,6 +872,18 @@ WeatherProvider::searchCities (const QString &query)
   const QString trimmedQuery = query.trimmed ();
   const quint64 requestSerial = ++m_citySearchRequestSerial;
 
+  if (m_citySearchReply)
+    {
+      m_citySearchReply->abort ();
+      m_citySearchReply = nullptr;
+    }
+  if (m_nominatimSearchTimer)
+    {
+      m_nominatimSearchTimer->stop ();
+    }
+  m_pendingNominatimQuery.clear ();
+  m_pendingNominatimSearchSerial = 0;
+
   if (trimmedQuery.size () < 2)
     {
       m_isSearchingCities = false;
@@ -764,29 +895,22 @@ WeatherProvider::searchCities (const QString &query)
       return;
     }
 
-  // For Chinese-character queries always use the local database: the
-  // Open-Meteo geocoding API returns wrong results for queries such as
-  // "北京" (returns obscure villages instead of the capital).
-  //
-  // For ASCII / pinyin queries in a Chinese locale, try the local database
-  // first (it supports full-pinyin and initials matching, e.g. "beijing"
-  // and "bj" both return 北京市).  If the local database returns no match
-  // the query is forwarded to the remote API so that international cities
-  // (e.g. "london") still work.
-  const bool hasChinese = std::any_of (
-      trimmedQuery.cbegin (), trimmedQuery.cend (), [] (QChar c) {
-        return c.unicode () >= 0x4e00 && c.unicode () <= 0x9fff;
-      });
+  // Chinese/Japanese-character queries use the local database first because
+  // Open-Meteo's geocoder returns wrong results for names such as "北京".
+  // In a Chinese locale, pinyin/ASCII queries also try the local database
+  // (supporting full pinyin and initials such as "beijing" and "bj") before
+  // falling through to the global geocoders.
+  const bool hasCjk = containsCjk (trimmedQuery);
   const bool chineseLocale = ChinaCityDb::isChineseLocale (uiLanguageCode ());
 
-  if (hasChinese || chineseLocale)
+  if (hasCjk || chineseLocale)
     {
       const QVariantList localSuggestions
           = ChinaCityDb::search (trimmedQuery, 8);
       qInfo () << "City search local China DB"
                << "query=" << trimmedQuery
                << "hits=" << localSuggestions.size ();
-      if (!localSuggestions.isEmpty () || hasChinese)
+      if (!localSuggestions.isEmpty ())
         {
           m_isSearchingCities = false;
           if (m_citySuggestions != localSuggestions)
@@ -796,27 +920,120 @@ WeatherProvider::searchCities (const QString &query)
             }
           return;
         }
-      // No local results and no Chinese characters: fall through to API.
     }
 
+  if (hasCjk)
+    {
+      // Open-Meteo does not index native CJK names well ("东京" resolves to
+      // obscure Chinese villages and "纽约" returns nothing).  Use Nominatim
+      // with the UI language so worldwide cities work in native scripts.
+      enqueueNominatimCitySearch (trimmedQuery, requestSerial);
+      return;
+    }
+
+  requestOpenMeteoCitySearch (trimmedQuery, requestSerial);
+}
+
+void
+WeatherProvider::requestOpenMeteoCitySearch (const QString &query,
+                                             quint64 requestSerial)
+{
   QUrl url ("https://geocoding-api.open-meteo.com/v1/search");
   QUrlQuery urlQuery;
-  urlQuery.addQueryItem ("name", trimmedQuery);
+  urlQuery.addQueryItem ("name", query);
   urlQuery.addQueryItem ("count", QStringLiteral ("8"));
   urlQuery.addQueryItem ("language", uiLanguageCode ());
   urlQuery.addQueryItem ("format", QStringLiteral ("json"));
   url.setQuery (urlQuery);
 
   qInfo () << "City search request start"
-           << "query=" << trimmedQuery << "url=" << url.toString ();
+           << "query=" << query << "url=" << url.toString ();
 
   QNetworkRequest request (url);
   configureJsonRequest (&request);
 
   QNetworkReply *reply = m_networkManager->get (request);
   reply->setProperty ("requestStartedAt", nowMs ());
-  reply->setProperty ("query", trimmedQuery);
+  reply->setProperty ("query", query);
   reply->setProperty ("searchSerial", static_cast<qulonglong> (requestSerial));
+  reply->setProperty ("searchProvider", QStringLiteral ("open-meteo"));
+  m_citySearchReply = reply;
+  m_isSearchingCities = true;
+
+  connect (reply, &QNetworkReply::finished, this,
+           [this, reply] () { onCitySearchReplyFinished (reply); });
+}
+
+void
+WeatherProvider::enqueueNominatimCitySearch (const QString &query,
+                                             quint64 requestSerial)
+{
+  if (!m_nominatimSearchTimer)
+    {
+      m_nominatimSearchTimer = new QTimer (this);
+      m_nominatimSearchTimer->setSingleShot (true);
+      connect (m_nominatimSearchTimer, &QTimer::timeout, this, [this] () {
+        if (m_pendingNominatimQuery.isEmpty ()
+            || m_pendingNominatimSearchSerial != m_citySearchRequestSerial)
+          {
+            m_pendingNominatimQuery.clear ();
+            return;
+          }
+        const QString pendingQuery = m_pendingNominatimQuery;
+        const quint64 pendingSerial = m_pendingNominatimSearchSerial;
+        m_pendingNominatimQuery.clear ();
+        sendNominatimCitySearch (pendingQuery, pendingSerial);
+      });
+    }
+
+  // Nominatim's public API allows at most one request per second.
+  constexpr qint64 kMinIntervalMs = 1100;
+  const qint64 now = nowMs ();
+  const qint64 elapsed = m_lastNominatimSearchAtMs > 0
+                             ? now - m_lastNominatimSearchAtMs
+                             : kMinIntervalMs;
+  if (elapsed >= kMinIntervalMs)
+    {
+      sendNominatimCitySearch (query, requestSerial);
+      return;
+    }
+
+  m_pendingNominatimQuery = query;
+  m_pendingNominatimSearchSerial = requestSerial;
+  m_isSearchingCities = true;
+  m_nominatimSearchTimer->start (static_cast<int> (kMinIntervalMs - elapsed));
+}
+
+void
+WeatherProvider::sendNominatimCitySearch (const QString &query,
+                                          quint64 requestSerial)
+{
+  m_lastNominatimSearchAtMs = nowMs ();
+
+  QUrl url (QStringLiteral ("https://nominatim.openstreetmap.org/search"));
+  QUrlQuery urlQuery;
+  urlQuery.addQueryItem ("q", query);
+  urlQuery.addQueryItem ("format", QStringLiteral ("jsonv2"));
+  urlQuery.addQueryItem ("addressdetails", QStringLiteral ("1"));
+  urlQuery.addQueryItem ("limit", QStringLiteral ("8"));
+  urlQuery.addQueryItem ("accept-language", nominatimAcceptLanguage ());
+  url.setQuery (urlQuery);
+
+  qInfo() << "Global city search request start"
+          << "provider=nominatim" << "query=" << query;
+
+  QNetworkRequest request (url);
+  configureJsonRequest (&request);
+  request.setRawHeader (
+      "User-Agent",
+      "dde-shell-weather-plugin/1.6.4 "
+      "(https://github.com/hualet/dde-shell-weather-plugin)");
+
+  QNetworkReply *reply = m_networkManager->get (request);
+  reply->setProperty ("requestStartedAt", nowMs ());
+  reply->setProperty ("query", query);
+  reply->setProperty ("searchSerial", static_cast<qulonglong> (requestSerial));
+  reply->setProperty ("searchProvider", QStringLiteral ("nominatim"));
   m_citySearchReply = reply;
   m_isSearchingCities = true;
 
@@ -1515,75 +1732,109 @@ WeatherProvider::onCitySearchReplyFinished (QNetworkReply *reply)
   const qint64 startedAt = reply->property ("requestStartedAt").toLongLong ();
   const qint64 elapsedMs = startedAt > 0 ? nowMs () - startedAt : -1;
   const QString query = reply->property ("query").toString ();
+  const QString provider
+      = reply->property ("searchProvider").toString ();
   const QVariant httpStatus
       = reply->attribute (QNetworkRequest::HttpStatusCodeAttribute);
 
-  qInfo () << "City search request finished"
-           << "query=" << query << "elapsedMs=" << elapsedMs
-           << "httpStatus=" << httpStatus
+  qInfo() << "City search request finished"
+           << "provider=" << provider << "query=" << query
+           << "elapsedMs=" << elapsedMs << "httpStatus=" << httpStatus
            << "networkError=" << reply->error ();
 
   if (!isLatestReply)
     {
-      qInfo () << "Ignoring stale city search reply"
+      qInfo() << "Ignoring stale city search reply"
                << "replySerial=" << requestSerial
                << "currentSerial=" << m_citySearchRequestSerial;
       reply->deleteLater ();
       return;
     }
 
-  m_isSearchingCities = false;
-
   QVariantList suggestions;
+  bool fallbackToNominatim = false;
 
-  if (reply->error () == QNetworkReply::NoError)
+  if (provider == QLatin1String ("nominatim"))
     {
-      const QJsonDocument doc = QJsonDocument::fromJson (reply->readAll ());
-      const QJsonArray results = doc.object ()["results"].toArray ();
-
-      for (const QJsonValue &value : results)
+      m_isSearchingCities = false;
+      if (reply->error () == QNetworkReply::NoError)
         {
-          const QJsonObject item = value.toObject ();
-          const QString name = item["name"].toString ().trimmed ();
-          if (name.isEmpty ())
-            {
-              continue;
-            }
-
-          const QString admin1 = item["admin1"].toString ().trimmed ();
-          const QString country = item["country"].toString ().trimmed ();
-
-          QString shortName = name;
-          if (!admin1.isEmpty () && admin1 != name)
-            {
-              shortName += QStringLiteral (", ") + admin1;
-            }
-
-          QString displayName = shortName;
-          if (!country.isEmpty () && country != admin1 && country != name)
-            {
-              displayName += QStringLiteral (", ") + country;
-            }
-
-          suggestions.append (QVariantMap{
-              { "name", name },
-              { "shortName", shortName },
-              { "displayName", displayName },
-              { "latitude", item["latitude"].toDouble () },
-              { "longitude", item["longitude"].toDouble () },
-              { "country", country },
-              { "admin1", admin1 },
-          });
+          suggestions = parseNominatimCitySearchResults (reply->readAll ());
+        }
+      else if (reply->error () != QNetworkReply::OperationCanceledError)
+        {
+          qWarning () << "Global city search failed"
+                      << "query=" << query << "elapsedMs=" << elapsedMs
+                      << "message=" << reply->errorString ();
         }
     }
-  else if (reply->error () != QNetworkReply::OperationCanceledError)
+  else
     {
-      qWarning () << "City search failed"
-                  << "query=" << query << "elapsedMs=" << elapsedMs
-                  << "message=" << reply->errorString ();
+      m_isSearchingCities = false;
+      if (reply->error () == QNetworkReply::NoError)
+        {
+          const QJsonDocument doc
+              = QJsonDocument::fromJson (reply->readAll ());
+          const QJsonArray results = doc.object ()["results"].toArray ();
+
+          for (const QJsonValue &value : results)
+            {
+              const QJsonObject item = value.toObject ();
+              const QString name = item["name"].toString ().trimmed ();
+              if (name.isEmpty ())
+                {
+                  continue;
+                }
+
+              const QString admin1 = item["admin1"].toString ().trimmed ();
+              const QString country = item["country"].toString ().trimmed ();
+
+              QString shortName = name;
+              if (!admin1.isEmpty () && admin1 != name)
+                {
+                  shortName += QStringLiteral (", ") + admin1;
+                }
+
+              QString displayName = shortName;
+              if (!country.isEmpty () && country != admin1
+                  && country != name)
+                {
+                  displayName += QStringLiteral (", ") + country;
+                }
+
+              suggestions.append (QVariantMap{
+                  { "name", name },
+                  { "shortName", shortName },
+                  { "displayName", displayName },
+                  { "latitude", item["latitude"].toDouble () },
+                  { "longitude", item["longitude"].toDouble () },
+                  { "country", country },
+                  { "admin1", admin1 },
+              });
+            }
+          if (suggestions.isEmpty ())
+            {
+              fallbackToNominatim = true;
+            }
+        }
+      else if (reply->error () != QNetworkReply::OperationCanceledError)
+        {
+          qWarning () << "City search failed"
+                      << "query=" << query << "elapsedMs=" << elapsedMs
+                      << "message=" << reply->errorString ();
+          fallbackToNominatim = true;
+        }
     }
 
   reply->deleteLater ();
+
+  if (fallbackToNominatim)
+    {
+      qInfo() << "Falling back to Nominatim city search"
+              << "query=" << query;
+      enqueueNominatimCitySearch (query, requestSerial);
+      return;
+    }
 
   if (m_citySuggestions != suggestions)
     {
