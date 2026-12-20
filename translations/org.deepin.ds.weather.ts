@@ -90,6 +90,58 @@
         <source>Locating...</source>
         <translation>Locating...</translation>
     </message>
+    <message>
+        <source>Search city</source>
+        <translation>Search city</translation>
+    </message>
+    <message>
+        <source>Display name (editable)</source>
+        <translation>Display name (editable)</translation>
+    </message>
+    <message>
+        <source>Enter a display name</source>
+        <translation>Enter a display name</translation>
+    </message>
+    <message>
+        <source>City names are for reference only. Names for foreign or smaller cities may be inaccurate or fall back to the original or English name. You can edit the display name at any time; changing it does not affect weather lookup.</source>
+        <translation>City names are for reference only. Names for foreign or smaller cities may be inaccurate or fall back to the original or English name. You can edit the display name at any time; changing it does not affect weather lookup.</translation>
+    </message>
+    <message>
+        <source>Coordinates</source>
+        <translation>Coordinates</translation>
+    </message>
+    <message>
+        <source>Latitude (-90 to 90)</source>
+        <translation>Latitude (-90 to 90)</translation>
+    </message>
+    <message>
+        <source>Longitude (-180 to 180)</source>
+        <translation>Longitude (-180 to 180)</translation>
+    </message>
+    <message>
+        <source>Enter a valid latitude (-90 to 90) and longitude (-180 to 180).</source>
+        <translation>Enter a valid latitude (-90 to 90) and longitude (-180 to 180).</translation>
+    </message>
+    <message>
+        <source>No matching city found. Check the spelling, or fill in a custom city name and coordinates below.</source>
+        <translation>No matching city found. Check the spelling, or fill in a custom city name and coordinates below.</translation>
+    </message>
+    <message>
+        <source>No translation is available for the current language; showing the original name. You can edit the display name above.</source>
+        <translation>No translation is available for the current language; showing the original name. You can edit the display name above.</translation>
+    </message>
+    <message>
+        <source>Pick on map</source>
+        <translation>Pick on map</translation>
+    </message>
+    <message>
+        <source>Hide map</source>
+        <translation>Hide map</translation>
+    </message>
+    <message>
+        <source>Click the map to pick coordinates</source>
+        <translation>Click the map to pick coordinates</translation>
+    </message>
 </context>
 <context>
     <name>WeatherProvider</name>

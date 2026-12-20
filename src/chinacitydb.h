@@ -37,7 +37,14 @@ public:
    * @return A QVariantList where each element is a QVariantMap compatible
    *         with the format expected by LocationSettingsDialog.
    */
-  static QVariantList search (const QString &query, int limit = 8);
+  static QVariantList search (const QString &query, int limit = 8,
+                              const QString &languageTag = QString ());
+
+  /**
+   * @brief Find a city by stable tag and return localized result.
+   */
+  static QVariantMap findByTag (const QString &tag,
+                                const QString &languageTag = QString ());
 
   /**
    * @brief Returns true when @p langCode looks like a Chinese locale.

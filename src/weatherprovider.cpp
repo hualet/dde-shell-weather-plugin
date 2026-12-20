@@ -3,6 +3,7 @@
 
 #include "weatherprovider.h"
 #include "chinacitydb.h"
+#include "worldcitydb.h"
 #include <QDBusConnection>
 #include <QDateTime>
 #include <QDebug>
@@ -464,7 +465,7 @@ WeatherProvider::WeatherProvider (QObject *parent)
       m_isSearchingCities (false),
       m_citySearchRequestSerial (0), m_nominatimSearchTimer (nullptr),
       m_pendingNominatimSearchSerial (0), m_lastNominatimSearchAtMs (0),
-      m_weatherRequestSerial (0),
+      m_manualCityNameCustomized (false), m_weatherRequestSerial (0),
       m_weatherUpdateSerial (0),
       m_locationLookupPurpose (LocationLookupPurpose::WeatherUpdate),
       m_locationRequestSerial (0), m_positionSource (nullptr),
@@ -576,7 +577,7 @@ WeatherProvider::initialize ()
   if (!m_autoLocationEnabled && hasManualLocationPreference ())
     {
       ++m_locationRequestSerial;
-      if (!m_manualCityTag.isEmpty ()
+      if (!m_manualCityNameCustomized && !m_manualCityTag.isEmpty ()
           && m_manualCityLanguage != nominatimAcceptLanguage ())
         {
           requestManualCityLocalization ();
@@ -592,7 +593,7 @@ void
 WeatherProvider::restoreLocationPreference (
     bool autoLocationEnabled, const QString &manualCity, double manualLatitude,
     double manualLongitude, const QString &manualCityTag,
-    const QString &manualCityLanguage)
+    const QString &manualCityLanguage, bool manualCityNameCustomized)
 {
   m_autoLocationEnabled = autoLocationEnabled;
   m_manualCity = manualCity.trimmed ();
@@ -600,6 +601,7 @@ WeatherProvider::restoreLocationPreference (
   m_manualLongitude = manualLongitude;
   m_manualCityTag = manualCityTag.trimmed ();
   m_manualCityLanguage = manualCityLanguage.trimmed ();
+  m_manualCityNameCustomized = manualCityNameCustomized;
 
   emit locationPreferenceChanged ();
 }
@@ -608,7 +610,7 @@ void
 WeatherProvider::setLocationPreference (
     bool autoLocationEnabled, const QString &manualCity, double manualLatitude,
     double manualLongitude, const QString &manualCityTag,
-    const QString &manualCityLanguage)
+    const QString &manualCityLanguage, bool manualCityNameCustomized)
 {
   const QString normalizedManualCity = manualCity.trimmed ();
   const QString normalizedTag = manualCityTag.trimmed ();
@@ -618,6 +620,7 @@ WeatherProvider::setLocationPreference (
         || m_manualCity != normalizedManualCity
         || m_manualCityTag != normalizedTag
         || m_manualCityLanguage != normalizedLanguage
+        || m_manualCityNameCustomized != manualCityNameCustomized
         || !qFuzzyCompare (m_manualLatitude + 1.0, manualLatitude + 1.0)
         || !qFuzzyCompare (m_manualLongitude + 1.0, manualLongitude + 1.0);
 
@@ -628,6 +631,7 @@ WeatherProvider::setLocationPreference (
   m_manualLongitude = manualLongitude;
   m_manualCityTag = normalizedTag;
   m_manualCityLanguage = normalizedLanguage;
+  m_manualCityNameCustomized = manualCityNameCustomized;
   if (!m_manualCityTag.isEmpty () && m_manualCityLanguage.isEmpty ())
     {
       m_manualCityLanguage = nominatimAcceptLanguage ();
@@ -693,6 +697,12 @@ QString
 WeatherProvider::manualLocationLanguage () const
 {
   return m_manualCityLanguage;
+}
+
+bool
+WeatherProvider::manualLocationNameCustomized () const
+{
+  return m_manualCityNameCustomized;
 }
 
 QString
@@ -975,8 +985,9 @@ WeatherProvider::searchCities (const QString &query)
 
   if (hasCjk || chineseLocale)
     {
+      const QString outputLanguage = nominatimAcceptLanguage ();
       const QVariantList localSuggestions
-          = ChinaCityDb::search (trimmedQuery, 8);
+          = ChinaCityDb::search (trimmedQuery, 8, outputLanguage);
       qInfo () << "City search local China DB"
                << "query=" << trimmedQuery
                << "hits=" << localSuggestions.size ();
@@ -1007,6 +1018,26 @@ WeatherProvider::searchCities (const QString &query)
           emit citySearchFinished (true);
           return;
         }
+    }
+
+  const QString worldLanguage = nominatimAcceptLanguage ();
+  const QVariantList worldSuggestions
+      = WorldCityDb::search (trimmedQuery, 8, worldLanguage);
+  qInfo () << "City search world DB"
+           << "query=" << trimmedQuery
+           << "language=" << worldLanguage
+           << "hits=" << worldSuggestions.size ();
+  if (!worldSuggestions.isEmpty ())
+    {
+      m_isSearchingCities = false;
+      const bool changed = m_citySuggestions != worldSuggestions;
+      m_citySuggestions = worldSuggestions;
+      if (changed || !worldSuggestions.isEmpty ())
+        {
+          emit citySuggestionsChanged ();
+        }
+      emit citySearchFinished (true);
+      return;
     }
 
   if (hasCjk || chineseLocale)
@@ -1133,7 +1164,7 @@ void
 WeatherProvider::requestManualCityLocalization ()
 {
   const QString tag = m_manualCityTag.trimmed ();
-  if (tag.isEmpty ())
+  if (tag.isEmpty () || m_manualCityNameCustomized)
     {
       return;
     }
@@ -1141,6 +1172,32 @@ WeatherProvider::requestManualCityLocalization ()
   if (language == m_manualCityLanguage)
     {
       return;
+    }
+
+  if (tag.startsWith (QLatin1String ("geonames:"))
+      || tag.startsWith (QLatin1String ("cn:")))
+    {
+      const QVariantMap localized
+          = tag.startsWith (QLatin1String ("geonames:"))
+                ? WorldCityDb::findByTag (tag, language)
+                : ChinaCityDb::findByTag (tag, language);
+      const QString localizedName
+          = localized.value (QStringLiteral ("shortName"))
+                .toString ()
+                .trimmed ();
+      if (!localizedName.isEmpty ())
+        {
+          qInfo () << "Manual city localized from local database"
+                   << "tag=" << tag << "language=" << language
+                   << "city=" << localizedName;
+          m_manualCity = localizedName;
+          m_manualCityLanguage = language;
+          m_manualCityNameCustomized = false;
+          m_weatherData.city = localizedName;
+          emit manualLocationLocalized (localizedName, language);
+          emit weatherChanged ();
+          return;
+        }
     }
 
   QUrl url;
@@ -1301,6 +1358,7 @@ WeatherProvider::onManualCityLocalizationFinished (QNetworkReply *reply)
            << "tag=" << tag << "language=" << language << "city=" << name;
   m_manualCity = name;
   m_manualCityLanguage = language;
+  m_manualCityNameCustomized = false;
   m_weatherData.city = name;
   emit manualLocationLocalized (name, language);
   emit weatherChanged ();

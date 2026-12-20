@@ -90,6 +90,58 @@
         <source>Locating...</source>
         <translation>定位中...</translation>
     </message>
+    <message>
+        <source>Search city</source>
+        <translation>搜尋城市</translation>
+    </message>
+    <message>
+        <source>Display name (editable)</source>
+        <translation>顯示名稱（可修改）</translation>
+    </message>
+    <message>
+        <source>Enter a display name</source>
+        <translation>輸入顯示名稱</translation>
+    </message>
+    <message>
+        <source>City names are for reference only. Names for foreign or smaller cities may be inaccurate or fall back to the original or English name. You can edit the display name at any time; changing it does not affect weather lookup.</source>
+        <translation>城市名稱僅供參考。國外或較小城市的名稱可能不準確，或回退為原文／英文。您可以隨時修改顯示名稱；修改名稱不會影響天氣查詢。</translation>
+    </message>
+    <message>
+        <source>Coordinates</source>
+        <translation>經緯度</translation>
+    </message>
+    <message>
+        <source>Latitude (-90 to 90)</source>
+        <translation>緯度（-90 到 90）</translation>
+    </message>
+    <message>
+        <source>Longitude (-180 to 180)</source>
+        <translation>經度（-180 到 180）</translation>
+    </message>
+    <message>
+        <source>Enter a valid latitude (-90 to 90) and longitude (-180 to 180).</source>
+        <translation>請輸入有效的緯度（-90 到 90）和經度（-180 到 180）。</translation>
+    </message>
+    <message>
+        <source>No matching city found. Check the spelling, or fill in a custom city name and coordinates below.</source>
+        <translation>未找到符合的城市，請檢查拼寫，或在下方填寫自訂城市名稱和經緯度。</translation>
+    </message>
+    <message>
+        <source>No translation is available for the current language; showing the original name. You can edit the display name above.</source>
+        <translation>目前語言暫無譯名，已顯示原文。您可以在上方修改顯示名稱。</translation>
+    </message>
+    <message>
+        <source>Pick on map</source>
+        <translation>地圖選點</translation>
+    </message>
+    <message>
+        <source>Hide map</source>
+        <translation>收起地圖</translation>
+    </message>
+    <message>
+        <source>Click the map to pick coordinates</source>
+        <translation>點擊地圖選擇經緯度</translation>
+    </message>
 </context>
 <context>
     <name>WeatherProvider</name>

@@ -18,6 +18,8 @@ private slots:
   void duplicateDistrictNamesRemainSearchable ();
   void currentAdministrativeDivisionNames_data ();
   void currentAdministrativeDivisionNames ();
+  void traditionalChineseNames ();
+  void findByTag ();
   void abolishedDivisionNamesAreNotSuggested ();
 };
 
@@ -151,6 +153,48 @@ ChinaCityDbTest::currentAdministrativeDivisionNames ()
   QFAIL (
       qPrintable (QStringLiteral ("Missing expected result for query '%1': %2")
                       .arg (query, expectedName)));
+}
+
+void
+ChinaCityDbTest::traditionalChineseNames ()
+{
+  const QVariantList results
+      = ChinaCityDb::search (QStringLiteral ("垦利"), 8,
+                             QStringLiteral ("zh-Hant"));
+  bool found = false;
+  for (const QVariant &value : results)
+    {
+      const QVariantMap result = value.toMap ();
+      if (result.value (QStringLiteral ("tag")).toString ()
+          != QStringLiteral ("cn:370505"))
+        {
+          continue;
+        }
+      QCOMPARE (result.value (QStringLiteral ("name")).toString (),
+                QStringLiteral ("墾利區"));
+      QCOMPARE (result.value (QStringLiteral ("displayName")).toString (),
+                QStringLiteral ("墾利區, 東營市, 山東省"));
+      QCOMPARE (result.value (QStringLiteral ("country")).toString (),
+                QStringLiteral ("中國"));
+      found = true;
+    }
+  QVERIFY (found);
+}
+
+void
+ChinaCityDbTest::findByTag ()
+{
+  const QVariantMap simplified
+      = ChinaCityDb::findByTag (QStringLiteral ("cn:370505"),
+                                QStringLiteral ("zh-Hans"));
+  QCOMPARE (simplified.value (QStringLiteral ("shortName")).toString (),
+            QStringLiteral ("垦利区"));
+  const QVariantMap traditional
+      = ChinaCityDb::findByTag (QStringLiteral ("cn:370505"),
+                                QStringLiteral ("zh-Hant"));
+  QCOMPARE (traditional.value (QStringLiteral ("shortName")).toString (),
+            QStringLiteral ("墾利區"));
+  QVERIFY (ChinaCityDb::findByTag (QStringLiteral ("cn:0")).isEmpty ());
 }
 
 void

@@ -83,12 +83,14 @@ public:
       bool autoLocationEnabled, const QString &manualCity,
       double manualLatitude, double manualLongitude,
       const QString &manualCityTag = QString (),
-      const QString &manualCityLanguage = QString ());
+      const QString &manualCityLanguage = QString (),
+      bool manualCityNameCustomized = false);
   void setLocationPreference (bool autoLocationEnabled,
                               const QString &manualCity, double manualLatitude,
                               double manualLongitude,
                               const QString &manualCityTag = QString (),
-                              const QString &manualCityLanguage = QString ());
+                              const QString &manualCityLanguage = QString (),
+                              bool manualCityNameCustomized = false);
 
   // Property getters
   QString
@@ -182,6 +184,7 @@ public:
   double manualLocationLongitude () const;
   QString manualLocationTag () const;
   QString manualLocationLanguage () const;
+  bool manualLocationNameCustomized () const;
   QString currentLanguageTag () const;
   QString autoLocationCity () const;
   QVariantList citySuggestions () const;
@@ -348,6 +351,7 @@ private:
   qint64 m_lastNominatimSearchAtMs;
   QString m_manualCityTag;
   QString m_manualCityLanguage;
+  bool m_manualCityNameCustomized;
   quint64 m_weatherRequestSerial;
   quint64 m_weatherUpdateSerial;
   LocationLookupPurpose m_locationLookupPurpose;

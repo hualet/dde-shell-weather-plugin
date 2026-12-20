@@ -22,6 +22,11 @@ add_library(ds-weather-applet SHARED
     src/animatedsvgitem.cpp
     src/chinacitydb.h
     src/chinacitydb.cpp
+    src/worldcitydb.h
+    src/worldcitydb.cpp
+    src/coordinatemap.h
+    src/coordinatemap.cpp
+    src/worldcitydb.qrc
     src/locationsettingsdialog.h
     src/locationsettingsdialog.cpp
     src/weatherapplet.h
@@ -196,4 +201,16 @@ if(BUILD_TESTING)
 
     target_link_libraries(chinacitydb_tests PRIVATE Qt6::Core Qt6::Test)
     add_test(NAME chinacitydb_tests COMMAND chinacitydb_tests)
+
+    add_executable(worldcitydb_tests
+        tests/worldcitydb_test.cpp
+        src/worldcitydb.h
+        src/worldcitydb.cpp
+        src/worldcitydb.qrc
+    )
+    target_include_directories(worldcitydb_tests PRIVATE
+        ${CMAKE_CURRENT_SOURCE_DIR}/src
+    )
+    target_link_libraries(worldcitydb_tests PRIVATE Qt6::Core Qt6::Test)
+    add_test(NAME worldcitydb_tests COMMAND worldcitydb_tests)
 endif()
