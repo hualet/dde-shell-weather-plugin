@@ -86,6 +86,66 @@
         <source>Locating...</source>
         <translation>위치 찾는 중...</translation>
     </message>
+    <message>
+        <source>No matching city found. Check the spelling.</source>
+        <translation>일치하는 도시를 찾을 수 없습니다. 철자를 확인하세요.</translation>
+    </message>
+    <message>
+        <source>Search city</source>
+        <translation>도시 검색</translation>
+    </message>
+    <message>
+        <source>Display name</source>
+        <translation>표시 이름</translation>
+    </message>
+    <message>
+        <source>Enter a display name</source>
+        <translation>표시 이름 입력</translation>
+    </message>
+    <message>
+        <source>City names are for reference only. Names for places outside the People's Republic of China or smaller cities may be inaccurate or fall back to the original or English name. You can edit the display name at any time; changing it does not affect weather lookup.</source>
+        <translation>도시 이름은 참고용입니다. 중화인민공화국 전역 외 또는 작은 도시의 이름은 부정확할 수 있으며 원래 이름이나 영어 이름으로 대체될 수 있습니다. 표시 이름은 언제든지 편집할 수 있으며, 변경해도 날씨 조회에는 영향을 주지 않습니다.</translation>
+    </message>
+    <message>
+        <source>Coordinates</source>
+        <translation>좌표</translation>
+    </message>
+    <message>
+        <source>Latitude (-90 to 90)</source>
+        <translation>위도 (-90~90)</translation>
+    </message>
+    <message>
+        <source>Longitude (-180 to 180)</source>
+        <translation>경도 (-180~180)</translation>
+    </message>
+    <message>
+        <source>Enter a valid latitude (-90 to 90) and longitude (-180 to 180).</source>
+        <translation>유효한 위도 (-90~90)와 경도 (-180~180)를 입력하세요.</translation>
+    </message>
+    <message>
+        <source>No matching city found. Check the spelling, or fill in a custom city name and coordinates below.</source>
+        <translation>일치하는 도시를 찾을 수 없습니다. 철자를 확인하거나 아래에 사용자 지정 도시 이름과 좌표를 입력하세요.</translation>
+    </message>
+    <message>
+        <source>No translation is available for the current language; showing the original name. You can edit the display name above.</source>
+        <translation>현재 언어에 사용 가능한 번역이 없어 원래 이름을 표시합니다. 위에서 표시 이름을 편집할 수 있습니다.</translation>
+    </message>
+    <message>
+        <source>Pick on map</source>
+        <translation>지도에서 선택</translation>
+    </message>
+    <message>
+        <source>Hide map</source>
+        <translation>지도 숨기기</translation>
+    </message>
+    <message>
+        <source>Click the map to pick coordinates</source>
+        <translation>지도를 클릭하여 좌표 선택</translation>
+    </message>
+    <message>
+        <source>Coordinates selected from the map.</source>
+        <translation>지도에서 좌표를 선택했습니다.</translation>
+    </message>
 </context>
 <context>
     <name>WeatherProvider</name>
@@ -255,6 +315,88 @@ Updated: %4</source>
     <message>
         <source>Settings</source>
         <translation>설정</translation>
+    </message>
+</context>
+<context>
+    <name>MapPickerDialog</name>
+    <message>
+        <source>Select coordinates</source>
+        <translation>좌표 선택</translation>
+    </message>
+    <message>
+        <source>Scroll to zoom, drag to pan, click to select a location. If the map has no detail when zoomed in, cancel and enter latitude and longitude manually.</source>
+        <translation>스크롤하여 확대/축소, 드래그하여 이동, 클릭하여 위치 선택. 확대해도 지도에 세부 정보가 없으면 취소하고 위도와 경도를 직접 입력하세요.</translation>
+    </message>
+    <message>
+        <source>Zoom out</source>
+        <translation>축소</translation>
+    </message>
+    <message>
+        <source>Zoom in</source>
+        <translation>확대</translation>
+    </message>
+    <message>
+        <source>Reset view</source>
+        <translation>보기 초기화</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>취소</translation>
+    </message>
+    <message>
+        <source>Finish and exit</source>
+        <translation>완료 및 종료</translation>
+    </message>
+    <message>
+        <source>No location selected</source>
+        <translation>선택한 위치 없음</translation>
+    </message>
+    <message>
+        <source>Coordinates: %1, %2</source>
+        <translation>좌표: %1, %2</translation>
+    </message>
+    <message>
+        <source>Map source:</source>
+        <translation>지도 소스:</translation>
+    </message>
+    <message>
+        <source>Esri Street Map</source>
+        <translation>Esri 거리 지도</translation>
+    </message>
+    <message>
+        <source>Esri Topo Map</source>
+        <translation>Esri 지형 지도</translation>
+    </message>
+    <message>
+        <source>OpenStreetMap</source>
+        <translation>OpenStreetMap</translation>
+    </message>
+    <message>
+        <source>Custom tiles</source>
+        <translation>사용자 지정 타일</translation>
+    </message>
+    <message>
+        <source>Custom tile source</source>
+        <translation>사용자 지정 타일 소스</translation>
+    </message>
+    <message>
+        <source>Tile URL template</source>
+        <translation>타일 URL 템플릿</translation>
+    </message>
+    <message>
+        <source>Tile attribution</source>
+        <translation>타일 저작자 표시</translation>
+    </message>
+    <message>
+        <source>Tile URL must contain {z}, {x} and {y} placeholders.</source>
+        <translation>타일 URL에는 {z}, {x}, {y} 자리 표시자가 포함되어야 합니다.</translation>
+    </message>
+</context>
+<context>
+    <name>CoordinateMapWidget</name>
+    <message>
+        <source>Loading map...</source>
+        <translation>지도 로딩 중...</translation>
     </message>
 </context>
 </TS>

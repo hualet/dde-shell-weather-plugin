@@ -86,6 +86,66 @@
         <source>Locating...</source>
         <translation>གནས་ཡུལ་འཚོལ་བཞིན་པ...</translation>
     </message>
+    <message>
+        <source>No matching city found. Check the spelling.</source>
+        <translation>མཐུན་པའི་གྲོང་ཁྱེར་མ་རྙེད། ཡི་གེ་འབྲི་སྟངས་ལ་ཞིབ་བཤེར་བྱེད་རོགས།</translation>
+    </message>
+    <message>
+        <source>Search city</source>
+        <translation>གྲོང་ཁྱེར་འཚོལ་བ།</translation>
+    </message>
+    <message>
+        <source>Display name</source>
+        <translation>སྟོན་པའི་མིང་།</translation>
+    </message>
+    <message>
+        <source>Enter a display name</source>
+        <translation>སྟོན་པའི་མིང་འཇུག་རོགས།</translation>
+    </message>
+    <message>
+        <source>City names are for reference only. Names for places outside the People's Republic of China or smaller cities may be inaccurate or fall back to the original or English name. You can edit the display name at any time; changing it does not affect weather lookup.</source>
+        <translation>གྲོང་ཁྱེར་གྱི་མིང་ནི་དཔྱད་གཞིར་མ་ཟད། ཀྲུང་ཧྭ་མི་དམངས་སྤྱི་མཐུན་རྒྱལ་ཁབ་ཀྱི་ས་མཚམས་ཕྱི་རོལ་གྱི་ས་གནས་དང་གྲོང་ཁྱེར་ཆུང་བའི་མིང་ཞིབ་ཕྲ་མིན་པ་དང་། ཡང་ན་དེབ་གཞིའི་མིང་དང་དབྱིན་ཇིའི་མིང་ལ་ལོག་སྤྲོད་བྱེད་སྲིད། ཁྱེད་ཀྱིས་སྟོན་པའི་མིང་ནམ་ཡང་བསྒྱུར་བཅོས་བྱེད་ཐུབ། མིང་བསྒྱུར་བཅོས་བྱས་པས་གནམ་གཤིས་འཚོལ་བར་ཤུགས་རྐྱེན་མི་ཐེབས།</translation>
+    </message>
+    <message>
+        <source>Coordinates</source>
+        <translation>ཟུར་ཚད།</translation>
+    </message>
+    <message>
+        <source>Latitude (-90 to 90)</source>
+        <translation>ཁྱོན་ཚད་ (-90 ནས་ 90)</translation>
+    </message>
+    <message>
+        <source>Longitude (-180 to 180)</source>
+        <translation>རིང་ཚད་ (-180 ནས་ 180)</translation>
+    </message>
+    <message>
+        <source>Enter a valid latitude (-90 to 90) and longitude (-180 to 180).</source>
+        <translation>ཁྱོན་ཚད་ཡང་དག་པ་ (-90 ནས་ 90) དང་རིང་ཚད་ (-180 ནས་ 180) འཇུག་རོགས།</translation>
+    </message>
+    <message>
+        <source>No matching city found. Check the spelling, or fill in a custom city name and coordinates below.</source>
+        <translation>མཐུན་པའི་གྲོང་ཁྱེར་མ་རྙེད། ཡི་གེ་འབྲི་སྟངས་ལ་ཞིབ་བཤེར་བྱེད་རོགས་སམ། འོག་ཏུ་རང་འདོད་ཀྱི་གྲོང་ཁྱེར་གྱི་མིང་དང་ཟུར་ཚད་འཇུག་རོགས།</translation>
+    </message>
+    <message>
+        <source>No translation is available for the current language; showing the original name. You can edit the display name above.</source>
+        <translation>ད་ལྟའི་སྐད་ཡིག་ལ་བསྒྱུར་བ་མེད། དེབ་གཞིའི་མིང་སྟོན་བཞིན་ཡོད། གོང་དུ་སྟོན་པའི་མིང་བསྒྱུར་བཅོས་བྱེད་ཐུབ།</translation>
+    </message>
+    <message>
+        <source>Pick on map</source>
+        <translation>ས་ཁྲའི་སྟེང་ནས་འདེམས་པ།</translation>
+    </message>
+    <message>
+        <source>Hide map</source>
+        <translation>ས་ཁྲ་ཡབ་པ།</translation>
+    </message>
+    <message>
+        <source>Click the map to pick coordinates</source>
+        <translation>ཟུར་ཚད་འདེམས་པར་ས་ཁྲར་མནོན་རོགས།</translation>
+    </message>
+    <message>
+        <source>Coordinates selected from the map.</source>
+        <translation>ས་ཁྲར་ནས་ཟུར་ཚད་བདམས་ཟིན།</translation>
+    </message>
 </context>
 <context>
     <name>WeatherProvider</name>
@@ -255,6 +315,88 @@ Updated: %4</source>
     <message>
         <source>Settings</source>
         <translation>སྒྲིག་འགོད།</translation>
+    </message>
+</context>
+<context>
+    <name>MapPickerDialog</name>
+    <message>
+        <source>Select coordinates</source>
+        <translation>ཟུར་ཚད་འདེམས་རོགས།</translation>
+    </message>
+    <message>
+        <source>Scroll to zoom, drag to pan, click to select a location. If the map has no detail when zoomed in, cancel and enter latitude and longitude manually.</source>
+        <translation>ཚད་གཞི་གཏོང་བར་འཁོར་ལྡེ་བརྒྱབ། སྒྲིལ་བར་འདྲུད། ས་གནས་འདེམས་པར་མནོན། གལ་ཏེ་ཚད་གཞི་ཆེ་རུ་བཏང་རྗེས་ས་ཁྲར་ཞིབ་ཕྲ་མེད་ན། ཕྱིར་འཐེན་བྱས་ནས་ཁྱོན་ཚད་དང་རིང་ཚད་ལག་བྲིས་སུ་འཇུག་རོགས།</translation>
+    </message>
+    <message>
+        <source>Zoom out</source>
+        <translation>ཆུང་རུ་གཏོང་བ།</translation>
+    </message>
+    <message>
+        <source>Zoom in</source>
+        <translation>ཆེ་རུ་གཏོང་བ།</translation>
+    </message>
+    <message>
+        <source>Reset view</source>
+        <translation>མཐོང་སྣང་བསྐྱར་སྒྲིག</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>ཕྱིར་འཐེན།</translation>
+    </message>
+    <message>
+        <source>Finish and exit</source>
+        <translation>མཇུག་སྒྲིལ་ནས་ཕྱིར་ཐོན།</translation>
+    </message>
+    <message>
+        <source>No location selected</source>
+        <translation>ས་གནས་མ་བདམས།</translation>
+    </message>
+    <message>
+        <source>Coordinates: %1, %2</source>
+        <translation>ཟུར་ཚད། %1, %2</translation>
+    </message>
+    <message>
+        <source>Map source:</source>
+        <translation>ས་ཁྲའི་ཡོང་ཁུངས།</translation>
+    </message>
+    <message>
+        <source>Esri Street Map</source>
+        <translation>Esri ལམ་ས་ཁྲ།</translation>
+    </message>
+    <message>
+        <source>Esri Topo Map</source>
+        <translation>Esri ས་ཁྲ།</translation>
+    </message>
+    <message>
+        <source>OpenStreetMap</source>
+        <translation>OpenStreetMap</translation>
+    </message>
+    <message>
+        <source>Custom tiles</source>
+        <translation>རང་འདོད་ཤོག་བུ།</translation>
+    </message>
+    <message>
+        <source>Custom tile source</source>
+        <translation>རང་འདོད་ཤོག་བུའི་ཡོང་ཁུངས།</translation>
+    </message>
+    <message>
+        <source>Tile URL template</source>
+        <translation>ཤོག་བུའི་URL མ་ཁྲ།</translation>
+    </message>
+    <message>
+        <source>Tile attribution</source>
+        <translation>ཤོག་བུའི་བྱིན་པ།</translation>
+    </message>
+    <message>
+        <source>Tile URL must contain {z}, {x} and {y} placeholders.</source>
+        <translation>ཤོག་བུའི་URL ལ་ {z}, {x} དང་ {y} ཚབ་རྟགས་ཡོད་དགོས།</translation>
+    </message>
+</context>
+<context>
+    <name>CoordinateMapWidget</name>
+    <message>
+        <source>Loading map...</source>
+        <translation>ས་ཁྲ་འཇུག་བཞིན་པ...</translation>
     </message>
 </context>
 </TS>

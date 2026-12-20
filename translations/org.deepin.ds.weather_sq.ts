@@ -86,6 +86,66 @@
         <source>Locating...</source>
         <translation>Duke gjetur vendndodhjen...</translation>
     </message>
+    <message>
+        <source>No matching city found. Check the spelling.</source>
+        <translation>Nuk u gjet asnjë qytet përputhës. Kontrolloni drejtshkrimin.</translation>
+    </message>
+    <message>
+        <source>Search city</source>
+        <translation>Kërko qytet</translation>
+    </message>
+    <message>
+        <source>Display name</source>
+        <translation>Emri i shfaqur</translation>
+    </message>
+    <message>
+        <source>Enter a display name</source>
+        <translation>Vendosni një emër të shfaqur</translation>
+    </message>
+    <message>
+        <source>City names are for reference only. Names for places outside the People's Republic of China or smaller cities may be inaccurate or fall back to the original or English name. You can edit the display name at any time; changing it does not affect weather lookup.</source>
+        <translation>Emrat e qyteteve janë vetëm për referencë. Emrat e vendeve jashtë Republikës Popullore të Kinës ose të qyteteve më të vogla mund të jenë të pasakta ose të kthehen te emri origjinal ose anglisht. Mund ta redaktoni emrin e shfaqur në çdo kohë; ndryshimi nuk ndikon në kërkimin e motit.</translation>
+    </message>
+    <message>
+        <source>Coordinates</source>
+        <translation>Koordinatat</translation>
+    </message>
+    <message>
+        <source>Latitude (-90 to 90)</source>
+        <translation>Gjerësia gjeografike (-90 deri 90)</translation>
+    </message>
+    <message>
+        <source>Longitude (-180 to 180)</source>
+        <translation>Gjatësia gjeografike (-180 deri 180)</translation>
+    </message>
+    <message>
+        <source>Enter a valid latitude (-90 to 90) and longitude (-180 to 180).</source>
+        <translation>Vendosni një gjerësi të vlefshme (-90 deri 90) dhe gjatësi (-180 deri 180).</translation>
+    </message>
+    <message>
+        <source>No matching city found. Check the spelling, or fill in a custom city name and coordinates below.</source>
+        <translation>Nuk u gjet asnjë qytet përputhës. Kontrolloni drejtshkrimin ose plotësoni më poshtë një emër qyteti dhe koordinata të personalizuara.</translation>
+    </message>
+    <message>
+        <source>No translation is available for the current language; showing the original name. You can edit the display name above.</source>
+        <translation>Nuk ka përkthim të disponueshëm për gjuhën aktuale; po shfaqet emri origjinal. Mund ta redaktoni emrin e shfaqur më lart.</translation>
+    </message>
+    <message>
+        <source>Pick on map</source>
+        <translation>Zgjidh në hartë</translation>
+    </message>
+    <message>
+        <source>Hide map</source>
+        <translation>Fshih hartën</translation>
+    </message>
+    <message>
+        <source>Click the map to pick coordinates</source>
+        <translation>Klikoni hartën për të zgjedhur koordinatat</translation>
+    </message>
+    <message>
+        <source>Coordinates selected from the map.</source>
+        <translation>Koordinatat u zgjodhën nga harta.</translation>
+    </message>
 </context>
 <context>
     <name>WeatherProvider</name>
@@ -255,6 +315,88 @@ Përditësuar: %4</translation>
     <message>
         <source>Settings</source>
         <translation>Cilësimet</translation>
+    </message>
+</context>
+<context>
+    <name>MapPickerDialog</name>
+    <message>
+        <source>Select coordinates</source>
+        <translation>Zgjidh koordinatat</translation>
+    </message>
+    <message>
+        <source>Scroll to zoom, drag to pan, click to select a location. If the map has no detail when zoomed in, cancel and enter latitude and longitude manually.</source>
+        <translation>Rrëshqitni për të zmadhuar, tërhiqni për të lëvizur, klikoni për të zgjedhur një vend. Nëse harta nuk ka detaje kur zmadhohet, anuloni dhe vendosni manualisht gjerësinë dhe gjatësinë.</translation>
+    </message>
+    <message>
+        <source>Zoom out</source>
+        <translation>Zvogëlo</translation>
+    </message>
+    <message>
+        <source>Zoom in</source>
+        <translation>Zmadho</translation>
+    </message>
+    <message>
+        <source>Reset view</source>
+        <translation>Rivendos pamjen</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Anulo</translation>
+    </message>
+    <message>
+        <source>Finish and exit</source>
+        <translation>Përfundo dhe dil</translation>
+    </message>
+    <message>
+        <source>No location selected</source>
+        <translation>Asnjë vend nuk u zgjodh</translation>
+    </message>
+    <message>
+        <source>Coordinates: %1, %2</source>
+        <translation>Koordinatat: %1, %2</translation>
+    </message>
+    <message>
+        <source>Map source:</source>
+        <translation>Burimi i hartës:</translation>
+    </message>
+    <message>
+        <source>Esri Street Map</source>
+        <translation>Harta e rrugëve Esri</translation>
+    </message>
+    <message>
+        <source>Esri Topo Map</source>
+        <translation>Harta topografike Esri</translation>
+    </message>
+    <message>
+        <source>OpenStreetMap</source>
+        <translation>OpenStreetMap</translation>
+    </message>
+    <message>
+        <source>Custom tiles</source>
+        <translation>Pllaka të personalizuara</translation>
+    </message>
+    <message>
+        <source>Custom tile source</source>
+        <translation>Burim i personalizuar pllakash</translation>
+    </message>
+    <message>
+        <source>Tile URL template</source>
+        <translation>Modeli URL i pllakave</translation>
+    </message>
+    <message>
+        <source>Tile attribution</source>
+        <translation>Atribuimi i pllakave</translation>
+    </message>
+    <message>
+        <source>Tile URL must contain {z}, {x} and {y} placeholders.</source>
+        <translation>URL-ja e pllakave duhet të përmbajë vendmbajtëset {z}, {x} dhe {y}.</translation>
+    </message>
+</context>
+<context>
+    <name>CoordinateMapWidget</name>
+    <message>
+        <source>Loading map...</source>
+        <translation>Po ngarkohet harta...</translation>
     </message>
 </context>
 </TS>

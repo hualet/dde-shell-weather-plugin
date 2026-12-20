@@ -86,6 +86,66 @@
         <source>Locating...</source>
         <translation>Lokalizowanie...</translation>
     </message>
+    <message>
+        <source>No matching city found. Check the spelling.</source>
+        <translation>Nie znaleziono pasującego miasta. Sprawdź pisownię.</translation>
+    </message>
+    <message>
+        <source>Search city</source>
+        <translation>Szukaj miasta</translation>
+    </message>
+    <message>
+        <source>Display name</source>
+        <translation>Nazwa wyświetlana</translation>
+    </message>
+    <message>
+        <source>Enter a display name</source>
+        <translation>Wprowadź nazwę wyświetlaną</translation>
+    </message>
+    <message>
+        <source>City names are for reference only. Names for places outside the People's Republic of China or smaller cities may be inaccurate or fall back to the original or English name. You can edit the display name at any time; changing it does not affect weather lookup.</source>
+        <translation>Nazwy miast mają charakter wyłącznie informacyjny. Nazwy miejsc poza Chińską Republiką Ludową lub mniejszych miast mogą być niedokładne albo zostać zastąpione nazwą oryginalną lub angielską. Nazwę wyświetlaną można edytować w dowolnym momencie; zmiana nie wpływa na wyszukiwanie pogody.</translation>
+    </message>
+    <message>
+        <source>Coordinates</source>
+        <translation>Współrzędne</translation>
+    </message>
+    <message>
+        <source>Latitude (-90 to 90)</source>
+        <translation>Szerokość geograficzna (-90 do 90)</translation>
+    </message>
+    <message>
+        <source>Longitude (-180 to 180)</source>
+        <translation>Długość geograficzna (-180 do 180)</translation>
+    </message>
+    <message>
+        <source>Enter a valid latitude (-90 to 90) and longitude (-180 to 180).</source>
+        <translation>Wprowadź prawidłową szerokość geograficzną (-90 do 90) i długość geograficzną (-180 do 180).</translation>
+    </message>
+    <message>
+        <source>No matching city found. Check the spelling, or fill in a custom city name and coordinates below.</source>
+        <translation>Nie znaleziono pasującego miasta. Sprawdź pisownię lub wpisz poniżej własną nazwę miasta i współrzędne.</translation>
+    </message>
+    <message>
+        <source>No translation is available for the current language; showing the original name. You can edit the display name above.</source>
+        <translation>Brak tłumaczenia dla bieżącego języka; wyświetlana jest oryginalna nazwa. Możesz edytować nazwę wyświetlaną powyżej.</translation>
+    </message>
+    <message>
+        <source>Pick on map</source>
+        <translation>Wybierz na mapie</translation>
+    </message>
+    <message>
+        <source>Hide map</source>
+        <translation>Ukryj mapę</translation>
+    </message>
+    <message>
+        <source>Click the map to pick coordinates</source>
+        <translation>Kliknij mapę, aby wybrać współrzędne</translation>
+    </message>
+    <message>
+        <source>Coordinates selected from the map.</source>
+        <translation>Wybrano współrzędne z mapy.</translation>
+    </message>
 </context>
 <context>
     <name>WeatherProvider</name>
@@ -255,6 +315,88 @@ Zaktualizowano: %4</translation>
     <message>
         <source>Settings</source>
         <translation>Ustawienia</translation>
+    </message>
+</context>
+<context>
+    <name>MapPickerDialog</name>
+    <message>
+        <source>Select coordinates</source>
+        <translation>Wybierz współrzędne</translation>
+    </message>
+    <message>
+        <source>Scroll to zoom, drag to pan, click to select a location. If the map has no detail when zoomed in, cancel and enter latitude and longitude manually.</source>
+        <translation>Przewiń, aby powiększyć, przeciągnij, aby przesunąć, kliknij, aby wybrać lokalizację. Jeśli po powiększeniu mapa nie ma szczegółów, anuluj i wpisz szerokość i długość geograficzną ręcznie.</translation>
+    </message>
+    <message>
+        <source>Zoom out</source>
+        <translation>Pomniejsz</translation>
+    </message>
+    <message>
+        <source>Zoom in</source>
+        <translation>Powiększ</translation>
+    </message>
+    <message>
+        <source>Reset view</source>
+        <translation>Resetuj widok</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Anuluj</translation>
+    </message>
+    <message>
+        <source>Finish and exit</source>
+        <translation>Zakończ i wyjdź</translation>
+    </message>
+    <message>
+        <source>No location selected</source>
+        <translation>Nie wybrano lokalizacji</translation>
+    </message>
+    <message>
+        <source>Coordinates: %1, %2</source>
+        <translation>Współrzędne: %1, %2</translation>
+    </message>
+    <message>
+        <source>Map source:</source>
+        <translation>Źródło mapy:</translation>
+    </message>
+    <message>
+        <source>Esri Street Map</source>
+        <translation>Mapa ulic Esri</translation>
+    </message>
+    <message>
+        <source>Esri Topo Map</source>
+        <translation>Mapa topograficzna Esri</translation>
+    </message>
+    <message>
+        <source>OpenStreetMap</source>
+        <translation>OpenStreetMap</translation>
+    </message>
+    <message>
+        <source>Custom tiles</source>
+        <translation>Niestandardowe kafle</translation>
+    </message>
+    <message>
+        <source>Custom tile source</source>
+        <translation>Niestandardowe źródło kafli</translation>
+    </message>
+    <message>
+        <source>Tile URL template</source>
+        <translation>Szablon URL kafli</translation>
+    </message>
+    <message>
+        <source>Tile attribution</source>
+        <translation>Atrybucja kafli</translation>
+    </message>
+    <message>
+        <source>Tile URL must contain {z}, {x} and {y} placeholders.</source>
+        <translation>URL kafli musi zawierać symbole zastępcze {z}, {x} i {y}.</translation>
+    </message>
+</context>
+<context>
+    <name>CoordinateMapWidget</name>
+    <message>
+        <source>Loading map...</source>
+        <translation>Ładowanie mapy...</translation>
     </message>
 </context>
 </TS>

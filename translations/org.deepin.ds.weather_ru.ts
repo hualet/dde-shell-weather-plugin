@@ -86,6 +86,66 @@
         <source>Locating...</source>
         <translation>Определение местоположения...</translation>
     </message>
+    <message>
+        <source>No matching city found. Check the spelling.</source>
+        <translation>Подходящий город не найден. Проверьте написание.</translation>
+    </message>
+    <message>
+        <source>Search city</source>
+        <translation>Поиск города</translation>
+    </message>
+    <message>
+        <source>Display name</source>
+        <translation>Отображаемое имя</translation>
+    </message>
+    <message>
+        <source>Enter a display name</source>
+        <translation>Введите отображаемое имя</translation>
+    </message>
+    <message>
+        <source>City names are for reference only. Names for places outside the People's Republic of China or smaller cities may be inaccurate or fall back to the original or English name. You can edit the display name at any time; changing it does not affect weather lookup.</source>
+        <translation>Названия городов даны для справки. Названия мест за пределами Китайской Народной Республики или небольших городов могут быть неточными либо заменяться исходным или английским названием. Отображаемое имя можно изменить в любой момент; это не влияет на поиск погоды.</translation>
+    </message>
+    <message>
+        <source>Coordinates</source>
+        <translation>Координаты</translation>
+    </message>
+    <message>
+        <source>Latitude (-90 to 90)</source>
+        <translation>Широта (от -90 до 90)</translation>
+    </message>
+    <message>
+        <source>Longitude (-180 to 180)</source>
+        <translation>Долгота (от -180 до 180)</translation>
+    </message>
+    <message>
+        <source>Enter a valid latitude (-90 to 90) and longitude (-180 to 180).</source>
+        <translation>Введите допустимую широту (от -90 до 90) и долготу (от -180 до 180).</translation>
+    </message>
+    <message>
+        <source>No matching city found. Check the spelling, or fill in a custom city name and coordinates below.</source>
+        <translation>Подходящий город не найден. Проверьте написание или введите собственное название города и координаты ниже.</translation>
+    </message>
+    <message>
+        <source>No translation is available for the current language; showing the original name. You can edit the display name above.</source>
+        <translation>Для текущего языка перевод отсутствует; показано исходное название. Вы можете изменить отображаемое имя выше.</translation>
+    </message>
+    <message>
+        <source>Pick on map</source>
+        <translation>Выбрать на карте</translation>
+    </message>
+    <message>
+        <source>Hide map</source>
+        <translation>Скрыть карту</translation>
+    </message>
+    <message>
+        <source>Click the map to pick coordinates</source>
+        <translation>Щёлкните по карте, чтобы выбрать координаты</translation>
+    </message>
+    <message>
+        <source>Coordinates selected from the map.</source>
+        <translation>Координаты выбраны на карте.</translation>
+    </message>
 </context>
 <context>
     <name>WeatherProvider</name>
@@ -255,6 +315,88 @@ Updated: %4</source>
     <message>
         <source>Settings</source>
         <translation>Настройки</translation>
+    </message>
+</context>
+<context>
+    <name>MapPickerDialog</name>
+    <message>
+        <source>Select coordinates</source>
+        <translation>Выберите координаты</translation>
+    </message>
+    <message>
+        <source>Scroll to zoom, drag to pan, click to select a location. If the map has no detail when zoomed in, cancel and enter latitude and longitude manually.</source>
+        <translation>Прокрутите для масштабирования, перетащите для перемещения, щёлкните для выбора места. Если при увеличении на карте нет деталей, отмените и введите широту и долготу вручную.</translation>
+    </message>
+    <message>
+        <source>Zoom out</source>
+        <translation>Уменьшить</translation>
+    </message>
+    <message>
+        <source>Zoom in</source>
+        <translation>Увеличить</translation>
+    </message>
+    <message>
+        <source>Reset view</source>
+        <translation>Сбросить вид</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Отмена</translation>
+    </message>
+    <message>
+        <source>Finish and exit</source>
+        <translation>Готово и выйти</translation>
+    </message>
+    <message>
+        <source>No location selected</source>
+        <translation>Место не выбрано</translation>
+    </message>
+    <message>
+        <source>Coordinates: %1, %2</source>
+        <translation>Координаты: %1, %2</translation>
+    </message>
+    <message>
+        <source>Map source:</source>
+        <translation>Источник карты:</translation>
+    </message>
+    <message>
+        <source>Esri Street Map</source>
+        <translation>Уличная карта Esri</translation>
+    </message>
+    <message>
+        <source>Esri Topo Map</source>
+        <translation>Топографическая карта Esri</translation>
+    </message>
+    <message>
+        <source>OpenStreetMap</source>
+        <translation>OpenStreetMap</translation>
+    </message>
+    <message>
+        <source>Custom tiles</source>
+        <translation>Свои тайлы</translation>
+    </message>
+    <message>
+        <source>Custom tile source</source>
+        <translation>Свой источник тайлов</translation>
+    </message>
+    <message>
+        <source>Tile URL template</source>
+        <translation>Шаблон URL тайлов</translation>
+    </message>
+    <message>
+        <source>Tile attribution</source>
+        <translation>Атрибуция тайлов</translation>
+    </message>
+    <message>
+        <source>Tile URL must contain {z}, {x} and {y} placeholders.</source>
+        <translation>URL тайлов должен содержать заполнители {z}, {x} и {y}.</translation>
+    </message>
+</context>
+<context>
+    <name>CoordinateMapWidget</name>
+    <message>
+        <source>Loading map...</source>
+        <translation>Загрузка карты...</translation>
     </message>
 </context>
 </TS>
