@@ -67,10 +67,11 @@ CoordinateMapWidget::loadTileSources ()
       m_sources.append (TileSource{ customUrl, attribution });
     }
   m_sources.append (
-      TileSource{ QStringLiteral ("https://basemaps.cartocdn.com/rastertiles/"
-                                  "voyager/{z}/{x}/{y}.png"),
-                  QStringLiteral ("\u00a9 OpenStreetMap contributors "
-                                  "\u00a9 CARTO") });
+      TileSource{ QStringLiteral ("https://server.arcgisonline.com/ArcGIS/rest/"
+                                  "services/World_Street_Map/MapServer/tile/"
+                                  "{z}/{y}/{x}"),
+                  QStringLiteral ("\u00a9 Esri, HERE, Garmin, "
+                                  "\u00a9 OpenStreetMap contributors") });
   m_sources.append (
       TileSource{ QStringLiteral ("https://tile.openstreetmap.org/{z}/{x}/{y}.png"),
                   QStringLiteral ("\u00a9 OpenStreetMap contributors") });
