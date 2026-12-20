@@ -16,6 +16,9 @@ private slots:
   void districtLevelYongzhouEntriesAreSearchable_data ();
   void districtLevelYongzhouEntriesAreSearchable ();
   void duplicateDistrictNamesRemainSearchable ();
+  void currentAdministrativeDivisionNames_data ();
+  void currentAdministrativeDivisionNames ();
+  void abolishedDivisionNamesAreNotSuggested ();
 };
 
 void
@@ -83,6 +86,104 @@ ChinaCityDbTest::duplicateDistrictNamesRemainSearchable ()
 
   QVERIFY (matches.contains (QStringLiteral ("长安区, 西安市, 陕西省")));
   QVERIFY (matches.contains (QStringLiteral ("长安区, 石家庄市, 河北省")));
+}
+
+void
+ChinaCityDbTest::currentAdministrativeDivisionNames_data ()
+{
+  QTest::addColumn<QString> ("query");
+  QTest::addColumn<QString> ("expectedName");
+  QTest::addColumn<QString> ("expectedDisplayName");
+
+  for (const char *query : { "qinglongmanzuzizhixian", "qlmzzzx" })
+    QTest::newRow (query) << QString::fromLatin1 (query)
+                          << QStringLiteral ("青龙满族自治县")
+                          << QStringLiteral (
+                                 "青龙满族自治县, 秦皇岛市, 河北省");
+  QTest::newRow ("kenli") << QStringLiteral ("垦利")
+                          << QStringLiteral ("垦利区")
+                          << QStringLiteral ("垦利区, 东营市, 山东省");
+  QTest::newRow ("kenli-pinyin")
+      << QStringLiteral ("kenli") << QStringLiteral ("垦利区")
+      << QStringLiteral ("垦利区, 东营市, 山东省");
+  QTest::newRow ("wendeng")
+      << QStringLiteral ("文登") << QStringLiteral ("文登区")
+      << QStringLiteral ("文登区, 威海市, 山东省");
+  QTest::newRow ("penglai")
+      << QStringLiteral ("蓬莱") << QStringLiteral ("蓬莱区")
+      << QStringLiteral ("蓬莱区, 烟台市, 山东省");
+  QTest::newRow ("municipality-district")
+      << QStringLiteral ("渝中") << QStringLiteral ("渝中区")
+      << QStringLiteral ("渝中区, 重庆市");
+  QTest::newRow ("taiwan") << QStringLiteral ("台北")
+                           << QStringLiteral ("台北市")
+                           << QStringLiteral ("台北市, 台湾省");
+}
+
+void
+ChinaCityDbTest::currentAdministrativeDivisionNames ()
+{
+  QFETCH (QString, query);
+  QFETCH (QString, expectedName);
+  QFETCH (QString, expectedDisplayName);
+
+  const QVariantList results = ChinaCityDb::search (query, 8);
+
+  for (const QVariant &resultValue : results)
+    {
+      const QVariantMap result = resultValue.toMap ();
+      if (result.value (QStringLiteral ("shortName")).toString ()
+          != expectedName)
+        {
+          continue;
+        }
+
+      QCOMPARE (result.value (QStringLiteral ("displayName")).toString (),
+                expectedDisplayName);
+      QVERIFY (result.value (QStringLiteral ("latitude")).toDouble () != 0.0);
+      QVERIFY (result.value (QStringLiteral ("longitude")).toDouble () != 0.0);
+      return;
+    }
+
+  QFAIL (
+      qPrintable (QStringLiteral ("Missing expected result for query '%1': %2")
+                      .arg (query, expectedName)));
+}
+
+void
+ChinaCityDbTest::abolishedDivisionNamesAreNotSuggested ()
+{
+  const QStringList obsoleteNames = {
+    QStringLiteral ("垦利县"),
+    QStringLiteral ("文登市"),
+    QStringLiteral ("长岛县"),
+    QStringLiteral ("蓬莱市"),
+  };
+  const QStringList queries = {
+    QStringLiteral ("垦利"),   QStringLiteral ("文登"),
+    QStringLiteral ("长岛"),   QStringLiteral ("蓬莱"),
+    QStringLiteral ("垦利县"), QStringLiteral ("文登市"),
+    QStringLiteral ("长岛县"), QStringLiteral ("蓬莱市"),
+  };
+
+  for (const QString &query : queries)
+    {
+      const QVariantList results = ChinaCityDb::search (query, 8);
+      for (const QVariant &resultValue : results)
+        {
+          const QString shortName = resultValue.toMap ()
+                                        .value (QStringLiteral ("shortName"))
+                                        .toString ();
+          QVERIFY2 (!obsoleteNames.contains (shortName),
+                    qPrintable (QStringLiteral ("Obsolete division '%1' "
+                                                "returned for query '%2'")
+                                    .arg (shortName, query)));
+        }
+    }
+
+  // 长岛县 was abolished and merged into 蓬莱区; 长岛 must not resolve to an
+  // obsolete county entry.
+  QVERIFY (ChinaCityDb::search (QStringLiteral ("长岛"), 8).isEmpty ());
 }
 
 QTEST_MAIN (ChinaCityDbTest)

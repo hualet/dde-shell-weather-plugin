@@ -80,3 +80,7 @@ __pycache__/
 # code generation cache
 scripts/CN.txt
 
+
+# AreaCity administrative-division generator cache
+scripts/ok_*.csv
+scripts/ok_*.7z
