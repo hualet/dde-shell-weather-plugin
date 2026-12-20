@@ -31,16 +31,19 @@ namespace
 {
 constexpr int kSearchDelayMs = 250;
 constexpr auto kSuggestionRole = Qt::UserRole + 1;
-constexpr int kDialogWidth = 520;
+constexpr int kDialogWidth = 560;
 constexpr int kContentSpacing = 12;
-constexpr int kFieldLabelWidth = 78;
+constexpr int kFieldLabelWidth = 112;
 constexpr int kFieldHorizontalSpacing = 14;
+constexpr int kDialogHorizontalMargins = 24;
+constexpr int kHintLabelWidth = kDialogWidth - 2 * kDialogHorizontalMargins
+                               - kFieldLabelWidth - kFieldHorizontalSpacing;
 constexpr int kFieldVerticalSpacing = 12;
 constexpr int kModeOptionSpacing = 24;
 constexpr int kCityControlSpacing = 12;
 constexpr int kLocateButtonWidth = 110;
 constexpr int kStatusAreaHeight = 22;
-constexpr int kCoordinateEditWidth = 150;
+constexpr int kCoordinateEditWidth = 112;
 
 bool
 isValidCoordinatePair (double latitude, double longitude)
@@ -440,7 +443,7 @@ LocationSettingsDialog::setupUi ()
   cityLayout->addWidget (m_cityEdit, 1);
   cityLayout->addWidget (m_locateButton);
 
-  m_displayNameLabel = new QLabel (tr ("Display name (editable)"), this);
+  m_displayNameLabel = new QLabel (tr ("Display name"), this);
   m_displayNameLabel->setMinimumWidth (kFieldLabelWidth);
   m_displayNameLabel->setAlignment (Qt::AlignLeft | Qt::AlignTop);
 
@@ -460,6 +463,12 @@ LocationSettingsDialog::setupUi ()
           "not affect weather lookup."),
       m_displayNameWidget);
   m_nameHintLabel->setWordWrap (true);
+  m_nameHintLabel->setTextFormat (Qt::PlainText);
+  m_nameHintLabel->setFixedWidth (kHintLabelWidth);
+  m_nameHintLabel->setSizePolicy (QSizePolicy::Fixed,
+                                  QSizePolicy::Preferred);
+  m_nameHintLabel->setMinimumHeight (
+      m_nameHintLabel->heightForWidth (kHintLabelWidth));
   {
     QPalette hintPalette = m_nameHintLabel->palette ();
     hintPalette.setColor (QPalette::WindowText,
@@ -487,7 +496,7 @@ LocationSettingsDialog::setupUi ()
   m_mapButton = new QPushButton (tr ("Pick on map"), m_coordinatesWidget);
   m_mapButton->setAutoDefault (false);
   m_mapButton->setDefault (false);
-  m_mapButton->setMinimumWidth (96);
+  m_mapButton->setMinimumWidth (88);
   coordinatesLayout->addWidget (m_latitudeEdit, 1);
   coordinatesLayout->addWidget (m_longitudeEdit, 1);
   coordinatesLayout->addWidget (m_mapButton);

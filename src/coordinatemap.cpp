@@ -44,10 +44,59 @@ CoordinateMapWidget::CoordinateMapWidget (QWidget *parent)
       m_dragging (false), m_dragMoved (false), m_pressPosition (0, 0),
       m_pressCenterWorld (0, 0)
 {
+  loadTileSources ();
   setMinimumHeight (260);
   setSizePolicy (QSizePolicy::Expanding, QSizePolicy::Expanding);
   setCursor (Qt::CrossCursor);
   setFocusPolicy (Qt::StrongFocus);
+}
+
+void
+CoordinateMapWidget::loadTileSources ()
+{
+  m_sources.clear ();
+  const QString customUrl = qEnvironmentVariable ("DS_WEATHER_TILE_URL").trimmed ();
+  if (!customUrl.isEmpty ())
+    {
+      QString attribution = qEnvironmentVariable ("DS_WEATHER_TILE_ATTRIBUTION")
+                                .trimmed ();
+      if (attribution.isEmpty ())
+        {
+          attribution = QStringLiteral ("\u00a9 OpenStreetMap contributors");
+        }
+      m_sources.append (TileSource{ customUrl, attribution });
+    }
+  m_sources.append (
+      TileSource{ QStringLiteral ("https://basemaps.cartocdn.com/rastertiles/"
+                                  "voyager/{z}/{x}/{y}.png"),
+                  QStringLiteral ("\u00a9 OpenStreetMap contributors "
+                                  "\u00a9 CARTO") });
+  m_sources.append (
+      TileSource{ QStringLiteral ("https://tile.openstreetmap.org/{z}/{x}/{y}.png"),
+                  QStringLiteral ("\u00a9 OpenStreetMap contributors") });
+}
+
+QString
+CoordinateMapWidget::attributionText () const
+{
+  QString text;
+  for (int i = 0; i < m_sources.size (); ++i)
+    {
+      if (!m_usedSources.contains (i))
+        {
+          continue;
+        }
+      if (!text.isEmpty ())
+        {
+          text += QStringLiteral ("   ");
+        }
+      text += m_sources.at (i).attribution;
+    }
+  if (text.isEmpty () && !m_sources.isEmpty ())
+    {
+      text = m_sources.first ().attribution;
+    }
+  return text;
 }
 
 CoordinateMapWidget::~CoordinateMapWidget () = default;
@@ -243,20 +292,65 @@ CoordinateMapWidget::requestTile (int zoom, int x, int y)
     {
       return;
     }
-  entry.loading = true;
+  entry.zoom = zoom;
+  entry.x = x;
+  entry.y = y;
+  if (entry.sourceIndex < 0 || entry.sourceIndex >= m_sources.size ())
+    {
+      entry.failed = true;
+      return;
+    }
+  startTileRequest (key);
+}
 
-  const QUrl url (
-      QStringLiteral ("https://tile.openstreetmap.org/%1/%2/%3.png")
-          .arg (zoom)
-          .arg (x)
-          .arg (y));
+void
+CoordinateMapWidget::startTileRequest (const QString &key)
+{
+  auto entryIt = m_tileCache.find (key);
+  if (entryIt == m_tileCache.end ())
+    {
+      return;
+    }
+  TileEntry &entry = *entryIt;
+  if (entry.sourceIndex >= m_sources.size ())
+    {
+      entry.loading = false;
+      entry.failed = true;
+      update ();
+      return;
+    }
+  entry.loading = true;
+  const int sourceIndex = entry.sourceIndex;
+  QString urlText = m_sources.at (sourceIndex).urlTemplate;
+  urlText.replace (QStringLiteral ("{z}"), QString::number (entry.zoom));
+  urlText.replace (QStringLiteral ("{x}"), QString::number (entry.x));
+  urlText.replace (QStringLiteral ("{y}"), QString::number (entry.y));
+  urlText.replace (QStringLiteral ("{s}"),
+                   QString (QChar (QLatin1Char ('a' + (entry.x + entry.y) % 4))));
+  const QUrl url (urlText);
+  if (!url.isValid ())
+    {
+      entry.loading = false;
+      entry.sourceIndex += 1;
+      if (entry.sourceIndex < m_sources.size ())
+        {
+          startTileRequest (key);
+        }
+      else
+        {
+          entry.failed = true;
+          update ();
+        }
+      return;
+    }
+
   QNetworkRequest request (url);
-  request.setTransferTimeout (12000);
+  request.setTransferTimeout (10000);
   request.setRawHeader (
       "User-Agent",
       "dde-shell-weather-plugin/1.6.4 "
       "(https://github.com/hualet/dde-shell-weather-plugin)");
-  request.setRawHeader ("Accept", "image/png,image/*;q=0.8");
+  request.setRawHeader ("Accept", "image/png,image/jpeg,image/*;q=0.8");
   QNetworkReply *reply = m_networkManager->get (request);
   connect (reply, &QNetworkReply::finished, this, [this, reply, key] () {
     const QVariant httpStatus
@@ -272,23 +366,28 @@ CoordinateMapWidget::requestTile (int zoom, int x, int y)
       }
     entryIt->loading = false;
     entryIt->lastUsed = QDateTime::currentMSecsSinceEpoch ();
-    if (!networkOk || (httpStatus.isValid () && httpStatus.toInt () != 200)
-        || data.isEmpty ())
+    const bool httpOk = !httpStatus.isValid () || httpStatus.toInt () == 200;
+    if (networkOk && httpOk && !data.isEmpty ())
       {
-        entryIt->failed = true;
-        update ();
+        QPixmap pixmap;
+        if (pixmap.loadFromData (data) && !pixmap.isNull ())
+          {
+            entryIt->pixmap = pixmap;
+            entryIt->failed = false;
+            m_usedSources.insert (entryIt->sourceIndex);
+            update ();
+            return;
+          }
+      }
+    const int nextIndex = entryIt->sourceIndex + 1;
+    if (nextIndex < m_sources.size ())
+      {
+        entryIt->sourceIndex = nextIndex;
+        entryIt->failed = false;
+        startTileRequest (key);
         return;
       }
-    QPixmap pixmap;
-    if (pixmap.loadFromData (data, "PNG") && !pixmap.isNull ())
-      {
-        entryIt->pixmap = pixmap;
-        entryIt->failed = false;
-      }
-    else
-      {
-        entryIt->failed = true;
-      }
+    entryIt->failed = true;
     update ();
   });
 }
@@ -441,9 +540,8 @@ CoordinateMapWidget::paintEvent (QPaintEvent *event)
   painter.setBrush (Qt::NoBrush);
   painter.drawRoundedRect (area, 8, 8);
 
-  // Attribution required by the OpenStreetMap tile usage policy.
-  const QString attribution
-      = QStringLiteral ("\u00a9 OpenStreetMap contributors");
+  // Attribution required by the active tile source(s).
+  const QString attribution = attributionText ();
   QFont attributionFont = painter.font ();
   attributionFont.setPointSizeF (std::max (8.0, attributionFont.pointSizeF () * 0.85));
   painter.setFont (attributionFont);

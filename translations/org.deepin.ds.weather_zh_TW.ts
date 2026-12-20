@@ -95,8 +95,8 @@
         <translation>搜尋城市</translation>
     </message>
     <message>
-        <source>Display name (editable)</source>
-        <translation>顯示名稱（可修改）</translation>
+        <source>Display name</source>
+        <translation>顯示名稱</translation>
     </message>
     <message>
         <source>Enter a display name</source>

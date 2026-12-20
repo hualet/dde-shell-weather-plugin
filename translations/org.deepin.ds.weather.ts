@@ -95,8 +95,8 @@
         <translation>Search city</translation>
     </message>
     <message>
-        <source>Display name (editable)</source>
-        <translation>Display name (editable)</translation>
+        <source>Display name</source>
+        <translation>Display name</translation>
     </message>
     <message>
         <source>Enter a display name</source>

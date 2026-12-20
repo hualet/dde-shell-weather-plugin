@@ -6,6 +6,8 @@
 #include <QHash>
 #include <QPixmap>
 #include <QPointF>
+#include <QSet>
+#include <QVector>
 #include <QWidget>
 
 class QNetworkAccessManager;
@@ -44,12 +46,22 @@ protected:
   void showEvent (QShowEvent *event) override;
 
 private:
+  struct TileSource
+  {
+    QString urlTemplate;
+    QString attribution;
+  };
+
   struct TileEntry
   {
     QPixmap pixmap;
     bool loading = false;
     bool failed = false;
     qint64 lastUsed = 0;
+    int zoom = 0;
+    int x = 0;
+    int y = 0;
+    int sourceIndex = 0;
   };
 
   QRectF mapArea () const;
@@ -60,12 +72,17 @@ private:
                                     int zoom);
   void clampView ();
   void zoomBy (int levelDelta, const QPointF &anchor);
+  void loadTileSources ();
+  QString attributionText () const;
   void requestVisibleTiles ();
   void requestTile (int zoom, int x, int y);
+  void startTileRequest (const QString &key);
   void pruneCache ();
   void selectAt (const QPointF &position);
 
   QNetworkAccessManager *m_networkManager;
+  QVector<TileSource> m_sources;
+  QSet<int> m_usedSources;
   QHash<QString, TileEntry> m_tileCache;
   bool m_hasCoordinates;
   double m_latitude;
