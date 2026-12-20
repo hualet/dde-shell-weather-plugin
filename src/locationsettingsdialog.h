@@ -15,7 +15,6 @@ class QRadioButton;
 class QStandardItemModel;
 class QTimer;
 class QWidget;
-class CoordinateMapWidget;
 class WeatherProvider;
 
 namespace Dtk
@@ -87,7 +86,6 @@ private:
   Dtk::Widget::DLineEdit *m_latitudeEdit;
   Dtk::Widget::DLineEdit *m_longitudeEdit;
   QPushButton *m_mapButton;
-  CoordinateMapWidget *m_mapWidget;
   QPushButton *m_locateButton;
   QWidget *m_statusWidget;
   Dtk::Widget::DSpinner *m_statusSpinner;
@@ -105,7 +103,6 @@ private:
   double m_manualLongitude;
   bool m_manualCoordinatesValid;
   bool m_manualCityNameCustomized;
-  bool m_mapVisible;
   int m_cancelButtonIndex;
   int m_saveButtonIndex;
 };

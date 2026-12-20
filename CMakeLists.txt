@@ -26,6 +26,8 @@ add_library(ds-weather-applet SHARED
     src/worldcitydb.cpp
     src/coordinatemap.h
     src/coordinatemap.cpp
+    src/mappickerdialog.h
+    src/mappickerdialog.cpp
     src/worldcitydb.qrc
     src/locationsettingsdialog.h
     src/locationsettingsdialog.cpp

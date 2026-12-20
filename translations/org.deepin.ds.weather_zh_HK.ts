@@ -142,6 +142,10 @@
         <source>Click the map to pick coordinates</source>
         <translation>點擊地圖選擇經緯度</translation>
     </message>
+    <message>
+        <source>Coordinates selected from the map.</source>
+        <translation>已從地圖選擇經緯度。</translation>
+    </message>
 </context>
 <context>
     <name>WeatherProvider</name>
@@ -311,6 +315,45 @@ Updated: %4</source>
     <message>
         <source>Settings</source>
         <translation>設定</translation>
+    </message>
+</context>
+<context>
+    <name>MapPickerDialog</name>
+    <message>
+        <source>Select coordinates</source>
+        <translation>選擇經緯度</translation>
+    </message>
+    <message>
+        <source>Scroll to zoom, drag to pan, click to select a location.</source>
+        <translation>滾輪縮放，拖曳平移，單擊選擇位置。</translation>
+    </message>
+    <message>
+        <source>Zoom out</source>
+        <translation>縮小</translation>
+    </message>
+    <message>
+        <source>Zoom in</source>
+        <translation>放大</translation>
+    </message>
+    <message>
+        <source>Reset view</source>
+        <translation>重置檢視</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>取消</translation>
+    </message>
+    <message>
+        <source>Finish and exit</source>
+        <translation>完成並退出</translation>
+    </message>
+    <message>
+        <source>No location selected</source>
+        <translation>未選擇位置</translation>
+    </message>
+    <message>
+        <source>Coordinates: %1, %2</source>
+        <translation>經緯度：%1, %2</translation>
     </message>
 </context>
 </TS>

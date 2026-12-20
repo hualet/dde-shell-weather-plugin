@@ -113,7 +113,7 @@ GEONAMES_CACHE_DIR=/path/to/cache python3 scripts/generate_world_cities.py
 ```
 
 - 简繁中文名称和其他多语言名称都在生成阶段写入数据库，运行时不依赖 OpenCC、translate-shell 或翻译 API；插件打包也不新增运行时依赖。
-- `src/worldmap.svg` 为 Natural Earth 1:110m land 的等距圆柱投影轮廓（public domain），用于设置界面内置离线地图选点。
+- `src/worldmap.svg` 为 Natural Earth 1:50m land 的等距圆柱投影轮廓（public domain），用于设置界面的全屏离线地图选点；支持缩放（最大 128 倍）、拖动平移、点击选择坐标，右下角提供“完成并退出/取消”按钮。
 - 如果城市名称缺失当前语言译名，界面会回退到英文/原文名称并提示用户可手动编辑显示名称；修改显示名称不会改变天气查询使用的坐标和 `tag`。
 
 ## 相关入口

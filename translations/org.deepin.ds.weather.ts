@@ -142,6 +142,10 @@
         <source>Click the map to pick coordinates</source>
         <translation>Click the map to pick coordinates</translation>
     </message>
+    <message>
+        <source>Coordinates selected from the map.</source>
+        <translation>Coordinates selected from the map.</translation>
+    </message>
 </context>
 <context>
     <name>WeatherProvider</name>
@@ -311,6 +315,45 @@ Updated: %4</translation>
     <message>
         <source>Settings</source>
         <translation>Settings</translation>
+    </message>
+</context>
+<context>
+    <name>MapPickerDialog</name>
+    <message>
+        <source>Select coordinates</source>
+        <translation>Select coordinates</translation>
+    </message>
+    <message>
+        <source>Scroll to zoom, drag to pan, click to select a location.</source>
+        <translation>Scroll to zoom, drag to pan, click to select a location.</translation>
+    </message>
+    <message>
+        <source>Zoom out</source>
+        <translation>Zoom out</translation>
+    </message>
+    <message>
+        <source>Zoom in</source>
+        <translation>Zoom in</translation>
+    </message>
+    <message>
+        <source>Reset view</source>
+        <translation>Reset view</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Cancel</translation>
+    </message>
+    <message>
+        <source>Finish and exit</source>
+        <translation>Finish and exit</translation>
+    </message>
+    <message>
+        <source>No location selected</source>
+        <translation>No location selected</translation>
+    </message>
+    <message>
+        <source>Coordinates: %1, %2</source>
+        <translation>Coordinates: %1, %2</translation>
     </message>
 </context>
 </TS>

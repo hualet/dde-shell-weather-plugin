@@ -1,0 +1,174 @@
+// SPDX-FileCopyrightText: 2024 UnionTech Software Technology Co., Ltd.
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+#include "mappickerdialog.h"
+#include "coordinatemap.h"
+
+#include <QHBoxLayout>
+#include <QLabel>
+#include <QPushButton>
+#include <QVBoxLayout>
+
+namespace
+{
+QString
+formatCoordinate (double value)
+{
+  QString text = QString::number (value, 'f', 6);
+  while (text.contains (QLatin1Char ('.'))
+         && text.endsWith (QLatin1Char ('0')))
+    {
+      text.chop (1);
+    }
+  if (text.endsWith (QLatin1Char ('.')))
+    {
+      text.chop (1);
+    }
+  if (text == QLatin1String ("-0"))
+    {
+      text = QStringLiteral ("0");
+    }
+  return text;
+}
+} // namespace
+
+MapPickerDialog::MapPickerDialog (bool hasInitialCoordinates, double latitude,
+                                  double longitude, QWidget *parent)
+    : QDialog (parent), m_mapWidget (nullptr), m_coordinateLabel (nullptr),
+      m_hintLabel (nullptr), m_zoomOutButton (nullptr),
+      m_zoomInButton (nullptr), m_resetButton (nullptr),
+      m_cancelButton (nullptr), m_finishButton (nullptr),
+      m_selectedLatitude (latitude), m_selectedLongitude (longitude),
+      m_hasSelection (hasInitialCoordinates)
+{
+  setWindowTitle (tr ("Select coordinates"));
+  setModal (true);
+  setSizeGripEnabled (false);
+
+  m_coordinateLabel = new QLabel (this);
+  m_coordinateLabel->setTextInteractionFlags (Qt::TextSelectableByMouse);
+  m_hintLabel = new QLabel (
+      tr ("Scroll to zoom, drag to pan, click to select a location."), this);
+  m_hintLabel->setWordWrap (true);
+
+  m_mapWidget = new CoordinateMapWidget (this);
+  if (hasInitialCoordinates)
+    {
+      m_mapWidget->setCoordinates (latitude, longitude);
+      m_mapWidget->centerOn (latitude, longitude, 4.0);
+    }
+
+  m_zoomOutButton = new QPushButton (tr ("Zoom out"), this);
+  m_zoomInButton = new QPushButton (tr ("Zoom in"), this);
+  m_resetButton = new QPushButton (tr ("Reset view"), this);
+  m_cancelButton = new QPushButton (tr ("Cancel"), this);
+  m_finishButton = new QPushButton (tr ("Finish and exit"), this);
+  m_finishButton->setDefault (true);
+  m_cancelButton->setAutoDefault (false);
+  m_zoomOutButton->setAutoDefault (false);
+  m_zoomInButton->setAutoDefault (false);
+  m_resetButton->setAutoDefault (false);
+  m_zoomOutButton->setMinimumWidth (88);
+  m_zoomInButton->setMinimumWidth (88);
+  m_resetButton->setMinimumWidth (96);
+  m_cancelButton->setMinimumWidth (96);
+  m_finishButton->setMinimumWidth (120);
+
+  QHBoxLayout *headerLayout = new QHBoxLayout;
+  headerLayout->setContentsMargins (0, 0, 0, 0);
+  headerLayout->setSpacing (12);
+  QLabel *titleLabel = new QLabel (tr ("Select coordinates"), this);
+  QFont titleFont = titleLabel->font ();
+  titleFont.setBold (true);
+  titleFont.setPointSizeF (titleFont.pointSizeF () * 1.15);
+  titleLabel->setFont (titleFont);
+  headerLayout->addWidget (titleLabel);
+  headerLayout->addStretch ();
+  headerLayout->addWidget (m_coordinateLabel);
+
+  QHBoxLayout *footerLayout = new QHBoxLayout;
+  footerLayout->setContentsMargins (0, 0, 0, 0);
+  footerLayout->setSpacing (10);
+  footerLayout->addWidget (m_zoomOutButton);
+  footerLayout->addWidget (m_zoomInButton);
+  footerLayout->addWidget (m_resetButton);
+  footerLayout->addStretch ();
+  footerLayout->addWidget (m_cancelButton);
+  footerLayout->addWidget (m_finishButton);
+
+  QVBoxLayout *mainLayout = new QVBoxLayout (this);
+  mainLayout->setContentsMargins (20, 16, 20, 16);
+  mainLayout->setSpacing (10);
+  mainLayout->addLayout (headerLayout);
+  mainLayout->addWidget (m_hintLabel);
+  mainLayout->addWidget (m_mapWidget, 1);
+  mainLayout->addLayout (footerLayout);
+
+  connect (m_mapWidget, &CoordinateMapWidget::coordinatePicked, this,
+           &MapPickerDialog::onCoordinatePicked);
+  connect (m_zoomOutButton, &QPushButton::clicked, m_mapWidget,
+           &CoordinateMapWidget::zoomOut);
+  connect (m_zoomInButton, &QPushButton::clicked, m_mapWidget,
+           &CoordinateMapWidget::zoomIn);
+  connect (m_resetButton, &QPushButton::clicked, m_mapWidget,
+           &CoordinateMapWidget::resetView);
+  connect (m_cancelButton, &QPushButton::clicked, this, &QDialog::reject);
+  connect (m_finishButton, &QPushButton::clicked, this, [this] () {
+    if (m_hasSelection)
+      {
+        accept ();
+      }
+  });
+
+  m_finishButton->setEnabled (m_hasSelection);
+  updateCoordinateLabel ();
+}
+
+double
+MapPickerDialog::selectedLatitude () const
+{
+  return m_selectedLatitude;
+}
+
+double
+MapPickerDialog::selectedLongitude () const
+{
+  return m_selectedLongitude;
+}
+
+bool
+MapPickerDialog::hasSelection () const
+{
+  return m_hasSelection;
+}
+
+void
+MapPickerDialog::onCoordinatePicked (double latitude, double longitude)
+{
+  m_selectedLatitude = latitude;
+  m_selectedLongitude = longitude;
+  m_hasSelection = true;
+  if (m_finishButton)
+    {
+      m_finishButton->setEnabled (true);
+    }
+  updateCoordinateLabel ();
+}
+
+void
+MapPickerDialog::updateCoordinateLabel ()
+{
+  if (!m_coordinateLabel)
+    {
+      return;
+    }
+  if (!m_hasSelection)
+    {
+      m_coordinateLabel->setText (tr ("No location selected"));
+      return;
+    }
+  m_coordinateLabel->setText (
+      tr ("Coordinates: %1, %2")
+          .arg (formatCoordinate (m_selectedLatitude),
+                formatCoordinate (m_selectedLongitude)));
+}

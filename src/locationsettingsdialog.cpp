@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "locationsettingsdialog.h"
-#include "coordinatemap.h"
+#include "mappickerdialog.h"
 #include "weatherprovider.h"
 
 #include <DLineEdit>
@@ -79,14 +79,14 @@ LocationSettingsDialog::LocationSettingsDialog (WeatherProvider *provider,
       m_displayNameEdit (nullptr), m_nameHintLabel (nullptr),
       m_coordinatesLabel (nullptr), m_coordinatesWidget (nullptr),
       m_latitudeEdit (nullptr), m_longitudeEdit (nullptr),
-      m_mapButton (nullptr), m_mapWidget (nullptr),
-      m_locateButton (nullptr), m_statusWidget (nullptr),
+      m_mapButton (nullptr), m_locateButton (nullptr),
+      m_statusWidget (nullptr),
       m_statusSpinner (nullptr), m_statusLabel (nullptr),
       m_cancelButton (nullptr), m_saveButton (nullptr), m_completer (nullptr),
       m_completerModel (nullptr), m_searchTimer (new QTimer (this)),
       m_manualLatitude (0), m_manualLongitude (0),
       m_manualCoordinatesValid (false), m_manualCityNameCustomized (false),
-      m_mapVisible (false), m_cancelButtonIndex (-1), m_saveButtonIndex (-1)
+      m_cancelButtonIndex (-1), m_saveButtonIndex (-1)
 {
   setTitle (tr ("Weather Location Settings"));
   setMessage (tr ("Choose whether the weather applet follows your current "
@@ -229,10 +229,6 @@ LocationSettingsDialog::onCoordinatesEdited ()
                             .arg (longitude, 0, 'f', 6);
       m_manualCityLanguage = m_provider->currentLanguageTag ();
       m_manualCityNameCustomized = true;
-      if (m_mapWidget)
-        {
-          m_mapWidget->setCoordinates (latitude, longitude);
-        }
       setStatusMessage (QString (), false);
     }
   else if (!m_latitudeEdit->text ().trimmed ().isEmpty ()
@@ -253,26 +249,19 @@ LocationSettingsDialog::onCoordinatesEdited ()
 void
 LocationSettingsDialog::onMapButtonClicked ()
 {
-  m_mapVisible = !m_mapVisible;
-  if (m_mapButton)
+  double latitude = 0;
+  double longitude = 0;
+  const bool hasSelection = parseCoordinateEdits (&latitude, &longitude);
+  MapPickerDialog dialog (hasSelection,
+                          hasSelection ? latitude : m_manualLatitude,
+                          hasSelection ? longitude : m_manualLongitude, this);
+  dialog.setWindowState (dialog.windowState () | Qt::WindowFullScreen);
+  dialog.showFullScreen ();
+  if (dialog.exec () == QDialog::Accepted && dialog.hasSelection ())
     {
-      m_mapButton->setText (m_mapVisible ? tr ("Hide map")
-                                         : tr ("Pick on map"));
+      onMapCoordinatePicked (dialog.selectedLatitude (),
+                             dialog.selectedLongitude ());
     }
-  if (m_mapWidget)
-    {
-      m_mapWidget->setVisible (!autoLocationEnabled () && m_mapVisible);
-      if (m_mapVisible && m_manualCoordinatesValid
-          && isValidCoordinatePair (m_manualLatitude, m_manualLongitude))
-        {
-          m_mapWidget->setCoordinates (m_manualLatitude, m_manualLongitude);
-        }
-    }
-  if (layout ())
-    {
-      layout ()->activate ();
-    }
-  adjustSize ();
 }
 
 void
@@ -297,7 +286,7 @@ LocationSettingsDialog::onMapCoordinatePicked (double latitude,
                         .arg (longitude, 0, 'f', 6);
   m_manualCityLanguage = m_provider->currentLanguageTag ();
   m_manualCityNameCustomized = true;
-  setStatusMessage (QString (), false);
+  setStatusMessage (tr ("Coordinates selected from the map."), false);
   updateAcceptState ();
 }
 
@@ -355,17 +344,6 @@ LocationSettingsDialog::onLocationPreviewResolved (const QString &city,
     m_displayNameEdit->setText (m_manualCity);
   }
   setCoordinateEdits (latitude, longitude);
-  if (m_mapWidget)
-    {
-      if (isValidCoordinatePair (latitude, longitude))
-        {
-          m_mapWidget->setCoordinates (latitude, longitude);
-        }
-      else
-        {
-          m_mapWidget->clearCoordinates ();
-        }
-    }
   updateAcceptState ();
   setStatusMessage (tr ("Current city filled in."), false);
 }
@@ -514,10 +492,6 @@ LocationSettingsDialog::setupUi ()
   coordinatesLayout->addWidget (m_longitudeEdit, 1);
   coordinatesLayout->addWidget (m_mapButton);
 
-  m_mapWidget = new CoordinateMapWidget (this);
-  m_mapWidget->setToolTip (tr ("Click the map to pick coordinates"));
-  m_mapWidget->hide ();
-
   m_statusWidget = new QWidget (this);
   m_statusWidget->setMinimumHeight (kStatusAreaHeight);
   {
@@ -567,12 +541,11 @@ LocationSettingsDialog::setupUi ()
   gridLayout->addWidget (m_displayNameWidget, 2, 1);
   gridLayout->addWidget (m_coordinatesLabel, 3, 0);
   gridLayout->addWidget (m_coordinatesWidget, 3, 1);
-  gridLayout->addWidget (m_mapWidget, 4, 1);
   gridLayout->addItem (new QSpacerItem (kFieldLabelWidth, 0,
                                         QSizePolicy::Fixed,
                                         QSizePolicy::Minimum),
-                       5, 0);
-  gridLayout->addWidget (m_statusWidget, 5, 1);
+                       4, 0);
+  gridLayout->addWidget (m_statusWidget, 4, 1);
 
   contentLayout->addLayout (gridLayout);
   addContent (contentWidget);
@@ -610,8 +583,6 @@ LocationSettingsDialog::setupUi ()
            &LocationSettingsDialog::onSearchTimeout);
   connect (m_mapButton, &QPushButton::clicked, this,
            &LocationSettingsDialog::onMapButtonClicked);
-  connect (m_mapWidget, &CoordinateMapWidget::coordinatePicked, this,
-           &LocationSettingsDialog::onMapCoordinatePicked);
   connect (m_locateButton, &QPushButton::clicked, this,
            &LocationSettingsDialog::onLocateClicked);
   connect (m_completer,
@@ -645,10 +616,6 @@ LocationSettingsDialog::populateInitialState ()
   if (!m_manualCity.isEmpty () && m_manualCoordinatesValid)
     {
       setCoordinateEdits (m_manualLatitude, m_manualLongitude);
-      if (m_mapWidget)
-        {
-          m_mapWidget->setCoordinates (m_manualLatitude, m_manualLongitude);
-        }
     }
 
   m_autoRadio->setChecked (providerAutoMode);
@@ -679,10 +646,6 @@ LocationSettingsDialog::updateUiForMode ()
       m_displayNameWidget->setVisible (false);
       m_coordinatesLabel->setVisible (false);
       m_coordinatesWidget->setVisible (false);
-      if (m_mapWidget)
-        {
-          m_mapWidget->setVisible (false);
-        }
     }
   else
     {
@@ -701,15 +664,6 @@ LocationSettingsDialog::updateUiForMode ()
       m_displayNameWidget->setVisible (true);
       m_coordinatesLabel->setVisible (true);
       m_coordinatesWidget->setVisible (true);
-      if (m_mapWidget)
-        {
-          m_mapWidget->setVisible (m_mapVisible);
-          if (m_mapButton)
-            {
-              m_mapButton->setText (m_mapVisible ? tr ("Hide map")
-                                                 : tr ("Pick on map"));
-            }
-        }
     }
 
   updateAcceptState ();
@@ -769,17 +723,6 @@ LocationSettingsDialog::applyManualSuggestion (const QVariantMap &suggestion)
     m_displayNameEdit->setText (m_manualCity);
   }
   setCoordinateEdits (m_manualLatitude, m_manualLongitude);
-  if (m_mapWidget)
-    {
-      if (isValidCoordinatePair (m_manualLatitude, m_manualLongitude))
-        {
-          m_mapWidget->setCoordinates (m_manualLatitude, m_manualLongitude);
-        }
-      else
-        {
-          m_mapWidget->clearCoordinates ();
-        }
-    }
   updateAcceptState ();
   if (suggestion.value ("translationFallback").toBool ())
     {
