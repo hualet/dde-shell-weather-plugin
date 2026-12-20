@@ -892,6 +892,7 @@ WeatherProvider::searchCities (const QString &query)
           m_citySuggestions.clear ();
           emit citySuggestionsChanged ();
         }
+      emit citySearchFinished (false);
       return;
     }
 
@@ -918,6 +919,7 @@ WeatherProvider::searchCities (const QString &query)
               m_citySuggestions = localSuggestions;
               emit citySuggestionsChanged ();
             }
+          emit citySearchFinished (true);
           return;
         }
     }
@@ -1841,6 +1843,7 @@ WeatherProvider::onCitySearchReplyFinished (QNetworkReply *reply)
       m_citySuggestions = suggestions;
       emit citySuggestionsChanged ();
     }
+  emit citySearchFinished (!suggestions.isEmpty ());
 }
 
 void

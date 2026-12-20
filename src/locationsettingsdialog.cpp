@@ -72,6 +72,8 @@ LocationSettingsDialog::LocationSettingsDialog (WeatherProvider *provider,
 
   connect (m_provider, &WeatherProvider::citySuggestionsChanged, this,
            &LocationSettingsDialog::onCitySuggestionsChanged);
+  connect (m_provider, &WeatherProvider::citySearchFinished, this,
+           &LocationSettingsDialog::onCitySearchFinished);
   connect (m_provider, &WeatherProvider::locationPreviewStarted, this,
            &LocationSettingsDialog::onLocationPreviewStarted);
   connect (m_provider, &WeatherProvider::locationPreviewResolved, this,
@@ -217,6 +219,29 @@ LocationSettingsDialog::onCitySuggestionsChanged ()
     {
       m_completer->complete ();
     }
+}
+
+void
+LocationSettingsDialog::onCitySearchFinished (bool hasResults)
+{
+  if (autoLocationEnabled ())
+    {
+      return;
+    }
+
+  if (hasResults)
+    {
+      setStatusMessage (QString (), false);
+      return;
+    }
+
+  if (m_cityEdit->text ().trimmed ().size () < 2)
+    {
+      return;
+    }
+
+  setStatusMessage (tr ("No matching city found. Check the spelling."),
+                    true);
 }
 
 void
@@ -427,6 +452,11 @@ LocationSettingsDialog::setStatusMessage (const QString &message, bool error)
     {
       m_statusLabel->clear ();
       m_statusLabel->hide ();
+      if (!autoLocationEnabled () && m_statusSpinner
+          && !m_statusSpinner->isVisible ())
+        {
+          m_statusWidget->setVisible (false);
+        }
       return;
     }
 
@@ -446,6 +476,7 @@ LocationSettingsDialog::setStatusMessage (const QString &message, bool error)
   m_statusLabel->setPalette (statusPalette);
   m_statusLabel->setText (message);
   m_statusLabel->show ();
+  m_statusWidget->setVisible (true);
 }
 
 bool

@@ -192,6 +192,7 @@ signals:
   void errorChanged ();
   void locationPreferenceChanged ();
   void citySuggestionsChanged ();
+  void citySearchFinished (bool hasResults);
   void locationPreviewStarted ();
   void locationPreviewResolved (const QString &city, double latitude,
                                 double longitude);

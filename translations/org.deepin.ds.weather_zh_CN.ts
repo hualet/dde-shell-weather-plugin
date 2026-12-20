@@ -43,6 +43,10 @@
         <translation>已重新定位当前城市。</translation>
     </message>
     <message>
+        <source>No matching city found. Check the spelling.</source>
+        <translation>未找到匹配的城市，请检查拼写。</translation>
+    </message>
+    <message>
         <source>Current city filled in.</source>
         <translation>已填入当前城市。</translation>
     </message>

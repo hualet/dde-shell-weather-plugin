@@ -49,6 +49,7 @@ private slots:
                                   double longitude);
   void onLocationPreviewFailed (const QString &message);
   void onCitySuggestionsChanged ();
+  void onCitySearchFinished (bool hasResults);
   void onDialogButtonClicked (int index, const QString &text);
 
 private:
