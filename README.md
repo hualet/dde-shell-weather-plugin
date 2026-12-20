@@ -66,7 +66,8 @@ dpkg-buildpackage -us -uc -b
 - 世界城市库数据来自 [GeoNames](https://www.geonames.org/)（[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)）。
 - 地图选点默认使用 Esri ArcGIS Online CDN 道路瓦片，失败时自动回退到 OpenStreetMap 官方瓦片；相关地图数据和署名归各自提供方所有。
 - 内置轻量离线世界底图（Natural Earth 1:110m 国家边界与中文/英文国名，public domain）：在线瓦片不可用或放大后缺少细节时自动显示，并提示用户可取消后手动填写经纬度。
-- 可通过环境变量 `DS_WEATHER_TILE_URL` 配置自建/国内瓦片服务地址（支持 `{z}/{x}/{y}` 占位符，可选 `{s}`），用于替换默认在线瓦片源。
+- 全屏地图底部提供“地图源”选择：Esri 街道地图、Esri 地形地图、OpenStreetMap，以及“自定义瓦片”（填写 URL 模板与署名）；选择会保存并在下次打开时沿用。
+- 也可以通过环境变量 `DS_WEATHER_TILE_URL` 配置自建/国内瓦片服务地址（支持 `{z}/{x}/{y}` 占位符，可选 `{s}`）作为默认源。
 - 中国行政区划数据来自 AreaCity-JsSpider-StatsGov（MIT）。
 
 ## 文档

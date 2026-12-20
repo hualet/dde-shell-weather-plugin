@@ -114,10 +114,12 @@ GEONAMES_CACHE_DIR=/path/to/cache python3 scripts/generate_world_cities.py
 
 - 简繁中文名称和其他多语言名称都在生成阶段写入数据库，运行时不依赖 OpenCC、translate-shell 或翻译 API；插件打包也不新增运行时依赖。
 - 地图选点界面采用 Web Mercator 投影，支持缩放（1–19 级）、拖动平移、点击选择坐标，右下角提供“完成并退出/取消”按钮。
-- 瓦片源按顺序尝试，失败自动回退：
-  1. 如果设置了 `DS_WEATHER_TILE_URL`，优先使用该模板（支持 `{z}`、`{x}`、`{y}`，可选 `{s}` 子域占位符）；对应署名可用 `DS_WEATHER_TILE_ATTRIBUTION` 覆盖。
-  2. Esri ArcGIS Online CDN（World Street Map）：`https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}`
-  3. OpenStreetMap 官方瓦片：`https://tile.openstreetmap.org/{z}/{x}/{y}.png`
+- 地图选点界面底部提供地图源下拉框，选择会保存到插件 QSettings（`mapTileProvider`、`mapCustomTileUrl`、`mapCustomTileAttribution`）：
+  - **Esri 街道地图**：World Street Map CDN，失败时回退 OpenStreetMap
+  - **Esri 地形地图**：World Topo Map CDN，失败时回退 OpenStreetMap
+  - **OpenStreetMap**：官方瓦片 `https://tile.openstreetmap.org/{z}/{x}/{y}.png`
+  - **自定义瓦片**：输入 URL 模板（必须包含 `{z}`、`{x}`、`{y}`，可选 `{s}` 子域占位符）和署名，用于自建/国内瓦片服务；失败时回退 OpenStreetMap
+- 如果尚未保存过地图源选择，且设置了 `DS_WEATHER_TILE_URL`，则默认使用该自定义源；其署名可用 `DS_WEATHER_TILE_ATTRIBUTION` 覆盖。
 - 地图右下角会根据实际使用的瓦片源显示署名；插件按需缓存最近使用的瓦片到内存。
 - 内置轻量离线世界底图 `worldmap_offline_{en,zh_hans,zh_hant}.png`（Natural Earth 1:110m 国家边界与国名，public domain），在线瓦片尚未加载、请求失败、或提供方返回占位瓦片（例如部分区域高缩放级别）时作为底图显示。
 - 地图瓦片需要网络连接；如果放大后仍缺少细节或离线，界面提示用户取消地图后直接手动填写经纬度。

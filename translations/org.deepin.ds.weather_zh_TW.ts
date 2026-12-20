@@ -355,5 +355,41 @@ Updated: %4</source>
         <source>Coordinates: %1, %2</source>
         <translation>經緯度：%1, %2</translation>
     </message>
+    <message>
+        <source>Map source:</source>
+        <translation>地圖來源：</translation>
+    </message>
+    <message>
+        <source>Esri Street Map</source>
+        <translation>Esri 街道地圖</translation>
+    </message>
+    <message>
+        <source>Esri Topo Map</source>
+        <translation>Esri 地形地圖</translation>
+    </message>
+    <message>
+        <source>OpenStreetMap</source>
+        <translation>OpenStreetMap</translation>
+    </message>
+    <message>
+        <source>Custom tiles</source>
+        <translation>自訂瓦片</translation>
+    </message>
+    <message>
+        <source>Custom tile source</source>
+        <translation>自訂瓦片來源</translation>
+    </message>
+    <message>
+        <source>Tile URL template</source>
+        <translation>瓦片 URL 範本</translation>
+    </message>
+    <message>
+        <source>Tile attribution</source>
+        <translation>瓦片署名</translation>
+    </message>
+    <message>
+        <source>Tile URL must contain {z}, {x} and {y} placeholders.</source>
+        <translation>瓦片 URL 必須包含 {z}、{x} 和 {y} 預留位置。</translation>
+    </message>
 </context>
 </TS>

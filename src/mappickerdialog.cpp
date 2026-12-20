@@ -4,9 +4,16 @@
 #include "mappickerdialog.h"
 #include "coordinatemap.h"
 
+#include <QComboBox>
+#include <QDialog>
+#include <QDialogButtonBox>
+#include <QFormLayout>
 #include <QHBoxLayout>
 #include <QLabel>
+#include <QLineEdit>
+#include <QMessageBox>
 #include <QPushButton>
+#include <QSignalBlocker>
 #include <QVBoxLayout>
 
 namespace
@@ -35,11 +42,11 @@ formatCoordinate (double value)
 MapPickerDialog::MapPickerDialog (bool hasInitialCoordinates, double latitude,
                                   double longitude, QWidget *parent)
     : QDialog (parent), m_mapWidget (nullptr), m_coordinateLabel (nullptr),
-      m_hintLabel (nullptr), m_zoomOutButton (nullptr),
-      m_zoomInButton (nullptr), m_resetButton (nullptr),
-      m_cancelButton (nullptr), m_finishButton (nullptr),
-      m_selectedLatitude (latitude), m_selectedLongitude (longitude),
-      m_hasSelection (hasInitialCoordinates)
+      m_hintLabel (nullptr), m_sourceCombo (nullptr),
+      m_zoomOutButton (nullptr), m_zoomInButton (nullptr),
+      m_resetButton (nullptr), m_cancelButton (nullptr),
+      m_finishButton (nullptr), m_selectedLatitude (latitude),
+      m_selectedLongitude (longitude), m_hasSelection (hasInitialCoordinates)
 {
   setWindowTitle (tr ("Select coordinates"));
   setModal (true);
@@ -60,6 +67,20 @@ MapPickerDialog::MapPickerDialog (bool hasInitialCoordinates, double latitude,
       m_mapWidget->setCoordinates (latitude, longitude);
       m_mapWidget->centerOn (latitude, longitude, 10.0);
     }
+
+  m_sourceCombo = new QComboBox (this);
+  m_sourceCombo->addItem (tr ("Esri Street Map"),
+                          QStringLiteral ("esri-street"));
+  m_sourceCombo->addItem (tr ("Esri Topo Map"),
+                          QStringLiteral ("esri-topo"));
+  m_sourceCombo->addItem (tr ("OpenStreetMap"), QStringLiteral ("osm"));
+  m_sourceCombo->addItem (tr ("Custom tiles"), QStringLiteral ("custom"));
+  m_lastProvider = m_mapWidget->tileProvider ();
+  {
+    QSignalBlocker blocker (m_sourceCombo);
+    const int providerIndex = m_sourceCombo->findData (m_lastProvider);
+    m_sourceCombo->setCurrentIndex (providerIndex >= 0 ? providerIndex : 0);
+  }
 
   m_zoomOutButton = new QPushButton (tr ("Zoom out"), this);
   m_zoomInButton = new QPushButton (tr ("Zoom in"), this);
@@ -95,6 +116,9 @@ MapPickerDialog::MapPickerDialog (bool hasInitialCoordinates, double latitude,
   footerLayout->addWidget (m_zoomOutButton);
   footerLayout->addWidget (m_zoomInButton);
   footerLayout->addWidget (m_resetButton);
+  footerLayout->addSpacing (12);
+  footerLayout->addWidget (new QLabel (tr ("Map source:"), this));
+  footerLayout->addWidget (m_sourceCombo);
   footerLayout->addStretch ();
   footerLayout->addWidget (m_cancelButton);
   footerLayout->addWidget (m_finishButton);
@@ -109,6 +133,9 @@ MapPickerDialog::MapPickerDialog (bool hasInitialCoordinates, double latitude,
 
   connect (m_mapWidget, &CoordinateMapWidget::coordinatePicked, this,
            &MapPickerDialog::onCoordinatePicked);
+  connect (m_sourceCombo,
+           qOverload<int> (&QComboBox::currentIndexChanged), this,
+           &MapPickerDialog::onTileSourceChanged);
   connect (m_zoomOutButton, &QPushButton::clicked, m_mapWidget,
            &CoordinateMapWidget::zoomOut);
   connect (m_zoomInButton, &QPushButton::clicked, m_mapWidget,
@@ -143,6 +170,77 @@ bool
 MapPickerDialog::hasSelection () const
 {
   return m_hasSelection;
+}
+
+void
+MapPickerDialog::restoreSourceCombo ()
+{
+  if (!m_sourceCombo)
+    {
+      return;
+    }
+  QSignalBlocker blocker (m_sourceCombo);
+  const int providerIndex = m_sourceCombo->findData (m_lastProvider);
+  m_sourceCombo->setCurrentIndex (providerIndex >= 0 ? providerIndex : 0);
+}
+
+void
+MapPickerDialog::onTileSourceChanged (int index)
+{
+  if (!m_sourceCombo || index < 0)
+    {
+      return;
+    }
+  const QString provider = m_sourceCombo->itemData (index).toString ();
+  if (provider == QLatin1String ("custom"))
+    {
+      QDialog dialog (this);
+      dialog.setWindowTitle (tr ("Custom tile source"));
+      dialog.setMinimumWidth (520);
+      QFormLayout *form = new QFormLayout (&dialog);
+      QLineEdit *urlEdit = new QLineEdit (m_mapWidget->customTileUrl (),
+                                           &dialog);
+      urlEdit->setPlaceholderText (
+          QStringLiteral ("https://example.com/{z}/{x}/{y}.png"));
+      QLineEdit *attributionEdit
+          = new QLineEdit (m_mapWidget->customTileAttribution (), &dialog);
+      attributionEdit->setPlaceholderText (
+          QStringLiteral ("\u00a9 OpenStreetMap contributors"));
+      form->addRow (tr ("Tile URL template"), urlEdit);
+      form->addRow (tr ("Tile attribution"), attributionEdit);
+      QDialogButtonBox *buttons = new QDialogButtonBox (
+          QDialogButtonBox::Ok | QDialogButtonBox::Cancel, Qt::Horizontal,
+          &dialog);
+      form->addRow (buttons);
+      connect (buttons, &QDialogButtonBox::accepted, &dialog,
+               &QDialog::accept);
+      connect (buttons, &QDialogButtonBox::rejected, &dialog,
+               &QDialog::reject);
+      if (dialog.exec () != QDialog::Accepted)
+        {
+          restoreSourceCombo ();
+          return;
+        }
+      const QString url = urlEdit->text ().trimmed ();
+      if (url.isEmpty () || !url.contains (QStringLiteral ("{z}"))
+          || !url.contains (QStringLiteral ("{x}"))
+          || !url.contains (QStringLiteral ("{y}")))
+        {
+          QMessageBox::warning (
+              this, tr ("Custom tile source"),
+              tr ("Tile URL must contain {z}, {x} and {y} placeholders."));
+          restoreSourceCombo ();
+          return;
+        }
+      m_mapWidget->setTileProvider (QStringLiteral ("custom"), url,
+                                    attributionEdit->text ().trimmed ());
+      m_lastProvider = m_mapWidget->tileProvider ();
+    }
+  else
+    {
+      m_mapWidget->setTileProvider (provider);
+      m_lastProvider = m_mapWidget->tileProvider ();
+    }
 }
 
 void

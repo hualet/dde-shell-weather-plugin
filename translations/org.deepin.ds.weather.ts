@@ -355,5 +355,41 @@ Updated: %4</translation>
         <source>Coordinates: %1, %2</source>
         <translation>Coordinates: %1, %2</translation>
     </message>
+    <message>
+        <source>Map source:</source>
+        <translation>Map source:</translation>
+    </message>
+    <message>
+        <source>Esri Street Map</source>
+        <translation>Esri Street Map</translation>
+    </message>
+    <message>
+        <source>Esri Topo Map</source>
+        <translation>Esri Topo Map</translation>
+    </message>
+    <message>
+        <source>OpenStreetMap</source>
+        <translation>OpenStreetMap</translation>
+    </message>
+    <message>
+        <source>Custom tiles</source>
+        <translation>Custom tiles</translation>
+    </message>
+    <message>
+        <source>Custom tile source</source>
+        <translation>Custom tile source</translation>
+    </message>
+    <message>
+        <source>Tile URL template</source>
+        <translation>Tile URL template</translation>
+    </message>
+    <message>
+        <source>Tile attribution</source>
+        <translation>Tile attribution</translation>
+    </message>
+    <message>
+        <source>Tile URL must contain {z}, {x} and {y} placeholders.</source>
+        <translation>Tile URL must contain {z}, {x} and {y} placeholders.</translation>
+    </message>
 </context>
 </TS>

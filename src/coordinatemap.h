@@ -33,6 +33,13 @@ public:
   void resetView ();
   double zoom () const;
 
+  QString tileProvider () const;
+  QString customTileUrl () const;
+  QString customTileAttribution () const;
+  void setTileProvider (const QString &provider,
+                        const QString &customUrl = QString (),
+                        const QString &customAttribution = QString ());
+
 Q_SIGNALS:
   void coordinatePicked (double latitude, double longitude);
 
@@ -73,6 +80,8 @@ private:
   void clampView ();
   void zoomBy (int levelDelta, const QPointF &anchor);
   void loadTileSources ();
+  void rebuildTileSources ();
+  void clearTileCache ();
   void loadOfflineMap ();
   QString attributionText () const;
   void requestVisibleTiles ();
@@ -83,6 +92,10 @@ private:
 
   QNetworkAccessManager *m_networkManager;
   QPixmap m_offlineMap;
+  QString m_provider;
+  QString m_customUrl;
+  QString m_customAttribution;
+  quint64 m_generation;
   QVector<TileSource> m_sources;
   QSet<int> m_usedSources;
   QHash<QString, TileEntry> m_tileCache;

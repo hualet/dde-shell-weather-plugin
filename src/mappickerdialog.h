@@ -5,6 +5,7 @@
 
 #include <QDialog>
 
+class QComboBox;
 class QLabel;
 class QPushButton;
 class CoordinateMapWidget;
@@ -23,18 +24,22 @@ public:
 
 private slots:
   void onCoordinatePicked (double latitude, double longitude);
+  void onTileSourceChanged (int index);
 
 private:
   void updateCoordinateLabel ();
+  void restoreSourceCombo ();
 
   CoordinateMapWidget *m_mapWidget;
   QLabel *m_coordinateLabel;
   QLabel *m_hintLabel;
+  QComboBox *m_sourceCombo;
   QPushButton *m_zoomOutButton;
   QPushButton *m_zoomInButton;
   QPushButton *m_resetButton;
   QPushButton *m_cancelButton;
   QPushButton *m_finishButton;
+  QString m_lastProvider;
   double m_selectedLatitude;
   double m_selectedLongitude;
   bool m_hasSelection;

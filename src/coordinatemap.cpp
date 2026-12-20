@@ -14,6 +14,7 @@
 #include <QPainter>
 #include <QPaintEvent>
 #include <QResizeEvent>
+#include <QSettings>
 #include <QSet>
 #include <QShowEvent>
 #include <QUrl>
@@ -78,8 +79,8 @@ CoordinateMapWidget::CoordinateMapWidget (QWidget *parent)
       m_hasCoordinates (false), m_latitude (0), m_longitude (0),
       m_centerLatitude (kInitialLatitude),
       m_centerLongitude (kInitialLongitude), m_zoom (kInitialZoom),
-      m_dragging (false), m_dragMoved (false), m_pressPosition (0, 0),
-      m_pressCenterWorld (0, 0)
+      m_generation (0), m_dragging (false), m_dragMoved (false),
+      m_pressPosition (0, 0), m_pressCenterWorld (0, 0)
 {
   loadTileSources ();
   loadOfflineMap ();
@@ -92,27 +93,164 @@ CoordinateMapWidget::CoordinateMapWidget (QWidget *parent)
 void
 CoordinateMapWidget::loadTileSources ()
 {
-  m_sources.clear ();
-  const QString customUrl = qEnvironmentVariable ("DS_WEATHER_TILE_URL").trimmed ();
-  if (!customUrl.isEmpty ())
+  QSettings settings (QStringLiteral ("deepin"),
+                      QStringLiteral ("dde-shell-weather-plugin"));
+  const QString savedProvider
+      = settings.value (QStringLiteral ("mapTileProvider")).toString ().trimmed ();
+  const QString savedCustomUrl
+      = settings.value (QStringLiteral ("mapCustomTileUrl")).toString ().trimmed ();
+  const QString savedCustomAttribution
+      = settings.value (QStringLiteral ("mapCustomTileAttribution"))
+            .toString ()
+            .trimmed ();
+  const QString envUrl = qEnvironmentVariable ("DS_WEATHER_TILE_URL").trimmed ();
+  const QString envAttribution
+      = qEnvironmentVariable ("DS_WEATHER_TILE_ATTRIBUTION").trimmed ();
+
+  if (savedProvider.isEmpty ())
     {
-      QString attribution = qEnvironmentVariable ("DS_WEATHER_TILE_ATTRIBUTION")
-                                .trimmed ();
+      if (!envUrl.isEmpty ())
+        {
+          m_provider = QStringLiteral ("custom");
+          m_customUrl = envUrl;
+          m_customAttribution = envAttribution;
+        }
+      else
+        {
+          m_provider = QStringLiteral ("esri-street");
+          m_customUrl.clear ();
+          m_customAttribution.clear ();
+        }
+    }
+  else
+    {
+      m_provider = savedProvider;
+      m_customUrl = savedCustomUrl;
+      m_customAttribution = savedCustomAttribution;
+      if (m_customUrl.isEmpty () && !envUrl.isEmpty ())
+        {
+          m_customUrl = envUrl;
+          if (m_customAttribution.isEmpty ())
+            {
+              m_customAttribution = envAttribution;
+            }
+        }
+    }
+  if (m_provider == QLatin1String ("custom") && m_customUrl.isEmpty ())
+    {
+      m_provider = QStringLiteral ("esri-street");
+    }
+  rebuildTileSources ();
+}
+
+void
+CoordinateMapWidget::rebuildTileSources ()
+{
+  m_sources.clear ();
+  const QString osmUrl
+      = QStringLiteral ("https://tile.openstreetmap.org/{z}/{x}/{y}.png");
+  const QString osmAttribution
+      = QStringLiteral ("\u00a9 OpenStreetMap contributors");
+  const auto addOsmFallback = [this, &osmUrl, &osmAttribution] () {
+    m_sources.append (TileSource{ osmUrl, osmAttribution });
+  };
+
+  if (m_provider == QLatin1String ("custom"))
+    {
+      QString attribution = m_customAttribution.trimmed ();
       if (attribution.isEmpty ())
         {
-          attribution = QStringLiteral ("\u00a9 OpenStreetMap contributors");
+          attribution = osmAttribution;
         }
-      m_sources.append (TileSource{ customUrl, attribution });
+      if (!m_customUrl.trimmed ().isEmpty ())
+        {
+          m_sources.append (TileSource{ m_customUrl.trimmed (), attribution });
+        }
+      addOsmFallback ();
     }
-  m_sources.append (
-      TileSource{ QStringLiteral ("https://server.arcgisonline.com/ArcGIS/rest/"
-                                  "services/World_Street_Map/MapServer/tile/"
-                                  "{z}/{y}/{x}"),
-                  QStringLiteral ("\u00a9 Esri, HERE, Garmin, "
-                                  "\u00a9 OpenStreetMap contributors") });
-  m_sources.append (
-      TileSource{ QStringLiteral ("https://tile.openstreetmap.org/{z}/{x}/{y}.png"),
-                  QStringLiteral ("\u00a9 OpenStreetMap contributors") });
+  else if (m_provider == QLatin1String ("osm"))
+    {
+      addOsmFallback ();
+    }
+  else if (m_provider == QLatin1String ("esri-topo"))
+    {
+      m_sources.append (TileSource{
+          QStringLiteral ("https://server.arcgisonline.com/ArcGIS/rest/"
+                          "services/World_Topo_Map/MapServer/tile/"
+                          "{z}/{y}/{x}"),
+          QStringLiteral ("\u00a9 Esri, HERE, Garmin, FAO, NOAA, USGS, "
+                          "\u00a9 OpenStreetMap contributors") });
+      addOsmFallback ();
+    }
+  else
+    {
+      m_provider = QStringLiteral ("esri-street");
+      m_sources.append (TileSource{
+          QStringLiteral ("https://server.arcgisonline.com/ArcGIS/rest/"
+                          "services/World_Street_Map/MapServer/tile/"
+                          "{z}/{y}/{x}"),
+          QStringLiteral ("\u00a9 Esri, HERE, Garmin, "
+                          "\u00a9 OpenStreetMap contributors") });
+      addOsmFallback ();
+    }
+}
+
+QString
+CoordinateMapWidget::tileProvider () const
+{
+  return m_provider;
+}
+
+QString
+CoordinateMapWidget::customTileUrl () const
+{
+  return m_customUrl;
+}
+
+QString
+CoordinateMapWidget::customTileAttribution () const
+{
+  return m_customAttribution;
+}
+
+void
+CoordinateMapWidget::clearTileCache ()
+{
+  ++m_generation;
+  m_tileCache.clear ();
+  m_usedSources.clear ();
+  update ();
+}
+
+void
+CoordinateMapWidget::setTileProvider (const QString &provider,
+                                      const QString &customUrl,
+                                      const QString &customAttribution)
+{
+  const QString normalizedProvider
+      = provider.trimmed ().isEmpty () ? QStringLiteral ("esri-street")
+                                       : provider.trimmed ();
+  m_provider = normalizedProvider;
+  if (normalizedProvider == QLatin1String ("custom"))
+    {
+      m_customUrl = customUrl.trimmed ();
+      m_customAttribution = customAttribution.trimmed ();
+      if (m_customUrl.isEmpty ())
+        {
+          m_provider = QStringLiteral ("esri-street");
+        }
+    }
+  clearTileCache ();
+  rebuildTileSources ();
+  QSettings settings (QStringLiteral ("deepin"),
+                      QStringLiteral ("dde-shell-weather-plugin"));
+  settings.setValue (QStringLiteral ("mapTileProvider"), m_provider);
+  settings.setValue (QStringLiteral ("mapCustomTileUrl"), m_customUrl);
+  settings.setValue (QStringLiteral ("mapCustomTileAttribution"),
+                     m_customAttribution);
+  settings.sync ();
+  requestVisibleTiles ();
+  update ();
 }
 
 void
@@ -427,8 +565,15 @@ CoordinateMapWidget::startTileRequest (const QString &key)
       "dde-shell-weather-plugin/1.6.4 "
       "(https://github.com/hualet/dde-shell-weather-plugin)");
   request.setRawHeader ("Accept", "image/png,image/jpeg,image/*;q=0.8");
+  const quint64 generation = m_generation;
   QNetworkReply *reply = m_networkManager->get (request);
-  connect (reply, &QNetworkReply::finished, this, [this, reply, key] () {
+  connect (reply, &QNetworkReply::finished, this,
+           [this, reply, key, generation] () {
+    if (generation != m_generation)
+      {
+        reply->deleteLater ();
+        return;
+      }
     const QVariant httpStatus
         = reply->attribute (QNetworkRequest::HttpStatusCodeAttribute);
     const QByteArray data = reply->readAll ();
