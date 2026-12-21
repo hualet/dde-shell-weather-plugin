@@ -31,10 +31,6 @@
         <translation>天氣位置設定</translation>
     </message>
     <message>
-        <source>Choose whether the weather applet follows your current location or stays fixed on a city.</source>
-        <translation>選擇天氣小工具要跟隨目前位置，還是固定顯示某個城市的天氣。</translation>
-    </message>
-    <message>
         <source>Locate</source>
         <translation>定位</translation>
     </message>
@@ -43,8 +39,8 @@
         <translation>已重新定位目前城市。</translation>
     </message>
     <message>
-        <source>Current city filled in.</source>
-        <translation>已填入目前城市。</translation>
+        <source>No matching city found. Check the spelling.</source>
+        <translation>找不到相符的城市，請檢查拼寫。</translation>
     </message>
     <message>
         <source>Automatic location</source>
@@ -85,6 +81,42 @@
     <message>
         <source>Locating...</source>
         <translation>定位中...</translation>
+    </message>
+    <message>
+        <source>Search city</source>
+        <translation>搜尋城市</translation>
+    </message>
+    <message>
+        <source>Display name</source>
+        <translation>顯示名稱</translation>
+    </message>
+    <message>
+        <source>Enter a display name</source>
+        <translation>輸入顯示名稱</translation>
+    </message>
+    <message>
+        <source>City names are for reference only. Names for places outside the People&apos;s Republic of China or smaller cities may be inaccurate or fall back to the original or English name. You can edit the display name at any time; changing it does not affect weather lookup.</source>
+        <translation>城市名稱僅供參考。除中華人民共和國全境外或較小城市的名稱可能不準確，或回退為原文／英文。您可以隨時修改顯示名稱；修改名稱不會影響天氣查詢。</translation>
+    </message>
+    <message>
+        <source>Coordinates</source>
+        <translation>經緯度</translation>
+    </message>
+    <message>
+        <source>Latitude (-90 to 90)</source>
+        <translation>緯度（-90 到 90）</translation>
+    </message>
+    <message>
+        <source>Longitude (-180 to 180)</source>
+        <translation>經度（-180 到 180）</translation>
+    </message>
+    <message>
+        <source>Enter a valid latitude (-90 to 90) and longitude (-180 to 180).</source>
+        <translation>請輸入有效的緯度（-90 到 90）和經度（-180 到 180）。</translation>
+    </message>
+    <message>
+        <source>No translation is available for the current language; showing the original name. You can edit the display name above.</source>
+        <translation>目前語言暫無譯名，已顯示原文。您可以在上方修改顯示名稱。</translation>
     </message>
 </context>
 <context>

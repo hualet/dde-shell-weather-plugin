@@ -31,20 +31,12 @@
         <translation>天気の場所設定</translation>
     </message>
     <message>
-        <source>Choose whether the weather applet follows your current location or stays fixed on a city.</source>
-        <translation>天気アプレットで現在地に追従するか、特定の都市に固定するかを選択します。</translation>
-    </message>
-    <message>
         <source>Locate</source>
         <translation>現在地取得</translation>
     </message>
     <message>
         <source>Current city refreshed.</source>
         <translation>現在の都市を更新しました。</translation>
-    </message>
-    <message>
-        <source>Current city filled in.</source>
-        <translation>現在の都市を入力しました。</translation>
     </message>
     <message>
         <source>Automatic location</source>
@@ -85,6 +77,46 @@
     <message>
         <source>Locating...</source>
         <translation>位置情報を取得しています...</translation>
+    </message>
+    <message>
+        <source>No matching city found. Check the spelling.</source>
+        <translation>一致する都市が見つかりません。綴りを確認してください。</translation>
+    </message>
+    <message>
+        <source>Search city</source>
+        <translation>都市を検索</translation>
+    </message>
+    <message>
+        <source>Display name</source>
+        <translation>表示名</translation>
+    </message>
+    <message>
+        <source>Enter a display name</source>
+        <translation>表示名を入力</translation>
+    </message>
+    <message>
+        <source>City names are for reference only. Names for places outside the People&apos;s Republic of China or smaller cities may be inaccurate or fall back to the original or English name. You can edit the display name at any time; changing it does not affect weather lookup.</source>
+        <translation>都市名は参考情報です。中華人民共和国全境外や小都市の名称は不正確な場合があり、原文または英語名にフォールバックすることがあります。表示名はいつでも編集でき、変更しても天気の検索には影響しません。</translation>
+    </message>
+    <message>
+        <source>Coordinates</source>
+        <translation>緯度・経度</translation>
+    </message>
+    <message>
+        <source>Latitude (-90 to 90)</source>
+        <translation>緯度（-90～90）</translation>
+    </message>
+    <message>
+        <source>Longitude (-180 to 180)</source>
+        <translation>経度（-180～180）</translation>
+    </message>
+    <message>
+        <source>Enter a valid latitude (-90 to 90) and longitude (-180 to 180).</source>
+        <translation>有効な緯度（-90～90）と経度（-180～180）を入力してください。</translation>
+    </message>
+    <message>
+        <source>No translation is available for the current language; showing the original name. You can edit the display name above.</source>
+        <translation>現在の言語の訳名はありません。原文名を表示しています。上の表示名を編集できます。</translation>
     </message>
 </context>
 <context>

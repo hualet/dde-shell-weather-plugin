@@ -31,20 +31,12 @@
         <translation>إعدادات موقع الطقس</translation>
     </message>
     <message>
-        <source>Choose whether the weather applet follows your current location or stays fixed on a city.</source>
-        <translation>اختر ما إذا كان تطبيق الطقس يتبع موقعك الحالي أو يبقى ثابتًا على مدينة محددة.</translation>
-    </message>
-    <message>
         <source>Locate</source>
         <translation>تحديد الموقع</translation>
     </message>
     <message>
         <source>Current city refreshed.</source>
         <translation>تم تحديث المدينة الحالية.</translation>
-    </message>
-    <message>
-        <source>Current city filled in.</source>
-        <translation>تم ملء المدينة الحالية.</translation>
     </message>
     <message>
         <source>Automatic location</source>
@@ -85,6 +77,46 @@
     <message>
         <source>Locating...</source>
         <translation>جارٍ تحديد الموقع...</translation>
+    </message>
+    <message>
+        <source>No matching city found. Check the spelling.</source>
+        <translation>لم يتم العثور على مدينة مطابقة. تحقق من الإملاء.</translation>
+    </message>
+    <message>
+        <source>Search city</source>
+        <translation>البحث عن مدينة</translation>
+    </message>
+    <message>
+        <source>Display name</source>
+        <translation>اسم العرض</translation>
+    </message>
+    <message>
+        <source>Enter a display name</source>
+        <translation>أدخل اسم عرض</translation>
+    </message>
+    <message>
+        <source>City names are for reference only. Names for places outside the People&apos;s Republic of China or smaller cities may be inaccurate or fall back to the original or English name. You can edit the display name at any time; changing it does not affect weather lookup.</source>
+        <translation>أسماء المدن للإشارة فقط. قد تكون أسماء الأماكن خارج جمهورية الصين الشعبية أو المدن الأصغر غير دقيقة أو تعود إلى الاسم الأصلي أو الإنجليزي. يمكنك تعديل اسم العرض في أي وقت؛ لن يؤثر التعديل على البحث عن الطقس.</translation>
+    </message>
+    <message>
+        <source>Coordinates</source>
+        <translation>الإحداثيات</translation>
+    </message>
+    <message>
+        <source>Latitude (-90 to 90)</source>
+        <translation>خط العرض (-90 إلى 90)</translation>
+    </message>
+    <message>
+        <source>Longitude (-180 to 180)</source>
+        <translation>خط الطول (-180 إلى 180)</translation>
+    </message>
+    <message>
+        <source>Enter a valid latitude (-90 to 90) and longitude (-180 to 180).</source>
+        <translation>أدخل خط عرض صالحًا (-90 إلى 90) وخط طول (-180 إلى 180).</translation>
+    </message>
+    <message>
+        <source>No translation is available for the current language; showing the original name. You can edit the display name above.</source>
+        <translation>لا تتوفر ترجمة للغة الحالية؛ يتم عرض الاسم الأصلي. يمكنك تعديل اسم العرض أعلاه.</translation>
     </message>
 </context>
 <context>

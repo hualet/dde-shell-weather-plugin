@@ -30,11 +30,16 @@ public:
 private:
   QString settingsGroupKey () const;
   void loadLocationPreference (bool *autoLocationEnabled, QString *manualCity,
-                               double *manualLatitude,
-                               double *manualLongitude) const;
+                               double *manualLatitude, double *manualLongitude,
+                               QString *manualCityTag,
+                               QString *manualCityLanguage,
+                               bool *manualCityNameCustomized) const;
   void saveLocationPreference (bool autoLocationEnabled,
                                const QString &manualCity,
-                               double manualLatitude, double manualLongitude);
+                               double manualLatitude, double manualLongitude,
+                               const QString &manualCityTag = QString (),
+                               const QString &manualCityLanguage = QString (),
+                               bool manualCityNameCustomized = false);
 
   WeatherProvider *m_weatherProvider;
 };

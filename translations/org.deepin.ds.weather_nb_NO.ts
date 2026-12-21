@@ -31,20 +31,12 @@
         <translation>Innstillinger for værplassering</translation>
     </message>
     <message>
-        <source>Choose whether the weather applet follows your current location or stays fixed on a city.</source>
-        <translation>Velg om værappleten skal følge den nåværende plasseringen din eller være låst til en by.</translation>
-    </message>
-    <message>
         <source>Locate</source>
         <translation>Finn plassering</translation>
     </message>
     <message>
         <source>Current city refreshed.</source>
         <translation>Gjeldende by er oppdatert.</translation>
-    </message>
-    <message>
-        <source>Current city filled in.</source>
-        <translation>Gjeldende by er fylt inn.</translation>
     </message>
     <message>
         <source>Automatic location</source>
@@ -85,6 +77,46 @@
     <message>
         <source>Locating...</source>
         <translation>Finner plassering...</translation>
+    </message>
+    <message>
+        <source>No matching city found. Check the spelling.</source>
+        <translation>Fant ingen samsvarende by. Kontroller stavemåten.</translation>
+    </message>
+    <message>
+        <source>Search city</source>
+        <translation>Søk etter by</translation>
+    </message>
+    <message>
+        <source>Display name</source>
+        <translation>Visningsnavn</translation>
+    </message>
+    <message>
+        <source>Enter a display name</source>
+        <translation>Skriv inn et visningsnavn</translation>
+    </message>
+    <message>
+        <source>City names are for reference only. Names for places outside the People&apos;s Republic of China or smaller cities may be inaccurate or fall back to the original or English name. You can edit the display name at any time; changing it does not affect weather lookup.</source>
+        <translation>Bynavn er kun til referanse. Navn på steder utenfor Folkerepublikken Kina eller mindre byer kan være unøyaktige eller falle tilbake til originalnavnet eller det engelske navnet. Du kan redigere visningsnavnet når som helst; endringen påvirker ikke værsøket.</translation>
+    </message>
+    <message>
+        <source>Coordinates</source>
+        <translation>Koordinater</translation>
+    </message>
+    <message>
+        <source>Latitude (-90 to 90)</source>
+        <translation>Breddegrad (-90 til 90)</translation>
+    </message>
+    <message>
+        <source>Longitude (-180 to 180)</source>
+        <translation>Lengdegrad (-180 til 180)</translation>
+    </message>
+    <message>
+        <source>Enter a valid latitude (-90 to 90) and longitude (-180 to 180).</source>
+        <translation>Skriv inn en gyldig breddegrad (-90 til 90) og lengdegrad (-180 til 180).</translation>
+    </message>
+    <message>
+        <source>No translation is available for the current language; showing the original name. You can edit the display name above.</source>
+        <translation>Det finnes ingen oversettelse for gjeldende språk; originalnavnet vises. Du kan redigere visningsnavnet ovenfor.</translation>
     </message>
 </context>
 <context>

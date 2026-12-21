@@ -31,20 +31,12 @@
         <translation>Sääsijainnin asetukset</translation>
     </message>
     <message>
-        <source>Choose whether the weather applet follows your current location or stays fixed on a city.</source>
-        <translation>Valitse, seuraako sääsovelma nykyistä sijaintiasi vai pysyykö se kiinnitettynä kaupunkiin.</translation>
-    </message>
-    <message>
         <source>Locate</source>
         <translation>Paikanna</translation>
     </message>
     <message>
         <source>Current city refreshed.</source>
         <translation>Nykyinen kaupunki päivitetty.</translation>
-    </message>
-    <message>
-        <source>Current city filled in.</source>
-        <translation>Nykyinen kaupunki täytetty.</translation>
     </message>
     <message>
         <source>Automatic location</source>
@@ -85,6 +77,46 @@
     <message>
         <source>Locating...</source>
         <translation>Paikannetaan...</translation>
+    </message>
+    <message>
+        <source>No matching city found. Check the spelling.</source>
+        <translation>Vastaavaa kaupunkia ei löytynyt. Tarkista kirjoitusasu.</translation>
+    </message>
+    <message>
+        <source>Search city</source>
+        <translation>Hae kaupunkia</translation>
+    </message>
+    <message>
+        <source>Display name</source>
+        <translation>Näytettävä nimi</translation>
+    </message>
+    <message>
+        <source>Enter a display name</source>
+        <translation>Anna näytettävä nimi</translation>
+    </message>
+    <message>
+        <source>City names are for reference only. Names for places outside the People&apos;s Republic of China or smaller cities may be inaccurate or fall back to the original or English name. You can edit the display name at any time; changing it does not affect weather lookup.</source>
+        <translation>Kaupunkien nimet ovat vain viitteellisiä. Kiinan kansantasavallan ulkopuolisten paikkojen tai pienempien kaupunkien nimet voivat olla epätarkkoja tai palata alkuperäiseen tai englanninkieliseen nimeen. Voit muokata näytettävää nimeä milloin tahansa; muuttaminen ei vaikuta säähakuun.</translation>
+    </message>
+    <message>
+        <source>Coordinates</source>
+        <translation>Koordinaatit</translation>
+    </message>
+    <message>
+        <source>Latitude (-90 to 90)</source>
+        <translation>Leveysaste (-90–90)</translation>
+    </message>
+    <message>
+        <source>Longitude (-180 to 180)</source>
+        <translation>Pituusaste (-180–180)</translation>
+    </message>
+    <message>
+        <source>Enter a valid latitude (-90 to 90) and longitude (-180 to 180).</source>
+        <translation>Anna kelvollinen leveysaste (-90–90) ja pituusaste (-180–180).</translation>
+    </message>
+    <message>
+        <source>No translation is available for the current language; showing the original name. You can edit the display name above.</source>
+        <translation>Nykyiselle kielelle ei ole käännöstä; alkuperäinen nimi näytetään. Voit muokata näytettävää nimeä yllä.</translation>
     </message>
 </context>
 <context>

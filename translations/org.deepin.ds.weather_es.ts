@@ -31,20 +31,12 @@
         <translation>Configuración de ubicación del tiempo</translation>
     </message>
     <message>
-        <source>Choose whether the weather applet follows your current location or stays fixed on a city.</source>
-        <translation>Elija si el applet del tiempo sigue su ubicación actual o permanece fijo en una ciudad.</translation>
-    </message>
-    <message>
         <source>Locate</source>
         <translation>Localizar</translation>
     </message>
     <message>
         <source>Current city refreshed.</source>
         <translation>Ciudad actual actualizada.</translation>
-    </message>
-    <message>
-        <source>Current city filled in.</source>
-        <translation>Ciudad actual completada.</translation>
     </message>
     <message>
         <source>Automatic location</source>
@@ -85,6 +77,46 @@
     <message>
         <source>Locating...</source>
         <translation>Localizando...</translation>
+    </message>
+    <message>
+        <source>No matching city found. Check the spelling.</source>
+        <translation>No se encontró ninguna ciudad coincidente. Compruebe la ortografía.</translation>
+    </message>
+    <message>
+        <source>Search city</source>
+        <translation>Buscar ciudad</translation>
+    </message>
+    <message>
+        <source>Display name</source>
+        <translation>Nombre mostrado</translation>
+    </message>
+    <message>
+        <source>Enter a display name</source>
+        <translation>Introduzca un nombre mostrado</translation>
+    </message>
+    <message>
+        <source>City names are for reference only. Names for places outside the People&apos;s Republic of China or smaller cities may be inaccurate or fall back to the original or English name. You can edit the display name at any time; changing it does not affect weather lookup.</source>
+        <translation>Los nombres de ciudades son solo de referencia. Los nombres de lugares fuera de la República Popular China o de ciudades más pequeñas pueden ser inexactos o recurrir al nombre original o en inglés. Puede editar el nombre mostrado en cualquier momento; cambiarlo no afecta a la búsqueda del tiempo.</translation>
+    </message>
+    <message>
+        <source>Coordinates</source>
+        <translation>Coordenadas</translation>
+    </message>
+    <message>
+        <source>Latitude (-90 to 90)</source>
+        <translation>Latitud (-90 a 90)</translation>
+    </message>
+    <message>
+        <source>Longitude (-180 to 180)</source>
+        <translation>Longitud (-180 a 180)</translation>
+    </message>
+    <message>
+        <source>Enter a valid latitude (-90 to 90) and longitude (-180 to 180).</source>
+        <translation>Introduzca una latitud válida (-90 a 90) y una longitud (-180 a 180).</translation>
+    </message>
+    <message>
+        <source>No translation is available for the current language; showing the original name. You can edit the display name above.</source>
+        <translation>No hay traducción disponible para el idioma actual; se muestra el nombre original. Puede editar el nombre mostrado arriba.</translation>
     </message>
 </context>
 <context>

@@ -31,20 +31,12 @@
         <translation>날씨 위치 설정</translation>
     </message>
     <message>
-        <source>Choose whether the weather applet follows your current location or stays fixed on a city.</source>
-        <translation>날씨 애플릿이 현재 위치를 따를지, 특정 도시로 고정할지 선택합니다.</translation>
-    </message>
-    <message>
         <source>Locate</source>
         <translation>위치 찾기</translation>
     </message>
     <message>
         <source>Current city refreshed.</source>
         <translation>현재 도시를 새로 고쳤습니다.</translation>
-    </message>
-    <message>
-        <source>Current city filled in.</source>
-        <translation>현재 도시를 입력했습니다.</translation>
     </message>
     <message>
         <source>Automatic location</source>
@@ -85,6 +77,46 @@
     <message>
         <source>Locating...</source>
         <translation>위치 찾는 중...</translation>
+    </message>
+    <message>
+        <source>No matching city found. Check the spelling.</source>
+        <translation>일치하는 도시를 찾을 수 없습니다. 철자를 확인하세요.</translation>
+    </message>
+    <message>
+        <source>Search city</source>
+        <translation>도시 검색</translation>
+    </message>
+    <message>
+        <source>Display name</source>
+        <translation>표시 이름</translation>
+    </message>
+    <message>
+        <source>Enter a display name</source>
+        <translation>표시 이름 입력</translation>
+    </message>
+    <message>
+        <source>City names are for reference only. Names for places outside the People&apos;s Republic of China or smaller cities may be inaccurate or fall back to the original or English name. You can edit the display name at any time; changing it does not affect weather lookup.</source>
+        <translation>도시 이름은 참고용입니다. 중화인민공화국 전역 외 또는 작은 도시의 이름은 부정확할 수 있으며 원래 이름이나 영어 이름으로 대체될 수 있습니다. 표시 이름은 언제든지 편집할 수 있으며, 변경해도 날씨 조회에는 영향을 주지 않습니다.</translation>
+    </message>
+    <message>
+        <source>Coordinates</source>
+        <translation>좌표</translation>
+    </message>
+    <message>
+        <source>Latitude (-90 to 90)</source>
+        <translation>위도 (-90~90)</translation>
+    </message>
+    <message>
+        <source>Longitude (-180 to 180)</source>
+        <translation>경도 (-180~180)</translation>
+    </message>
+    <message>
+        <source>Enter a valid latitude (-90 to 90) and longitude (-180 to 180).</source>
+        <translation>유효한 위도 (-90~90)와 경도 (-180~180)를 입력하세요.</translation>
+    </message>
+    <message>
+        <source>No translation is available for the current language; showing the original name. You can edit the display name above.</source>
+        <translation>현재 언어에 사용 가능한 번역이 없어 원래 이름을 표시합니다. 위에서 표시 이름을 편집할 수 있습니다.</translation>
     </message>
 </context>
 <context>

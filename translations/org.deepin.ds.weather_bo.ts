@@ -31,20 +31,12 @@
         <translation>གནམ་གཤིས་གནས་ཡུལ་སྒྲིག་འགོད།</translation>
     </message>
     <message>
-        <source>Choose whether the weather applet follows your current location or stays fixed on a city.</source>
-        <translation>གནམ་གཤིས་ཆུང་ཆུང་འཇུག་ཆས་ཀྱིས་ཁྱེད་ཀྱི་མིག་སྔའི་གནས་ཡུལ་ལ་རྗེས་འབྲང་བྱེད་དམ། ཡང་ན་གྲོང་ཁྱེར་ཞིག་ལ་བརྟན་པོར་གནས་པར་བྱེད་མིན་འདེམས།</translation>
-    </message>
-    <message>
         <source>Locate</source>
         <translation>གནས་ཡུལ་འཚོལ།</translation>
     </message>
     <message>
         <source>Current city refreshed.</source>
         <translation>མིག་སྔའི་གྲོང་ཁྱེར་གསར་སྒྱུར་བྱས་ཟིན།</translation>
-    </message>
-    <message>
-        <source>Current city filled in.</source>
-        <translation>མིག་སྔའི་གྲོང་ཁྱེར་བསྐངས་ཟིན།</translation>
     </message>
     <message>
         <source>Automatic location</source>
@@ -85,6 +77,46 @@
     <message>
         <source>Locating...</source>
         <translation>གནས་ཡུལ་འཚོལ་བཞིན་པ...</translation>
+    </message>
+    <message>
+        <source>No matching city found. Check the spelling.</source>
+        <translation>མཐུན་པའི་གྲོང་ཁྱེར་མ་རྙེད། ཡི་གེ་འབྲི་སྟངས་ལ་ཞིབ་བཤེར་བྱེད་རོགས།</translation>
+    </message>
+    <message>
+        <source>Search city</source>
+        <translation>གྲོང་ཁྱེར་འཚོལ་བ།</translation>
+    </message>
+    <message>
+        <source>Display name</source>
+        <translation>སྟོན་པའི་མིང་།</translation>
+    </message>
+    <message>
+        <source>Enter a display name</source>
+        <translation>སྟོན་པའི་མིང་འཇུག་རོགས།</translation>
+    </message>
+    <message>
+        <source>City names are for reference only. Names for places outside the People&apos;s Republic of China or smaller cities may be inaccurate or fall back to the original or English name. You can edit the display name at any time; changing it does not affect weather lookup.</source>
+        <translation>གྲོང་ཁྱེར་གྱི་མིང་ནི་དཔྱད་གཞིར་མ་ཟད། ཀྲུང་ཧྭ་མི་དམངས་སྤྱི་མཐུན་རྒྱལ་ཁབ་ཀྱི་ས་མཚམས་ཕྱི་རོལ་གྱི་ས་གནས་དང་གྲོང་ཁྱེར་ཆུང་བའི་མིང་ཞིབ་ཕྲ་མིན་པ་དང་། ཡང་ན་དེབ་གཞིའི་མིང་དང་དབྱིན་ཇིའི་མིང་ལ་ལོག་སྤྲོད་བྱེད་སྲིད། ཁྱེད་ཀྱིས་སྟོན་པའི་མིང་ནམ་ཡང་བསྒྱུར་བཅོས་བྱེད་ཐུབ། མིང་བསྒྱུར་བཅོས་བྱས་པས་གནམ་གཤིས་འཚོལ་བར་ཤུགས་རྐྱེན་མི་ཐེབས།</translation>
+    </message>
+    <message>
+        <source>Coordinates</source>
+        <translation>ཟུར་ཚད།</translation>
+    </message>
+    <message>
+        <source>Latitude (-90 to 90)</source>
+        <translation>ཁྱོན་ཚད་ (-90 ནས་ 90)</translation>
+    </message>
+    <message>
+        <source>Longitude (-180 to 180)</source>
+        <translation>རིང་ཚད་ (-180 ནས་ 180)</translation>
+    </message>
+    <message>
+        <source>Enter a valid latitude (-90 to 90) and longitude (-180 to 180).</source>
+        <translation>ཁྱོན་ཚད་ཡང་དག་པ་ (-90 ནས་ 90) དང་རིང་ཚད་ (-180 ནས་ 180) འཇུག་རོགས།</translation>
+    </message>
+    <message>
+        <source>No translation is available for the current language; showing the original name. You can edit the display name above.</source>
+        <translation>ད་ལྟའི་སྐད་ཡིག་ལ་བསྒྱུར་བ་མེད། དེབ་གཞིའི་མིང་སྟོན་བཞིན་ཡོད། གོང་དུ་སྟོན་པའི་མིང་བསྒྱུར་བཅོས་བྱེད་ཐུབ།</translation>
     </message>
 </context>
 <context>

@@ -1,0 +1,5 @@
+<RCC>
+  <qresource prefix="/org/deepin/ds/weather">
+    <file alias="worldcities.bin.z">worldcities.bin.z</file>
+  </qresource>
+</RCC>

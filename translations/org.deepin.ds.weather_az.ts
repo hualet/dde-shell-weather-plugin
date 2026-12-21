@@ -31,20 +31,12 @@
         <translation>Hava məkanı ayarları</translation>
     </message>
     <message>
-        <source>Choose whether the weather applet follows your current location or stays fixed on a city.</source>
-        <translation>Hava tətbiqciyinin cari məkanınızı izləməsini, yoxsa bir şəhərə sabit qalmasını seçin.</translation>
-    </message>
-    <message>
         <source>Locate</source>
         <translation>Məkanı tap</translation>
     </message>
     <message>
         <source>Current city refreshed.</source>
         <translation>Cari şəhər yeniləndi.</translation>
-    </message>
-    <message>
-        <source>Current city filled in.</source>
-        <translation>Cari şəhər dolduruldu.</translation>
     </message>
     <message>
         <source>Automatic location</source>
@@ -85,6 +77,46 @@
     <message>
         <source>Locating...</source>
         <translation>Məkan tapılır...</translation>
+    </message>
+    <message>
+        <source>No matching city found. Check the spelling.</source>
+        <translation>Uyğun şəhər tapılmadı. Yazılışı yoxlayın.</translation>
+    </message>
+    <message>
+        <source>Search city</source>
+        <translation>Şəhər axtar</translation>
+    </message>
+    <message>
+        <source>Display name</source>
+        <translation>Göstərilən ad</translation>
+    </message>
+    <message>
+        <source>Enter a display name</source>
+        <translation>Göstərilən adı daxil edin</translation>
+    </message>
+    <message>
+        <source>City names are for reference only. Names for places outside the People&apos;s Republic of China or smaller cities may be inaccurate or fall back to the original or English name. You can edit the display name at any time; changing it does not affect weather lookup.</source>
+        <translation>Şəhər adları yalnız arayış üçündür. Çin Xalq Respublikasından kənardakı yerlərin və ya kiçik şəhərlərin adları qeyri-dəqiq ola bilər və ya orijinal/ingilis adına qayıda bilər. Göstərilən adı istənilən vaxt redaktə edə bilərsiniz; dəyişdirmə hava axtarışına təsir etmir.</translation>
+    </message>
+    <message>
+        <source>Coordinates</source>
+        <translation>Koordinatlar</translation>
+    </message>
+    <message>
+        <source>Latitude (-90 to 90)</source>
+        <translation>Enlem (-90 ilə 90)</translation>
+    </message>
+    <message>
+        <source>Longitude (-180 to 180)</source>
+        <translation>Uzunluq (-180 ilə 180)</translation>
+    </message>
+    <message>
+        <source>Enter a valid latitude (-90 to 90) and longitude (-180 to 180).</source>
+        <translation>Etibarlı enlem (-90 ilə 90) və uzunluq (-180 ilə 180) daxil edin.</translation>
+    </message>
+    <message>
+        <source>No translation is available for the current language; showing the original name. You can edit the display name above.</source>
+        <translation>Cari dil üçün tərcümə yoxdur; orijinal ad göstərilir. Göstərilən adı yuxarıda redaktə edə bilərsiniz.</translation>
     </message>
 </context>
 <context>

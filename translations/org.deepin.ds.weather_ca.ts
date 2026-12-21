@@ -31,20 +31,12 @@
         <translation>Configuració d’ubicació del temps</translation>
     </message>
     <message>
-        <source>Choose whether the weather applet follows your current location or stays fixed on a city.</source>
-        <translation>Trieu si la miniaplicació del temps segueix la vostra ubicació actual o es manté fixada en una ciutat.</translation>
-    </message>
-    <message>
         <source>Locate</source>
         <translation>Localitza</translation>
     </message>
     <message>
         <source>Current city refreshed.</source>
         <translation>S’ha actualitzat la ciutat actual.</translation>
-    </message>
-    <message>
-        <source>Current city filled in.</source>
-        <translation>S’ha emplenat la ciutat actual.</translation>
     </message>
     <message>
         <source>Automatic location</source>
@@ -85,6 +77,46 @@
     <message>
         <source>Locating...</source>
         <translation>S’està localitzant...</translation>
+    </message>
+    <message>
+        <source>No matching city found. Check the spelling.</source>
+        <translation>No s&apos;ha trobat cap ciutat coincident. Comproveu l&apos;ortografia.</translation>
+    </message>
+    <message>
+        <source>Search city</source>
+        <translation>Cerca ciutat</translation>
+    </message>
+    <message>
+        <source>Display name</source>
+        <translation>Nom mostrat</translation>
+    </message>
+    <message>
+        <source>Enter a display name</source>
+        <translation>Introduïu un nom mostrat</translation>
+    </message>
+    <message>
+        <source>City names are for reference only. Names for places outside the People&apos;s Republic of China or smaller cities may be inaccurate or fall back to the original or English name. You can edit the display name at any time; changing it does not affect weather lookup.</source>
+        <translation>Els noms de ciutats són només de referència. Els noms de llocs fora de la República Popular de la Xina o de ciutats petites poden ser imprecisos o tornar-se al nom original o en anglès. Podeu editar el nom mostrat en qualsevol moment; canviar-lo no afecta la cerca del temps.</translation>
+    </message>
+    <message>
+        <source>Coordinates</source>
+        <translation>Coordenades</translation>
+    </message>
+    <message>
+        <source>Latitude (-90 to 90)</source>
+        <translation>Latitud (-90 a 90)</translation>
+    </message>
+    <message>
+        <source>Longitude (-180 to 180)</source>
+        <translation>Longitud (-180 a 180)</translation>
+    </message>
+    <message>
+        <source>Enter a valid latitude (-90 to 90) and longitude (-180 to 180).</source>
+        <translation>Introduïu una latitud vàlida (-90 a 90) i una longitud (-180 a 180).</translation>
+    </message>
+    <message>
+        <source>No translation is available for the current language; showing the original name. You can edit the display name above.</source>
+        <translation>No hi ha cap traducció disponible per a l&apos;idioma actual; es mostra el nom original. Podeu editar el nom mostrat a dalt.</translation>
     </message>
 </context>
 <context>

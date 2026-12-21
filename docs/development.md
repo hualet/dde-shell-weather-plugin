@@ -88,7 +88,32 @@ Qt Positioning 或 GeoClue 不可用时，插件仍会自动回退到基于 IP �
 ## 中国地区地点搜索
 
 对于中文地区手动搜索，项目优先使用本地 `ChinaCityDb`，避免通用地理编码服务在中文地名上的误判。
-如果你需要更新这部分数据，不要手改生成结果，按项目约定更新生成脚本并重新生成数据库。
+`ChinaCityDb` 覆盖省/市/区县，并在生成阶段同时产出简体、繁体中文名称。
+如果你需要更新这部分数据，不要手改生成结果，按项目约定更新生成脚本并重新生成数据库：
+
+```bash
+python3 -m pip install pypinyin==0.55.0 opencc-python-reimplemented
+python3 scripts/generate_china_cities.py
+```
+
+## 世界城市库
+
+- `WorldCityDb` 从 GeoNames 数据生成 `src/worldcities.bin.z`（Qt qCompress 格式，运行时解压加载），生成脚本为 `scripts/generate_world_cities.py`。
+- 纳入规则：各国首都和一级行政中心（`PPLC` / `PPLA`）、人口 ≥ 10 万的城市，以及 `cities500` 中带有插件支持语言译名的城市；中国大陆、香港、澳门、台湾由 `ChinaCityDb` 覆盖，不重复收录。
+- 生成脚本需要以下 GeoNames 文件（默认下载到 `scripts/geonames-cache/`，也可用 `GEONAMES_CACHE_DIR` 指定缓存目录）：
+  - `cities500.zip`
+  - `alternateNamesV2.zip`
+  - `admin1CodesASCII.txt`
+  - `countryInfo.txt`
+- 生成命令：
+
+```bash
+python3 -m pip install opencc-python-reimplemented
+GEONAMES_CACHE_DIR=/path/to/cache python3 scripts/generate_world_cities.py
+```
+
+- 简繁中文名称和其他多语言名称都在生成阶段写入数据库，运行时不依赖 OpenCC、translate-shell 或翻译 API；搜索和按标签查找通过 Qt Concurrent 在线程池中执行。两份本地库都未命中时才向 Open-Meteo 请求搜索结果。
+- 如果城市名称缺失当前语言译名，界面会回退到英文/原文名称并提示用户可手动编辑显示名称；修改显示名称不会改变天气查询使用的坐标和 `tag`。
 
 ## 相关入口
 

@@ -31,20 +31,12 @@
         <translation>Cilësimet e vendndodhjes së motit</translation>
     </message>
     <message>
-        <source>Choose whether the weather applet follows your current location or stays fixed on a city.</source>
-        <translation>Zgjidhni nëse apleti i motit ndjek vendndodhjen tuaj aktuale apo qëndron i fiksuar në një qytet.</translation>
-    </message>
-    <message>
         <source>Locate</source>
         <translation>Gjej vendndodhjen</translation>
     </message>
     <message>
         <source>Current city refreshed.</source>
         <translation>Qyteti aktual u rifreskua.</translation>
-    </message>
-    <message>
-        <source>Current city filled in.</source>
-        <translation>Qyteti aktual u plotësua.</translation>
     </message>
     <message>
         <source>Automatic location</source>
@@ -85,6 +77,46 @@
     <message>
         <source>Locating...</source>
         <translation>Duke gjetur vendndodhjen...</translation>
+    </message>
+    <message>
+        <source>No matching city found. Check the spelling.</source>
+        <translation>Nuk u gjet asnjë qytet përputhës. Kontrolloni drejtshkrimin.</translation>
+    </message>
+    <message>
+        <source>Search city</source>
+        <translation>Kërko qytet</translation>
+    </message>
+    <message>
+        <source>Display name</source>
+        <translation>Emri i shfaqur</translation>
+    </message>
+    <message>
+        <source>Enter a display name</source>
+        <translation>Vendosni një emër të shfaqur</translation>
+    </message>
+    <message>
+        <source>City names are for reference only. Names for places outside the People&apos;s Republic of China or smaller cities may be inaccurate or fall back to the original or English name. You can edit the display name at any time; changing it does not affect weather lookup.</source>
+        <translation>Emrat e qyteteve janë vetëm për referencë. Emrat e vendeve jashtë Republikës Popullore të Kinës ose të qyteteve më të vogla mund të jenë të pasakta ose të kthehen te emri origjinal ose anglisht. Mund ta redaktoni emrin e shfaqur në çdo kohë; ndryshimi nuk ndikon në kërkimin e motit.</translation>
+    </message>
+    <message>
+        <source>Coordinates</source>
+        <translation>Koordinatat</translation>
+    </message>
+    <message>
+        <source>Latitude (-90 to 90)</source>
+        <translation>Gjerësia gjeografike (-90 deri 90)</translation>
+    </message>
+    <message>
+        <source>Longitude (-180 to 180)</source>
+        <translation>Gjatësia gjeografike (-180 deri 180)</translation>
+    </message>
+    <message>
+        <source>Enter a valid latitude (-90 to 90) and longitude (-180 to 180).</source>
+        <translation>Vendosni një gjerësi të vlefshme (-90 deri 90) dhe gjatësi (-180 deri 180).</translation>
+    </message>
+    <message>
+        <source>No translation is available for the current language; showing the original name. You can edit the display name above.</source>
+        <translation>Nuk ka përkthim të disponueshëm për gjuhën aktuale; po shfaqet emri origjinal. Mund ta redaktoni emrin e shfaqur më lart.</translation>
     </message>
 </context>
 <context>

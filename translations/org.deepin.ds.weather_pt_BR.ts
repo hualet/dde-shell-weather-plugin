@@ -31,20 +31,12 @@
         <translation>Configurações de localização do clima</translation>
     </message>
     <message>
-        <source>Choose whether the weather applet follows your current location or stays fixed on a city.</source>
-        <translation>Escolha se o applet de clima deve seguir sua localização atual ou permanecer fixo em uma cidade.</translation>
-    </message>
-    <message>
         <source>Locate</source>
         <translation>Localizar</translation>
     </message>
     <message>
         <source>Current city refreshed.</source>
         <translation>Cidade atual atualizada.</translation>
-    </message>
-    <message>
-        <source>Current city filled in.</source>
-        <translation>Cidade atual preenchida.</translation>
     </message>
     <message>
         <source>Automatic location</source>
@@ -85,6 +77,46 @@
     <message>
         <source>Locating...</source>
         <translation>Localizando...</translation>
+    </message>
+    <message>
+        <source>No matching city found. Check the spelling.</source>
+        <translation>Nenhuma cidade correspondente encontrada. Verifique a ortografia.</translation>
+    </message>
+    <message>
+        <source>Search city</source>
+        <translation>Pesquisar cidade</translation>
+    </message>
+    <message>
+        <source>Display name</source>
+        <translation>Nome de exibição</translation>
+    </message>
+    <message>
+        <source>Enter a display name</source>
+        <translation>Digite um nome de exibição</translation>
+    </message>
+    <message>
+        <source>City names are for reference only. Names for places outside the People&apos;s Republic of China or smaller cities may be inaccurate or fall back to the original or English name. You can edit the display name at any time; changing it does not affect weather lookup.</source>
+        <translation>Os nomes das cidades são apenas para referência. Nomes de locais fora da República Popular da China ou de cidades menores podem ser imprecisos ou usar o nome original ou em inglês. Você pode editar o nome de exibição a qualquer momento; alterá-lo não afeta a busca de clima.</translation>
+    </message>
+    <message>
+        <source>Coordinates</source>
+        <translation>Coordenadas</translation>
+    </message>
+    <message>
+        <source>Latitude (-90 to 90)</source>
+        <translation>Latitude (-90 a 90)</translation>
+    </message>
+    <message>
+        <source>Longitude (-180 to 180)</source>
+        <translation>Longitude (-180 a 180)</translation>
+    </message>
+    <message>
+        <source>Enter a valid latitude (-90 to 90) and longitude (-180 to 180).</source>
+        <translation>Digite uma latitude válida (-90 a 90) e longitude (-180 a 180).</translation>
+    </message>
+    <message>
+        <source>No translation is available for the current language; showing the original name. You can edit the display name above.</source>
+        <translation>Não há tradução disponível para o idioma atual; exibindo o nome original. Você pode editar o nome de exibição acima.</translation>
     </message>
 </context>
 <context>

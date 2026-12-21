@@ -31,20 +31,12 @@
         <translation>Настройки местоположения погоды</translation>
     </message>
     <message>
-        <source>Choose whether the weather applet follows your current location or stays fixed on a city.</source>
-        <translation>Выберите, должно ли погодное приложение следовать за вашим текущим местоположением или оставаться закреплённым за городом.</translation>
-    </message>
-    <message>
         <source>Locate</source>
         <translation>Определить местоположение</translation>
     </message>
     <message>
         <source>Current city refreshed.</source>
         <translation>Текущий город обновлён.</translation>
-    </message>
-    <message>
-        <source>Current city filled in.</source>
-        <translation>Текущий город заполнен.</translation>
     </message>
     <message>
         <source>Automatic location</source>
@@ -85,6 +77,46 @@
     <message>
         <source>Locating...</source>
         <translation>Определение местоположения...</translation>
+    </message>
+    <message>
+        <source>No matching city found. Check the spelling.</source>
+        <translation>Подходящий город не найден. Проверьте написание.</translation>
+    </message>
+    <message>
+        <source>Search city</source>
+        <translation>Поиск города</translation>
+    </message>
+    <message>
+        <source>Display name</source>
+        <translation>Отображаемое имя</translation>
+    </message>
+    <message>
+        <source>Enter a display name</source>
+        <translation>Введите отображаемое имя</translation>
+    </message>
+    <message>
+        <source>City names are for reference only. Names for places outside the People&apos;s Republic of China or smaller cities may be inaccurate or fall back to the original or English name. You can edit the display name at any time; changing it does not affect weather lookup.</source>
+        <translation>Названия городов даны для справки. Названия мест за пределами Китайской Народной Республики или небольших городов могут быть неточными либо заменяться исходным или английским названием. Отображаемое имя можно изменить в любой момент; это не влияет на поиск погоды.</translation>
+    </message>
+    <message>
+        <source>Coordinates</source>
+        <translation>Координаты</translation>
+    </message>
+    <message>
+        <source>Latitude (-90 to 90)</source>
+        <translation>Широта (от -90 до 90)</translation>
+    </message>
+    <message>
+        <source>Longitude (-180 to 180)</source>
+        <translation>Долгота (от -180 до 180)</translation>
+    </message>
+    <message>
+        <source>Enter a valid latitude (-90 to 90) and longitude (-180 to 180).</source>
+        <translation>Введите допустимую широту (от -90 до 90) и долготу (от -180 до 180).</translation>
+    </message>
+    <message>
+        <source>No translation is available for the current language; showing the original name. You can edit the display name above.</source>
+        <translation>Для текущего языка перевод отсутствует; показано исходное название. Вы можете изменить отображаемое имя выше.</translation>
     </message>
 </context>
 <context>

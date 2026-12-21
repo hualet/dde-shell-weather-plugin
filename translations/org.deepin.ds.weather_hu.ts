@@ -31,20 +31,12 @@
         <translation>Időjárási hely beállításai</translation>
     </message>
     <message>
-        <source>Choose whether the weather applet follows your current location or stays fixed on a city.</source>
-        <translation>Válassza ki, hogy az időjárás-kisalkalmazás a jelenlegi helyét kövesse-e, vagy egy városhoz maradjon rögzítve.</translation>
-    </message>
-    <message>
         <source>Locate</source>
         <translation>Helymeghatározás</translation>
     </message>
     <message>
         <source>Current city refreshed.</source>
         <translation>Az aktuális város frissítve.</translation>
-    </message>
-    <message>
-        <source>Current city filled in.</source>
-        <translation>Az aktuális város kitöltve.</translation>
     </message>
     <message>
         <source>Automatic location</source>
@@ -85,6 +77,46 @@
     <message>
         <source>Locating...</source>
         <translation>Helymeghatározás...</translation>
+    </message>
+    <message>
+        <source>No matching city found. Check the spelling.</source>
+        <translation>Nem található egyező város. Ellenőrizze a helyesírást.</translation>
+    </message>
+    <message>
+        <source>Search city</source>
+        <translation>Város keresése</translation>
+    </message>
+    <message>
+        <source>Display name</source>
+        <translation>Megjelenített név</translation>
+    </message>
+    <message>
+        <source>Enter a display name</source>
+        <translation>Adjon meg egy megjelenített nevet</translation>
+    </message>
+    <message>
+        <source>City names are for reference only. Names for places outside the People&apos;s Republic of China or smaller cities may be inaccurate or fall back to the original or English name. You can edit the display name at any time; changing it does not affect weather lookup.</source>
+        <translation>A városnevek csak tájékoztató jellegűek. A Kínai Népköztársaságon kívüli helyek vagy kisebb városok nevei pontatlanok lehetnek, vagy az eredeti vagy angol névre eshetnek vissza. A megjelenített nevet bármikor szerkesztheti; módosítása nem befolyásolja az időjárás-keresést.</translation>
+    </message>
+    <message>
+        <source>Coordinates</source>
+        <translation>Koordináták</translation>
+    </message>
+    <message>
+        <source>Latitude (-90 to 90)</source>
+        <translation>Szélesség (-90–90)</translation>
+    </message>
+    <message>
+        <source>Longitude (-180 to 180)</source>
+        <translation>Hosszúság (-180–180)</translation>
+    </message>
+    <message>
+        <source>Enter a valid latitude (-90 to 90) and longitude (-180 to 180).</source>
+        <translation>Adjon meg érvényes szélességet (-90–90) és hosszúságot (-180–180).</translation>
+    </message>
+    <message>
+        <source>No translation is available for the current language; showing the original name. You can edit the display name above.</source>
+        <translation>Az aktuális nyelvhez nincs elérhető fordítás; az eredeti név látható. A megjelenített nevet fent szerkesztheti.</translation>
     </message>
 </context>
 <context>

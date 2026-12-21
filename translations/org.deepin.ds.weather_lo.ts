@@ -31,20 +31,12 @@
         <translation>ການຕັ້ງຄ່າສະຖານທີ່ອາກາດ</translation>
     </message>
     <message>
-        <source>Choose whether the weather applet follows your current location or stays fixed on a city.</source>
-        <translation>ເລືອກວ່າແອັບອາກາດຄວນຕິດຕາມຕຳແໜ່ງປັດຈຸບັນຂອງທ່ານ ຫຼື ຄົງຢູ່ທີ່ເມືອງໜຶ່ງ.</translation>
-    </message>
-    <message>
         <source>Locate</source>
         <translation>ຄົ້ນຫາຕຳແໜ່ງ</translation>
     </message>
     <message>
         <source>Current city refreshed.</source>
         <translation>ເມືອງປັດຈຸບັນຖືກອັບເດດແລ້ວ.</translation>
-    </message>
-    <message>
-        <source>Current city filled in.</source>
-        <translation>ເມືອງປັດຈຸບັນຖືກກອກແລ້ວ.</translation>
     </message>
     <message>
         <source>Automatic location</source>
@@ -85,6 +77,46 @@
     <message>
         <source>Locating...</source>
         <translation>ກຳລັງຄົ້ນຫາຕຳແໜ່ງ...</translation>
+    </message>
+    <message>
+        <source>No matching city found. Check the spelling.</source>
+        <translation>ບໍ່ພົບເມືອງທີ່ກົງກັນ. ກວດສອບການສະກົດຄຳ.</translation>
+    </message>
+    <message>
+        <source>Search city</source>
+        <translation>ຄົ້ນຫາເມືອງ</translation>
+    </message>
+    <message>
+        <source>Display name</source>
+        <translation>ຊື່ທີ່ສະແດງ</translation>
+    </message>
+    <message>
+        <source>Enter a display name</source>
+        <translation>ໃສ່ຊື່ທີ່ສະແດງ</translation>
+    </message>
+    <message>
+        <source>City names are for reference only. Names for places outside the People&apos;s Republic of China or smaller cities may be inaccurate or fall back to the original or English name. You can edit the display name at any time; changing it does not affect weather lookup.</source>
+        <translation>ຊື່ເມືອງເປັນພຽງແຕ່ຂໍ້ມູນອ້າງອີງ. ຊື່ສະຖານທີ່ນອກສາທາລະນະລັດປະຊາຊົນຈີນ ຫຼືເມືອງນ້ອຍອາດບໍ່ຖືກຕ້ອງ ຫຼືກັບໄປໃຊ້ຊື່ເດີມ/ອັງກິດ. ທ່ານສາມາດແກ້ໄຂຊື່ທີ່ສະແດງໄດ້ທຸກເວລາ; ການປ່ຽນແປງບໍ່ມີຜົນຕໍ່ການຄົ້ນຫາອາກາດ.</translation>
+    </message>
+    <message>
+        <source>Coordinates</source>
+        <translation>ພິກັດ</translation>
+    </message>
+    <message>
+        <source>Latitude (-90 to 90)</source>
+        <translation>ເສັ້ນຂະໜານ (-90 ຫາ 90)</translation>
+    </message>
+    <message>
+        <source>Longitude (-180 to 180)</source>
+        <translation>ເສັ້ນແວງ (-180 ຫາ 180)</translation>
+    </message>
+    <message>
+        <source>Enter a valid latitude (-90 to 90) and longitude (-180 to 180).</source>
+        <translation>ໃສ່ເສັ້ນຂະໜານທີ່ຖືກຕ້ອງ (-90 ຫາ 90) ແລະເສັ້ນແວງ (-180 ຫາ 180).</translation>
+    </message>
+    <message>
+        <source>No translation is available for the current language; showing the original name. You can edit the display name above.</source>
+        <translation>ບໍ່ມີຄຳແປສຳລັບພາສາປັດຈຸບັນ; ສະແດງຊື່ເດີມ. ທ່ານສາມາດແກ້ໄຂຊື່ທີ່ສະແດງຂ້າງເທິງ.</translation>
     </message>
 </context>
 <context>

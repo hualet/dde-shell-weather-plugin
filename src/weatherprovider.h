@@ -79,13 +79,19 @@ public:
   ~WeatherProvider ();
 
   void initialize ();
-  void restoreLocationPreference (bool autoLocationEnabled,
-                                  const QString &manualCity,
-                                  double manualLatitude,
-                                  double manualLongitude);
+  void
+  restoreLocationPreference (bool autoLocationEnabled,
+                             const QString &manualCity, double manualLatitude,
+                             double manualLongitude,
+                             const QString &manualCityTag = QString (),
+                             const QString &manualCityLanguage = QString (),
+                             bool manualCityNameCustomized = false);
   void setLocationPreference (bool autoLocationEnabled,
                               const QString &manualCity, double manualLatitude,
-                              double manualLongitude);
+                              double manualLongitude,
+                              const QString &manualCityTag = QString (),
+                              const QString &manualCityLanguage = QString (),
+                              bool manualCityNameCustomized = false);
 
   // Property getters
   QString
@@ -177,6 +183,10 @@ public:
   QString manualLocationCity () const;
   double manualLocationLatitude () const;
   double manualLocationLongitude () const;
+  QString manualLocationTag () const;
+  QString manualLocationLanguage () const;
+  bool manualLocationNameCustomized () const;
+  QString currentLanguageTag () const;
   QString autoLocationCity () const;
   QVariantList citySuggestions () const;
   bool isSearchingCities () const;
@@ -192,12 +202,15 @@ signals:
   void errorChanged ();
   void locationPreferenceChanged ();
   void citySuggestionsChanged ();
+  void citySearchFinished (bool hasResults);
+  void manualLocationLocalized (const QString &city, const QString &language);
   void locationPreviewStarted ();
   void locationPreviewResolved (const QString &city, double latitude,
                                 double longitude);
   void locationPreviewFailed (const QString &message);
 
 private slots:
+  void requestManualCityLocalization ();
   void onWeatherReplyFinished (QNetworkReply *reply);
   void onCityReplyFinished (QNetworkReply *reply);
   void onCitySearchReplyFinished (QNetworkReply *reply);
@@ -257,6 +270,14 @@ private:
                                 double longitude, quint64 requestSerial);
   void fetchMetNoWeather (double latitude, double longitude,
                           quint64 requestSerial);
+  void onManualCityLocalizationFinished (QNetworkReply *reply);
+  void requestOpenMeteoCitySearch (const QString &query,
+                                   quint64 requestSerial);
+  bool canLocalize (quint64 serial, const QString &tag,
+                    const QString &language) const;
+  void applyLocalizedCity (const QString &name, const QString &language);
+  void requestRemoteLocalization (const QString &tag, const QString &language,
+                                  quint64 serial);
   void fetchOpenMeteoWeather (double latitude, double longitude,
                               quint64 requestSerial);
   void fetchCityName (double latitude, double longitude,
@@ -323,8 +344,13 @@ private:
   QPointer<QNetworkReply> m_weatherReply;
   QPointer<QNetworkReply> m_ipLocationReply;
   QPointer<QNetworkReply> m_citySearchReply;
+  QPointer<QNetworkReply> m_manualCityLocalizeReply;
   bool m_isSearchingCities;
   quint64 m_citySearchRequestSerial;
+  quint64 m_localizationSerial = 0;
+  QString m_manualCityTag;
+  QString m_manualCityLanguage;
+  bool m_manualCityNameCustomized;
   quint64 m_weatherRequestSerial;
   quint64 m_weatherUpdateSerial;
   LocationLookupPurpose m_locationLookupPurpose;

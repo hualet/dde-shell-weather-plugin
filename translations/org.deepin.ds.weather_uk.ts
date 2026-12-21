@@ -31,20 +31,12 @@
         <translation>Налаштування розташування погоди</translation>
     </message>
     <message>
-        <source>Choose whether the weather applet follows your current location or stays fixed on a city.</source>
-        <translation>Виберіть, чи має віджет погоди стежити за вашим поточним розташуванням, чи залишатися закріпленим за містом.</translation>
-    </message>
-    <message>
         <source>Locate</source>
         <translation>Визначити розташування</translation>
     </message>
     <message>
         <source>Current city refreshed.</source>
         <translation>Поточне місто оновлено.</translation>
-    </message>
-    <message>
-        <source>Current city filled in.</source>
-        <translation>Поточне місто заповнено.</translation>
     </message>
     <message>
         <source>Automatic location</source>
@@ -85,6 +77,46 @@
     <message>
         <source>Locating...</source>
         <translation>Визначення розташування...</translation>
+    </message>
+    <message>
+        <source>No matching city found. Check the spelling.</source>
+        <translation>Відповідне місто не знайдено. Перевірте написання.</translation>
+    </message>
+    <message>
+        <source>Search city</source>
+        <translation>Пошук міста</translation>
+    </message>
+    <message>
+        <source>Display name</source>
+        <translation>Відображувана назва</translation>
+    </message>
+    <message>
+        <source>Enter a display name</source>
+        <translation>Введіть відображувану назву</translation>
+    </message>
+    <message>
+        <source>City names are for reference only. Names for places outside the People&apos;s Republic of China or smaller cities may be inaccurate or fall back to the original or English name. You can edit the display name at any time; changing it does not affect weather lookup.</source>
+        <translation>Назви міст наведено лише для довідки. Назви місць за межами Китайської Народної Республіки або менших міст можуть бути неточними чи замінюватися оригінальною або англійською назвою. Відображувану назву можна змінити будь-коли; це не впливає на пошук погоди.</translation>
+    </message>
+    <message>
+        <source>Coordinates</source>
+        <translation>Координати</translation>
+    </message>
+    <message>
+        <source>Latitude (-90 to 90)</source>
+        <translation>Широта (від -90 до 90)</translation>
+    </message>
+    <message>
+        <source>Longitude (-180 to 180)</source>
+        <translation>Довгота (від -180 до 180)</translation>
+    </message>
+    <message>
+        <source>Enter a valid latitude (-90 to 90) and longitude (-180 to 180).</source>
+        <translation>Введіть дійсну широту (від -90 до 90) і довготу (від -180 до 180).</translation>
+    </message>
+    <message>
+        <source>No translation is available for the current language; showing the original name. You can edit the display name above.</source>
+        <translation>Для поточної мови переклад відсутній; показано оригінальну назву. Відображувану назву можна змінити вище.</translation>
     </message>
 </context>
 <context>

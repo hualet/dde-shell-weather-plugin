@@ -17,6 +17,9 @@ constexpr auto kAutoLocationEnabledKey = "autoLocationEnabled";
 constexpr auto kManualCityKey = "manualCity";
 constexpr auto kManualLatitudeKey = "manualLatitude";
 constexpr auto kManualLongitudeKey = "manualLongitude";
+constexpr auto kManualCityTagKey = "manualCityTag";
+constexpr auto kManualCityLanguageKey = "manualCityLanguage";
+constexpr auto kManualCityNameCustomizedKey = "manualCityNameCustomized";
 constexpr auto kSettingsOrganization = "deepin";
 constexpr auto kSettingsApplication = "dde-shell-weather-plugin";
 }
@@ -39,12 +42,28 @@ WeatherApplet::init ()
 
   bool autoLocationEnabled = true;
   QString manualCity;
+  QString manualCityTag;
+  QString manualCityLanguage;
+  bool manualCityNameCustomized = false;
   double manualLatitude = 0;
   double manualLongitude = 0;
   loadLocationPreference (&autoLocationEnabled, &manualCity, &manualLatitude,
-                          &manualLongitude);
+                          &manualLongitude, &manualCityTag,
+                          &manualCityLanguage, &manualCityNameCustomized);
   m_weatherProvider->restoreLocationPreference (
-      autoLocationEnabled, manualCity, manualLatitude, manualLongitude);
+      autoLocationEnabled, manualCity, manualLatitude, manualLongitude,
+      manualCityTag, manualCityLanguage, manualCityNameCustomized);
+  connect (m_weatherProvider, &WeatherProvider::manualLocationLocalized, this,
+           [this] (const QString &city, const QString &language) {
+             if (!m_weatherProvider)
+               {
+                 return;
+               }
+             saveLocationPreference (
+                 false, city, m_weatherProvider->manualLocationLatitude (),
+                 m_weatherProvider->manualLocationLongitude (),
+                 m_weatherProvider->manualLocationTag (), language);
+           });
   m_weatherProvider->initialize ();
 
   return DApplet::init ();
@@ -64,8 +83,22 @@ WeatherApplet::showSettings ()
       return;
     }
 
-  saveLocationPreference (dialog.autoLocationEnabled (), dialog.manualCity (),
-                          dialog.manualLatitude (), dialog.manualLongitude ());
+  if (dialog.autoLocationEnabled ())
+    {
+      // Keep the last saved manual selection, including a coordinate pair.
+      saveLocationPreference (
+          true, m_weatherProvider->manualLocationCity (),
+          m_weatherProvider->manualLocationLatitude (),
+          m_weatherProvider->manualLocationLongitude (),
+          m_weatherProvider->manualLocationTag (),
+          m_weatherProvider->manualLocationLanguage (),
+          m_weatherProvider->manualLocationNameCustomized ());
+      return;
+    }
+  saveLocationPreference (
+      false, dialog.manualCity (), dialog.manualLatitude (),
+      dialog.manualLongitude (), dialog.manualCityTag (),
+      dialog.manualCityLanguage (), dialog.manualCityNameCustomized ());
 }
 
 QString
@@ -79,19 +112,23 @@ WeatherApplet::settingsGroupKey () const
 }
 
 void
-WeatherApplet::loadLocationPreference (bool *autoLocationEnabled,
-                                       QString *manualCity,
-                                       double *manualLatitude,
-                                       double *manualLongitude) const
+WeatherApplet::loadLocationPreference (
+    bool *autoLocationEnabled, QString *manualCity, double *manualLatitude,
+    double *manualLongitude, QString *manualCityTag,
+    QString *manualCityLanguage, bool *manualCityNameCustomized) const
 {
   QSettings settings (QString::fromLatin1 (kSettingsOrganization),
                       QString::fromLatin1 (kSettingsApplication));
   settings.beginGroup (settingsGroupKey ());
 
-  const bool hasStoredSettings = settings.contains (kAutoLocationEnabledKey)
-                                 || settings.contains (kManualCityKey)
-                                 || settings.contains (kManualLatitudeKey)
-                                 || settings.contains (kManualLongitudeKey);
+  const bool hasStoredSettings
+      = settings.contains (kAutoLocationEnabledKey)
+        || settings.contains (kManualCityKey)
+        || settings.contains (kManualLatitudeKey)
+        || settings.contains (kManualLongitudeKey)
+        || settings.contains (kManualCityTagKey)
+        || settings.contains (kManualCityLanguageKey)
+        || settings.contains (kManualCityNameCustomizedKey);
 
   if (hasStoredSettings)
     {
@@ -118,6 +155,24 @@ WeatherApplet::loadLocationPreference (bool *autoLocationEnabled,
               = settings.value (kManualLongitudeKey, 0.0).toDouble ();
         }
 
+      if (manualCityTag)
+        {
+          *manualCityTag
+              = settings.value (kManualCityTagKey).toString ().trimmed ();
+        }
+
+      if (manualCityLanguage)
+        {
+          *manualCityLanguage
+              = settings.value (kManualCityLanguageKey).toString ().trimmed ();
+        }
+
+      if (manualCityNameCustomized)
+        {
+          *manualCityNameCustomized
+              = settings.value (kManualCityNameCustomizedKey, false).toBool ();
+        }
+
       settings.endGroup ();
       return;
     }
@@ -137,7 +192,10 @@ WeatherApplet::loadLocationPreference (bool *autoLocationEnabled,
       if (subKey != QLatin1String (kAutoLocationEnabledKey)
           && subKey != QLatin1String (kManualCityKey)
           && subKey != QLatin1String (kManualLatitudeKey)
-          && subKey != QLatin1String (kManualLongitudeKey))
+          && subKey != QLatin1String (kManualLongitudeKey)
+          && subKey != QLatin1String (kManualCityTagKey)
+          && subKey != QLatin1String (kManualCityLanguageKey)
+          && subKey != QLatin1String (kManualCityNameCustomizedKey))
         {
           continue;
         }
@@ -191,6 +249,27 @@ WeatherApplet::loadLocationPreference (bool *autoLocationEnabled,
               = migratedValues.value (kManualLongitudeKey, 0.0).toDouble ();
         }
 
+      if (manualCityTag)
+        {
+          *manualCityTag = migratedValues.value (kManualCityTagKey)
+                               .toString ()
+                               .trimmed ();
+        }
+
+      if (manualCityLanguage)
+        {
+          *manualCityLanguage = migratedValues.value (kManualCityLanguageKey)
+                                    .toString ()
+                                    .trimmed ();
+        }
+
+      if (manualCityNameCustomized)
+        {
+          *manualCityNameCustomized
+              = migratedValues.value (kManualCityNameCustomizedKey, false)
+                    .toBool ();
+        }
+
       settings.setValue (kAutoLocationEnabledKey,
                          migratedValues.value (kAutoLocationEnabledKey, true));
       settings.setValue (
@@ -200,6 +279,17 @@ WeatherApplet::loadLocationPreference (bool *autoLocationEnabled,
                          migratedValues.value (kManualLatitudeKey, 0.0));
       settings.setValue (kManualLongitudeKey,
                          migratedValues.value (kManualLongitudeKey, 0.0));
+      settings.setValue (
+          kManualCityTagKey,
+          migratedValues.value (kManualCityTagKey).toString ().trimmed ());
+      settings.setValue (kManualCityLanguageKey,
+                         migratedValues.value (kManualCityLanguageKey)
+                             .toString ()
+                             .trimmed ());
+      settings.setValue (
+          kManualCityNameCustomizedKey,
+          migratedValues.value (kManualCityNameCustomizedKey, false)
+              .toBool ());
       settings.endGroup ();
       settings.sync ();
       return;
@@ -229,14 +319,33 @@ WeatherApplet::loadLocationPreference (bool *autoLocationEnabled,
     {
       *manualLongitude = data.value (kManualLongitudeKey, 0.0).toDouble ();
     }
+
+  if (manualCityTag)
+    {
+      *manualCityTag = data.value (kManualCityTagKey).toString ().trimmed ();
+    }
+
+  if (manualCityLanguage)
+    {
+      *manualCityLanguage
+          = data.value (kManualCityLanguageKey).toString ().trimmed ();
+    }
+
+  if (manualCityNameCustomized)
+    {
+      *manualCityNameCustomized
+          = data.value (kManualCityNameCustomizedKey, false).toBool ();
+    }
 }
 
 void
-WeatherApplet::saveLocationPreference (bool autoLocationEnabled,
-                                       const QString &manualCity,
-                                       double manualLatitude,
-                                       double manualLongitude)
+WeatherApplet::saveLocationPreference (
+    bool autoLocationEnabled, const QString &manualCity, double manualLatitude,
+    double manualLongitude, const QString &manualCityTag,
+    const QString &manualCityLanguage, bool manualCityNameCustomized)
 {
+  const QString normalizedTag = manualCityTag.trimmed ();
+  const QString normalizedLanguage = manualCityLanguage.trimmed ();
   QSettings settings (QString::fromLatin1 (kSettingsOrganization),
                       QString::fromLatin1 (kSettingsApplication));
   settings.beginGroup (settingsGroupKey ());
@@ -244,6 +353,9 @@ WeatherApplet::saveLocationPreference (bool autoLocationEnabled,
   settings.setValue (kManualCityKey, manualCity.trimmed ());
   settings.setValue (kManualLatitudeKey, manualLatitude);
   settings.setValue (kManualLongitudeKey, manualLongitude);
+  settings.setValue (kManualCityTagKey, normalizedTag);
+  settings.setValue (kManualCityLanguageKey, normalizedLanguage);
+  settings.setValue (kManualCityNameCustomizedKey, manualCityNameCustomized);
   settings.endGroup ();
   settings.sync ();
 
@@ -252,12 +364,16 @@ WeatherApplet::saveLocationPreference (bool autoLocationEnabled,
   dataMap.insert (kManualCityKey, manualCity.trimmed ());
   dataMap.insert (kManualLatitudeKey, manualLatitude);
   dataMap.insert (kManualLongitudeKey, manualLongitude);
+  dataMap.insert (kManualCityTagKey, normalizedTag);
+  dataMap.insert (kManualCityLanguageKey, normalizedLanguage);
+  dataMap.insert (kManualCityNameCustomizedKey, manualCityNameCustomized);
   setAppletData (DAppletData (dataMap));
 
   if (m_weatherProvider)
     {
       m_weatherProvider->setLocationPreference (
-          autoLocationEnabled, manualCity, manualLatitude, manualLongitude);
+          autoLocationEnabled, manualCity, manualLatitude, manualLongitude,
+          normalizedTag, normalizedLanguage, manualCityNameCustomized);
     }
 }
 
