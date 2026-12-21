@@ -30,10 +30,9 @@ A taskbar weather plugin for Deepin DDE Shell, built with Qt 6 / C++ / QML. It p
 - Always-visible current weather, temperature and conditions in the taskbar
 - Animated weather icons that replay after each refresh
 - Hourly forecast popup with short-term temperature trends
-- Automatic location and manual city search
 - Chinese locations use a built-in local database covering provinces, cities and districts, with Simplified and Traditional Chinese names
 - Built-in world city database covering national capitals, first-level administrative seats, cities with a population of 100,000 or more, and cities with localized names, displayed in the current UI language
-- Editable display name, manual city name and coordinates, and a fullscreen zoomable OpenStreetMap picker
+- Automatic location, manual city search and direct coordinate entry
 - `MET Norway` as the primary weather source and `Open-Meteo` as the runtime fallback
 
 ## Quick Start
@@ -62,12 +61,8 @@ dpkg-buildpackage -us -uc -b
 
 - **City names are for reference only.** Names for places outside the People's Republic of China or smaller cities may have no translation in the current language; names may be inaccurate or fall back to the original or English name.
 - After selecting a city in Location Settings, you can edit its **Display name** at any time. Editing only changes the displayed text and does not affect coordinates or weather lookup.
-- For a custom location, enter a display name and latitude/longitude manually, or click the map to choose coordinates. The map opens fullscreen inside the settings dialog with zoom, pan, and Finish/Cancel actions in the bottom-right corner (network access is required for map tiles).
+- Choose **Coordinates** to enter a display name, latitude and longitude.
 - World city data comes from [GeoNames](https://www.geonames.org/) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
-- The map picker uses Esri ArcGIS Online CDN street tiles by default and automatically falls back to OpenStreetMap official tiles. Map data and attribution belong to their respective providers.
-- A lightweight offline world basemap (Natural Earth 1:110m country borders with localized country names, public domain) is shown automatically when online tiles are unavailable or lack detail, together with a hint to cancel and enter latitude/longitude manually.
-- The fullscreen map offers a **Map source** selector at the bottom: Esri Street Map, Esri Topo Map, OpenStreetMap, and **Custom tiles** (URL template and attribution). The choice is saved and restored next time.
-- You can also set a self-hosted/domestic tile server as the default through `DS_WEATHER_TILE_URL` (`{z}/{x}/{y}` placeholders, optional `{s}`).
 - Chinese administrative division data comes from AreaCity-JsSpider-StatsGov (MIT).
 
 ## Documentation
@@ -150,10 +145,9 @@ Deepin DDE Shell 的任务栏天气插件，使用 Qt 6 / C++ / QML 构建，提
 - 任务栏常驻显示当前天气、温度和天气描述
 - 支持动态图标，刷新后重播天气图标动画
 - 支持小时级天气弹窗，查看短时温度趋势与预报
-- 支持自动定位与手动地点搜索
 - 中国地区手动搜索优先使用本地城市数据库，覆盖省/市/区县，支持简体/繁体中文
 - 内置世界城市库，覆盖各国首都/一级行政中心、人口 10 万以上城市以及已有译名城市，按当前界面语言显示
-- 显示名称可随时手动修改；支持手动填写城市名称、经纬度，并可在全屏可缩放的 OpenStreetMap 地图上选点
+- 支持自动城市、手动城市和经纬度三种定位方式，可修改显示名称
 - 使用 `MET Norway` 作为主天气源，`Open-Meteo` 作为运行时兜底
 
 ## 快速开始
@@ -182,12 +176,8 @@ dpkg-buildpackage -us -uc -b
 
 - **城市名称仅供参考**。除中华人民共和国全境外或较小城市可能暂无当前语言译名，名称可能不准确或回退为原文/英文名称。
 - 在位置设置中选中城市后，可随时修改“显示名称”；修改只影响显示文字，不影响经纬度和天气查询。
-- 指定城市时可手动填写显示名称和经纬度，也可以通过 OpenStreetMap 地图点击选择经纬度；地图在设置界面内全屏打开，支持放大/缩小、拖动平移，右下角可完成退出或取消（地图瓦片需要网络连接）。
+- 选择“经纬度”后，填写显示名称、纬度和经度。
 - 世界城市库数据来自 [GeoNames](https://www.geonames.org/)（[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)）。
-- 地图选点默认使用 Esri ArcGIS Online CDN 道路瓦片，失败时自动回退到 OpenStreetMap 官方瓦片；相关地图数据和署名归各自提供方所有。
-- 内置轻量离线世界底图（Natural Earth 1:110m 国家边界与中/英文国名，public domain）：在线瓦片不可用或放大后缺少细节时自动显示，并提示用户可取消后手动填写经纬度。
-- 全屏地图底部提供“地图源”选择：Esri 街道地图、Esri 地形地图、OpenStreetMap，以及“自定义瓦片”（填写 URL 模板与署名）；选择会保存并在下次打开时沿用。
-- 也可以通过环境变量 `DS_WEATHER_TILE_URL` 配置自建/国内瓦片服务地址（支持 `{z}/{x}/{y}` 占位符，可选 `{s}`）作为默认源。
 - 中国行政区划数据来自 AreaCity-JsSpider-StatsGov（MIT）。
 
 ## 文档

@@ -31,20 +31,12 @@
         <translation>天気の場所設定</translation>
     </message>
     <message>
-        <source>Choose whether the weather applet follows your current location or stays fixed on a city.</source>
-        <translation>天気アプレットで現在地に追従するか、特定の都市に固定するかを選択します。</translation>
-    </message>
-    <message>
         <source>Locate</source>
         <translation>現在地取得</translation>
     </message>
     <message>
         <source>Current city refreshed.</source>
         <translation>現在の都市を更新しました。</translation>
-    </message>
-    <message>
-        <source>Current city filled in.</source>
-        <translation>現在の都市を入力しました。</translation>
     </message>
     <message>
         <source>Automatic location</source>
@@ -103,7 +95,7 @@
         <translation>表示名を入力</translation>
     </message>
     <message>
-        <source>City names are for reference only. Names for places outside the People's Republic of China or smaller cities may be inaccurate or fall back to the original or English name. You can edit the display name at any time; changing it does not affect weather lookup.</source>
+        <source>City names are for reference only. Names for places outside the People&apos;s Republic of China or smaller cities may be inaccurate or fall back to the original or English name. You can edit the display name at any time; changing it does not affect weather lookup.</source>
         <translation>都市名は参考情報です。中華人民共和国全境外や小都市の名称は不正確な場合があり、原文または英語名にフォールバックすることがあります。表示名はいつでも編集でき、変更しても天気の検索には影響しません。</translation>
     </message>
     <message>
@@ -123,28 +115,8 @@
         <translation>有効な緯度（-90～90）と経度（-180～180）を入力してください。</translation>
     </message>
     <message>
-        <source>No matching city found. Check the spelling, or fill in a custom city name and coordinates below.</source>
-        <translation>一致する都市が見つかりません。綴りを確認するか、下にカスタム都市名と緯度・経度を入力してください。</translation>
-    </message>
-    <message>
         <source>No translation is available for the current language; showing the original name. You can edit the display name above.</source>
         <translation>現在の言語の訳名はありません。原文名を表示しています。上の表示名を編集できます。</translation>
-    </message>
-    <message>
-        <source>Pick on map</source>
-        <translation>地図で選択</translation>
-    </message>
-    <message>
-        <source>Hide map</source>
-        <translation>地図を隠す</translation>
-    </message>
-    <message>
-        <source>Click the map to pick coordinates</source>
-        <translation>地図をクリックして緯度・経度を選択</translation>
-    </message>
-    <message>
-        <source>Coordinates selected from the map.</source>
-        <translation>地図から緯度・経度を選択しました。</translation>
     </message>
 </context>
 <context>
@@ -315,88 +287,6 @@ Updated: %4</source>
     <message>
         <source>Settings</source>
         <translation>設定</translation>
-    </message>
-</context>
-<context>
-    <name>MapPickerDialog</name>
-    <message>
-        <source>Select coordinates</source>
-        <translation>緯度・経度を選択</translation>
-    </message>
-    <message>
-        <source>Scroll to zoom, drag to pan, click to select a location. If the map has no detail when zoomed in, cancel and enter latitude and longitude manually.</source>
-        <translation>スクロールで拡大縮小、ドラッグで移動、クリックで場所を選択。拡大しても地図に詳細がない場合は、キャンセルして緯度・経度を手動入力してください。</translation>
-    </message>
-    <message>
-        <source>Zoom out</source>
-        <translation>縮小</translation>
-    </message>
-    <message>
-        <source>Zoom in</source>
-        <translation>拡大</translation>
-    </message>
-    <message>
-        <source>Reset view</source>
-        <translation>表示をリセット</translation>
-    </message>
-    <message>
-        <source>Cancel</source>
-        <translation>キャンセル</translation>
-    </message>
-    <message>
-        <source>Finish and exit</source>
-        <translation>完了して終了</translation>
-    </message>
-    <message>
-        <source>No location selected</source>
-        <translation>場所が選択されていません</translation>
-    </message>
-    <message>
-        <source>Coordinates: %1, %2</source>
-        <translation>緯度・経度：%1, %2</translation>
-    </message>
-    <message>
-        <source>Map source:</source>
-        <translation>地図ソース：</translation>
-    </message>
-    <message>
-        <source>Esri Street Map</source>
-        <translation>Esri ストリートマップ</translation>
-    </message>
-    <message>
-        <source>Esri Topo Map</source>
-        <translation>Esri 地形図</translation>
-    </message>
-    <message>
-        <source>OpenStreetMap</source>
-        <translation>OpenStreetMap</translation>
-    </message>
-    <message>
-        <source>Custom tiles</source>
-        <translation>カスタムタイル</translation>
-    </message>
-    <message>
-        <source>Custom tile source</source>
-        <translation>カスタムタイルソース</translation>
-    </message>
-    <message>
-        <source>Tile URL template</source>
-        <translation>タイル URL テンプレート</translation>
-    </message>
-    <message>
-        <source>Tile attribution</source>
-        <translation>タイルの帰属情報</translation>
-    </message>
-    <message>
-        <source>Tile URL must contain {z}, {x} and {y} placeholders.</source>
-        <translation>タイル URL には {z}、{x}、{y} のプレースホルダーが必要です。</translation>
-    </message>
-</context>
-<context>
-    <name>CoordinateMapWidget</name>
-    <message>
-        <source>Loading map...</source>
-        <translation>地図を読み込み中...</translation>
     </message>
 </context>
 </TS>

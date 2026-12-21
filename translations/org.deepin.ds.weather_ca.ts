@@ -31,20 +31,12 @@
         <translation>Configuració d’ubicació del temps</translation>
     </message>
     <message>
-        <source>Choose whether the weather applet follows your current location or stays fixed on a city.</source>
-        <translation>Trieu si la miniaplicació del temps segueix la vostra ubicació actual o es manté fixada en una ciutat.</translation>
-    </message>
-    <message>
         <source>Locate</source>
         <translation>Localitza</translation>
     </message>
     <message>
         <source>Current city refreshed.</source>
         <translation>S’ha actualitzat la ciutat actual.</translation>
-    </message>
-    <message>
-        <source>Current city filled in.</source>
-        <translation>S’ha emplenat la ciutat actual.</translation>
     </message>
     <message>
         <source>Automatic location</source>
@@ -88,7 +80,7 @@
     </message>
     <message>
         <source>No matching city found. Check the spelling.</source>
-        <translation>No s'ha trobat cap ciutat coincident. Comproveu l'ortografia.</translation>
+        <translation>No s&apos;ha trobat cap ciutat coincident. Comproveu l&apos;ortografia.</translation>
     </message>
     <message>
         <source>Search city</source>
@@ -103,7 +95,7 @@
         <translation>Introduïu un nom mostrat</translation>
     </message>
     <message>
-        <source>City names are for reference only. Names for places outside the People's Republic of China or smaller cities may be inaccurate or fall back to the original or English name. You can edit the display name at any time; changing it does not affect weather lookup.</source>
+        <source>City names are for reference only. Names for places outside the People&apos;s Republic of China or smaller cities may be inaccurate or fall back to the original or English name. You can edit the display name at any time; changing it does not affect weather lookup.</source>
         <translation>Els noms de ciutats són només de referència. Els noms de llocs fora de la República Popular de la Xina o de ciutats petites poden ser imprecisos o tornar-se al nom original o en anglès. Podeu editar el nom mostrat en qualsevol moment; canviar-lo no afecta la cerca del temps.</translation>
     </message>
     <message>
@@ -123,28 +115,8 @@
         <translation>Introduïu una latitud vàlida (-90 a 90) i una longitud (-180 a 180).</translation>
     </message>
     <message>
-        <source>No matching city found. Check the spelling, or fill in a custom city name and coordinates below.</source>
-        <translation>No s'ha trobat cap ciutat coincident. Comproveu l'ortografia o introduïu a sota un nom de ciutat i coordenades personalitzats.</translation>
-    </message>
-    <message>
         <source>No translation is available for the current language; showing the original name. You can edit the display name above.</source>
-        <translation>No hi ha cap traducció disponible per a l'idioma actual; es mostra el nom original. Podeu editar el nom mostrat a dalt.</translation>
-    </message>
-    <message>
-        <source>Pick on map</source>
-        <translation>Tria al mapa</translation>
-    </message>
-    <message>
-        <source>Hide map</source>
-        <translation>Amaga el mapa</translation>
-    </message>
-    <message>
-        <source>Click the map to pick coordinates</source>
-        <translation>Feu clic al mapa per triar les coordenades</translation>
-    </message>
-    <message>
-        <source>Coordinates selected from the map.</source>
-        <translation>Coordenades seleccionades del mapa.</translation>
+        <translation>No hi ha cap traducció disponible per a l&apos;idioma actual; es mostra el nom original. Podeu editar el nom mostrat a dalt.</translation>
     </message>
 </context>
 <context>
@@ -315,88 +287,6 @@ Actualitzat: %4</translation>
     <message>
         <source>Settings</source>
         <translation>Configuració</translation>
-    </message>
-</context>
-<context>
-    <name>MapPickerDialog</name>
-    <message>
-        <source>Select coordinates</source>
-        <translation>Selecciona coordenades</translation>
-    </message>
-    <message>
-        <source>Scroll to zoom, drag to pan, click to select a location. If the map has no detail when zoomed in, cancel and enter latitude and longitude manually.</source>
-        <translation>Desplaceu per ampliar, arrossegueu per moure-us i feu clic per seleccionar una ubicació. Si el mapa no té detall en ampliar, cancel·leu i introduïu la latitud i la longitud manualment.</translation>
-    </message>
-    <message>
-        <source>Zoom out</source>
-        <translation>Allunya</translation>
-    </message>
-    <message>
-        <source>Zoom in</source>
-        <translation>Amplia</translation>
-    </message>
-    <message>
-        <source>Reset view</source>
-        <translation>Restableix la vista</translation>
-    </message>
-    <message>
-        <source>Cancel</source>
-        <translation>Cancel·la</translation>
-    </message>
-    <message>
-        <source>Finish and exit</source>
-        <translation>Acaba i surt</translation>
-    </message>
-    <message>
-        <source>No location selected</source>
-        <translation>Cap ubicació seleccionada</translation>
-    </message>
-    <message>
-        <source>Coordinates: %1, %2</source>
-        <translation>Coordenades: %1, %2</translation>
-    </message>
-    <message>
-        <source>Map source:</source>
-        <translation>Font del mapa:</translation>
-    </message>
-    <message>
-        <source>Esri Street Map</source>
-        <translation>Mapa de carrers d'Esri</translation>
-    </message>
-    <message>
-        <source>Esri Topo Map</source>
-        <translation>Mapa topogràfic d'Esri</translation>
-    </message>
-    <message>
-        <source>OpenStreetMap</source>
-        <translation>OpenStreetMap</translation>
-    </message>
-    <message>
-        <source>Custom tiles</source>
-        <translation>Rajoles personalitzades</translation>
-    </message>
-    <message>
-        <source>Custom tile source</source>
-        <translation>Font de rajoles personalitzada</translation>
-    </message>
-    <message>
-        <source>Tile URL template</source>
-        <translation>Plantilla d'URL de rajoles</translation>
-    </message>
-    <message>
-        <source>Tile attribution</source>
-        <translation>Atribució de les rajoles</translation>
-    </message>
-    <message>
-        <source>Tile URL must contain {z}, {x} and {y} placeholders.</source>
-        <translation>L'URL de les rajoles ha de contenir els marcadors de posició {z}, {x} i {y}.</translation>
-    </message>
-</context>
-<context>
-    <name>CoordinateMapWidget</name>
-    <message>
-        <source>Loading map...</source>
-        <translation>S'està carregant el mapa...</translation>
     </message>
 </context>
 </TS>

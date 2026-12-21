@@ -31,20 +31,12 @@
         <translation>Wetter-Standorteinstellungen</translation>
     </message>
     <message>
-        <source>Choose whether the weather applet follows your current location or stays fixed on a city.</source>
-        <translation>Wählen Sie, ob das Wetter-Applet Ihrem aktuellen Standort folgt oder auf eine Stadt festgelegt bleibt.</translation>
-    </message>
-    <message>
         <source>Locate</source>
         <translation>Lokalisieren</translation>
     </message>
     <message>
         <source>Current city refreshed.</source>
         <translation>Aktuelle Stadt aktualisiert.</translation>
-    </message>
-    <message>
-        <source>Current city filled in.</source>
-        <translation>Aktuelle Stadt eingetragen.</translation>
     </message>
     <message>
         <source>Automatic location</source>
@@ -103,7 +95,7 @@
         <translation>Anzeigenamen eingeben</translation>
     </message>
     <message>
-        <source>City names are for reference only. Names for places outside the People's Republic of China or smaller cities may be inaccurate or fall back to the original or English name. You can edit the display name at any time; changing it does not affect weather lookup.</source>
+        <source>City names are for reference only. Names for places outside the People&apos;s Republic of China or smaller cities may be inaccurate or fall back to the original or English name. You can edit the display name at any time; changing it does not affect weather lookup.</source>
         <translation>Städtenamen dienen nur als Orientierung. Namen für Orte außerhalb der Volksrepublik China oder kleinerer Städte können ungenau sein oder auf den ursprünglichen bzw. englischen Namen zurückfallen. Sie können den Anzeigenamen jederzeit bearbeiten; eine Änderung beeinflusst die Wettersuche nicht.</translation>
     </message>
     <message>
@@ -123,28 +115,8 @@
         <translation>Geben Sie einen gültigen Breitengrad (-90 bis 90) und Längengrad (-180 bis 180) ein.</translation>
     </message>
     <message>
-        <source>No matching city found. Check the spelling, or fill in a custom city name and coordinates below.</source>
-        <translation>Keine passende Stadt gefunden. Prüfen Sie die Schreibweise oder geben Sie unten einen benutzerdefinierten Städtenamen und Koordinaten ein.</translation>
-    </message>
-    <message>
         <source>No translation is available for the current language; showing the original name. You can edit the display name above.</source>
         <translation>Für die aktuelle Sprache ist keine Übersetzung verfügbar; der Originalname wird angezeigt. Sie können den Anzeigenamen oben bearbeiten.</translation>
-    </message>
-    <message>
-        <source>Pick on map</source>
-        <translation>Auf Karte wählen</translation>
-    </message>
-    <message>
-        <source>Hide map</source>
-        <translation>Karte ausblenden</translation>
-    </message>
-    <message>
-        <source>Click the map to pick coordinates</source>
-        <translation>Auf die Karte klicken, um Koordinaten zu wählen</translation>
-    </message>
-    <message>
-        <source>Coordinates selected from the map.</source>
-        <translation>Koordinaten aus der Karte übernommen.</translation>
     </message>
 </context>
 <context>
@@ -315,88 +287,6 @@ Aktualisiert: %4</translation>
     <message>
         <source>Settings</source>
         <translation>Einstellungen</translation>
-    </message>
-</context>
-<context>
-    <name>MapPickerDialog</name>
-    <message>
-        <source>Select coordinates</source>
-        <translation>Koordinaten wählen</translation>
-    </message>
-    <message>
-        <source>Scroll to zoom, drag to pan, click to select a location. If the map has no detail when zoomed in, cancel and enter latitude and longitude manually.</source>
-        <translation>Scrollen zum Zoomen, ziehen zum Verschieben, klicken zum Auswählen eines Orts. Wenn die Karte beim Hineinzoomen keine Details zeigt, abbrechen und Breiten-/Längengrad manuell eingeben.</translation>
-    </message>
-    <message>
-        <source>Zoom out</source>
-        <translation>Verkleinern</translation>
-    </message>
-    <message>
-        <source>Zoom in</source>
-        <translation>Vergrößern</translation>
-    </message>
-    <message>
-        <source>Reset view</source>
-        <translation>Ansicht zurücksetzen</translation>
-    </message>
-    <message>
-        <source>Cancel</source>
-        <translation>Abbrechen</translation>
-    </message>
-    <message>
-        <source>Finish and exit</source>
-        <translation>Fertig und beenden</translation>
-    </message>
-    <message>
-        <source>No location selected</source>
-        <translation>Kein Ort ausgewählt</translation>
-    </message>
-    <message>
-        <source>Coordinates: %1, %2</source>
-        <translation>Koordinaten: %1, %2</translation>
-    </message>
-    <message>
-        <source>Map source:</source>
-        <translation>Kartenquelle:</translation>
-    </message>
-    <message>
-        <source>Esri Street Map</source>
-        <translation>Esri-Straßenkarte</translation>
-    </message>
-    <message>
-        <source>Esri Topo Map</source>
-        <translation>Esri-Topokarte</translation>
-    </message>
-    <message>
-        <source>OpenStreetMap</source>
-        <translation>OpenStreetMap</translation>
-    </message>
-    <message>
-        <source>Custom tiles</source>
-        <translation>Benutzerdefinierte Kacheln</translation>
-    </message>
-    <message>
-        <source>Custom tile source</source>
-        <translation>Benutzerdefinierte Kachelquelle</translation>
-    </message>
-    <message>
-        <source>Tile URL template</source>
-        <translation>Kachel-URL-Vorlage</translation>
-    </message>
-    <message>
-        <source>Tile attribution</source>
-        <translation>Kachel-Attribution</translation>
-    </message>
-    <message>
-        <source>Tile URL must contain {z}, {x} and {y} placeholders.</source>
-        <translation>Die Kachel-URL muss die Platzhalter {z}, {x} und {y} enthalten.</translation>
-    </message>
-</context>
-<context>
-    <name>CoordinateMapWidget</name>
-    <message>
-        <source>Loading map...</source>
-        <translation>Karte wird geladen...</translation>
     </message>
 </context>
 </TS>

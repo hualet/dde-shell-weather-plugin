@@ -49,8 +49,7 @@ private slots:
   void onSuggestionActivated (const QModelIndex &index);
   void onDisplayNameEdited (const QString &text);
   void onCoordinatesEdited ();
-  void onMapButtonClicked ();
-  void onMapCoordinatePicked (double latitude, double longitude);
+
   void onLocateClicked ();
   void onLocationPreviewStarted ();
   void onLocationPreviewResolved (const QString &city, double latitude,
@@ -71,6 +70,7 @@ private:
   bool parseCoordinateEdits (double *latitude, double *longitude) const;
   void setStatusMessage (const QString &message, bool error);
   bool hasValidManualSelection () const;
+  bool coordinateMode () const;
 
 private:
   WeatherProvider *m_provider;
@@ -85,7 +85,10 @@ private:
   QWidget *m_coordinatesWidget;
   Dtk::Widget::DLineEdit *m_latitudeEdit;
   Dtk::Widget::DLineEdit *m_longitudeEdit;
-  QPushButton *m_mapButton;
+  QRadioButton *m_coordinateRadio;
+  QLabel *m_cityLabel;
+  QWidget *m_cityWidget;
+  QString m_coordinateName;
   QPushButton *m_locateButton;
   QWidget *m_statusWidget;
   Dtk::Widget::DSpinner *m_statusSpinner;

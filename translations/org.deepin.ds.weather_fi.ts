@@ -31,20 +31,12 @@
         <translation>Sääsijainnin asetukset</translation>
     </message>
     <message>
-        <source>Choose whether the weather applet follows your current location or stays fixed on a city.</source>
-        <translation>Valitse, seuraako sääsovelma nykyistä sijaintiasi vai pysyykö se kiinnitettynä kaupunkiin.</translation>
-    </message>
-    <message>
         <source>Locate</source>
         <translation>Paikanna</translation>
     </message>
     <message>
         <source>Current city refreshed.</source>
         <translation>Nykyinen kaupunki päivitetty.</translation>
-    </message>
-    <message>
-        <source>Current city filled in.</source>
-        <translation>Nykyinen kaupunki täytetty.</translation>
     </message>
     <message>
         <source>Automatic location</source>
@@ -103,7 +95,7 @@
         <translation>Anna näytettävä nimi</translation>
     </message>
     <message>
-        <source>City names are for reference only. Names for places outside the People's Republic of China or smaller cities may be inaccurate or fall back to the original or English name. You can edit the display name at any time; changing it does not affect weather lookup.</source>
+        <source>City names are for reference only. Names for places outside the People&apos;s Republic of China or smaller cities may be inaccurate or fall back to the original or English name. You can edit the display name at any time; changing it does not affect weather lookup.</source>
         <translation>Kaupunkien nimet ovat vain viitteellisiä. Kiinan kansantasavallan ulkopuolisten paikkojen tai pienempien kaupunkien nimet voivat olla epätarkkoja tai palata alkuperäiseen tai englanninkieliseen nimeen. Voit muokata näytettävää nimeä milloin tahansa; muuttaminen ei vaikuta säähakuun.</translation>
     </message>
     <message>
@@ -123,28 +115,8 @@
         <translation>Anna kelvollinen leveysaste (-90–90) ja pituusaste (-180–180).</translation>
     </message>
     <message>
-        <source>No matching city found. Check the spelling, or fill in a custom city name and coordinates below.</source>
-        <translation>Vastaavaa kaupunkia ei löytynyt. Tarkista kirjoitusasu tai syötä mukautettu kaupungin nimi ja koordinaatit alle.</translation>
-    </message>
-    <message>
         <source>No translation is available for the current language; showing the original name. You can edit the display name above.</source>
         <translation>Nykyiselle kielelle ei ole käännöstä; alkuperäinen nimi näytetään. Voit muokata näytettävää nimeä yllä.</translation>
-    </message>
-    <message>
-        <source>Pick on map</source>
-        <translation>Valitse kartalta</translation>
-    </message>
-    <message>
-        <source>Hide map</source>
-        <translation>Piilota kartta</translation>
-    </message>
-    <message>
-        <source>Click the map to pick coordinates</source>
-        <translation>Napsauta karttaa valitaksesi koordinaatit</translation>
-    </message>
-    <message>
-        <source>Coordinates selected from the map.</source>
-        <translation>Koordinaatit valittu kartalta.</translation>
     </message>
 </context>
 <context>
@@ -315,88 +287,6 @@ Päivitetty: %4</translation>
     <message>
         <source>Settings</source>
         <translation>Asetukset</translation>
-    </message>
-</context>
-<context>
-    <name>MapPickerDialog</name>
-    <message>
-        <source>Select coordinates</source>
-        <translation>Valitse koordinaatit</translation>
-    </message>
-    <message>
-        <source>Scroll to zoom, drag to pan, click to select a location. If the map has no detail when zoomed in, cancel and enter latitude and longitude manually.</source>
-        <translation>Vieritä zoomataksesi, vedä siirtääksesi ja napsauta valitaksesi sijainnin. Jos kartassa ei näy yksityiskohtia zoomattaessa, peruuta ja syötä leveys- ja pituusaste manuaalisesti.</translation>
-    </message>
-    <message>
-        <source>Zoom out</source>
-        <translation>Loitonna</translation>
-    </message>
-    <message>
-        <source>Zoom in</source>
-        <translation>Lähennä</translation>
-    </message>
-    <message>
-        <source>Reset view</source>
-        <translation>Nollaa näkymä</translation>
-    </message>
-    <message>
-        <source>Cancel</source>
-        <translation>Peruuta</translation>
-    </message>
-    <message>
-        <source>Finish and exit</source>
-        <translation>Valmis ja poistu</translation>
-    </message>
-    <message>
-        <source>No location selected</source>
-        <translation>Sijaintia ei valittu</translation>
-    </message>
-    <message>
-        <source>Coordinates: %1, %2</source>
-        <translation>Koordinaatit: %1, %2</translation>
-    </message>
-    <message>
-        <source>Map source:</source>
-        <translation>Kartan lähde:</translation>
-    </message>
-    <message>
-        <source>Esri Street Map</source>
-        <translation>Esrin katukartta</translation>
-    </message>
-    <message>
-        <source>Esri Topo Map</source>
-        <translation>Esrin topografinen kartta</translation>
-    </message>
-    <message>
-        <source>OpenStreetMap</source>
-        <translation>OpenStreetMap</translation>
-    </message>
-    <message>
-        <source>Custom tiles</source>
-        <translation>Mukautetut tiilet</translation>
-    </message>
-    <message>
-        <source>Custom tile source</source>
-        <translation>Mukautettu tiililähde</translation>
-    </message>
-    <message>
-        <source>Tile URL template</source>
-        <translation>Tiilien URL-malli</translation>
-    </message>
-    <message>
-        <source>Tile attribution</source>
-        <translation>Tiilten attribution</translation>
-    </message>
-    <message>
-        <source>Tile URL must contain {z}, {x} and {y} placeholders.</source>
-        <translation>Tiilten URL-osoitteen on sisällettävä paikkamerkit {z}, {x} ja {y}.</translation>
-    </message>
-</context>
-<context>
-    <name>CoordinateMapWidget</name>
-    <message>
-        <source>Loading map...</source>
-        <translation>Ladataan karttaa...</translation>
     </message>
 </context>
 </TS>

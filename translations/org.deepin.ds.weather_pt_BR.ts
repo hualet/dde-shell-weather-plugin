@@ -31,20 +31,12 @@
         <translation>Configurações de localização do clima</translation>
     </message>
     <message>
-        <source>Choose whether the weather applet follows your current location or stays fixed on a city.</source>
-        <translation>Escolha se o applet de clima deve seguir sua localização atual ou permanecer fixo em uma cidade.</translation>
-    </message>
-    <message>
         <source>Locate</source>
         <translation>Localizar</translation>
     </message>
     <message>
         <source>Current city refreshed.</source>
         <translation>Cidade atual atualizada.</translation>
-    </message>
-    <message>
-        <source>Current city filled in.</source>
-        <translation>Cidade atual preenchida.</translation>
     </message>
     <message>
         <source>Automatic location</source>
@@ -103,7 +95,7 @@
         <translation>Digite um nome de exibição</translation>
     </message>
     <message>
-        <source>City names are for reference only. Names for places outside the People's Republic of China or smaller cities may be inaccurate or fall back to the original or English name. You can edit the display name at any time; changing it does not affect weather lookup.</source>
+        <source>City names are for reference only. Names for places outside the People&apos;s Republic of China or smaller cities may be inaccurate or fall back to the original or English name. You can edit the display name at any time; changing it does not affect weather lookup.</source>
         <translation>Os nomes das cidades são apenas para referência. Nomes de locais fora da República Popular da China ou de cidades menores podem ser imprecisos ou usar o nome original ou em inglês. Você pode editar o nome de exibição a qualquer momento; alterá-lo não afeta a busca de clima.</translation>
     </message>
     <message>
@@ -123,28 +115,8 @@
         <translation>Digite uma latitude válida (-90 a 90) e longitude (-180 a 180).</translation>
     </message>
     <message>
-        <source>No matching city found. Check the spelling, or fill in a custom city name and coordinates below.</source>
-        <translation>Nenhuma cidade correspondente encontrada. Verifique a ortografia ou preencha abaixo um nome de cidade e coordenadas personalizados.</translation>
-    </message>
-    <message>
         <source>No translation is available for the current language; showing the original name. You can edit the display name above.</source>
         <translation>Não há tradução disponível para o idioma atual; exibindo o nome original. Você pode editar o nome de exibição acima.</translation>
-    </message>
-    <message>
-        <source>Pick on map</source>
-        <translation>Escolher no mapa</translation>
-    </message>
-    <message>
-        <source>Hide map</source>
-        <translation>Ocultar mapa</translation>
-    </message>
-    <message>
-        <source>Click the map to pick coordinates</source>
-        <translation>Clique no mapa para escolher as coordenadas</translation>
-    </message>
-    <message>
-        <source>Coordinates selected from the map.</source>
-        <translation>Coordenadas selecionadas no mapa.</translation>
     </message>
 </context>
 <context>
@@ -315,88 +287,6 @@ Atualizado: %4</translation>
     <message>
         <source>Settings</source>
         <translation>Configurações</translation>
-    </message>
-</context>
-<context>
-    <name>MapPickerDialog</name>
-    <message>
-        <source>Select coordinates</source>
-        <translation>Selecionar coordenadas</translation>
-    </message>
-    <message>
-        <source>Scroll to zoom, drag to pan, click to select a location. If the map has no detail when zoomed in, cancel and enter latitude and longitude manually.</source>
-        <translation>Role para ampliar, arraste para mover e clique para selecionar um local. Se o mapa não tiver detalhes ao ampliar, cancele e insira latitude e longitude manualmente.</translation>
-    </message>
-    <message>
-        <source>Zoom out</source>
-        <translation>Diminuir zoom</translation>
-    </message>
-    <message>
-        <source>Zoom in</source>
-        <translation>Aumentar zoom</translation>
-    </message>
-    <message>
-        <source>Reset view</source>
-        <translation>Redefinir visualização</translation>
-    </message>
-    <message>
-        <source>Cancel</source>
-        <translation>Cancelar</translation>
-    </message>
-    <message>
-        <source>Finish and exit</source>
-        <translation>Concluir e sair</translation>
-    </message>
-    <message>
-        <source>No location selected</source>
-        <translation>Nenhum local selecionado</translation>
-    </message>
-    <message>
-        <source>Coordinates: %1, %2</source>
-        <translation>Coordenadas: %1, %2</translation>
-    </message>
-    <message>
-        <source>Map source:</source>
-        <translation>Fonte do mapa:</translation>
-    </message>
-    <message>
-        <source>Esri Street Map</source>
-        <translation>Mapa de ruas Esri</translation>
-    </message>
-    <message>
-        <source>Esri Topo Map</source>
-        <translation>Mapa topográfico Esri</translation>
-    </message>
-    <message>
-        <source>OpenStreetMap</source>
-        <translation>OpenStreetMap</translation>
-    </message>
-    <message>
-        <source>Custom tiles</source>
-        <translation>Blocos personalizados</translation>
-    </message>
-    <message>
-        <source>Custom tile source</source>
-        <translation>Fonte de blocos personalizada</translation>
-    </message>
-    <message>
-        <source>Tile URL template</source>
-        <translation>Modelo de URL dos blocos</translation>
-    </message>
-    <message>
-        <source>Tile attribution</source>
-        <translation>Atribuição dos blocos</translation>
-    </message>
-    <message>
-        <source>Tile URL must contain {z}, {x} and {y} placeholders.</source>
-        <translation>A URL dos blocos deve conter os marcadores {z}, {x} e {y}.</translation>
-    </message>
-</context>
-<context>
-    <name>CoordinateMapWidget</name>
-    <message>
-        <source>Loading map...</source>
-        <translation>Carregando mapa...</translation>
     </message>
 </context>
 </TS>

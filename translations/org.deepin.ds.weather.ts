@@ -31,20 +31,12 @@
         <translation>Weather Location Settings</translation>
     </message>
     <message>
-        <source>Choose whether the weather applet follows your current location or stays fixed on a city.</source>
-        <translation>Choose whether the weather applet follows your current location or stays fixed on a city.</translation>
-    </message>
-    <message>
         <source>Locate</source>
         <translation>Locate</translation>
     </message>
     <message>
         <source>Current city refreshed.</source>
         <translation>Current city refreshed.</translation>
-    </message>
-    <message>
-        <source>Current city filled in.</source>
-        <translation>Current city filled in.</translation>
     </message>
     <message>
         <source>No matching city found. Check the spelling.</source>
@@ -103,8 +95,8 @@
         <translation>Enter a display name</translation>
     </message>
     <message>
-        <source>City names are for reference only. Names for places outside the People's Republic of China or smaller cities may be inaccurate or fall back to the original or English name. You can edit the display name at any time; changing it does not affect weather lookup.</source>
-        <translation>City names are for reference only. Names for places outside the People's Republic of China or smaller cities may be inaccurate or fall back to the original or English name. You can edit the display name at any time; changing it does not affect weather lookup.</translation>
+        <source>City names are for reference only. Names for places outside the People&apos;s Republic of China or smaller cities may be inaccurate or fall back to the original or English name. You can edit the display name at any time; changing it does not affect weather lookup.</source>
+        <translation>City names are for reference only. Names for places outside the People&apos;s Republic of China or smaller cities may be inaccurate or fall back to the original or English name. You can edit the display name at any time; changing it does not affect weather lookup.</translation>
     </message>
     <message>
         <source>Coordinates</source>
@@ -123,28 +115,8 @@
         <translation>Enter a valid latitude (-90 to 90) and longitude (-180 to 180).</translation>
     </message>
     <message>
-        <source>No matching city found. Check the spelling, or fill in a custom city name and coordinates below.</source>
-        <translation>No matching city found. Check the spelling, or fill in a custom city name and coordinates below.</translation>
-    </message>
-    <message>
         <source>No translation is available for the current language; showing the original name. You can edit the display name above.</source>
         <translation>No translation is available for the current language; showing the original name. You can edit the display name above.</translation>
-    </message>
-    <message>
-        <source>Pick on map</source>
-        <translation>Pick on map</translation>
-    </message>
-    <message>
-        <source>Hide map</source>
-        <translation>Hide map</translation>
-    </message>
-    <message>
-        <source>Click the map to pick coordinates</source>
-        <translation>Click the map to pick coordinates</translation>
-    </message>
-    <message>
-        <source>Coordinates selected from the map.</source>
-        <translation>Coordinates selected from the map.</translation>
     </message>
 </context>
 <context>
@@ -315,88 +287,6 @@ Updated: %4</translation>
     <message>
         <source>Settings</source>
         <translation>Settings</translation>
-    </message>
-</context>
-<context>
-    <name>MapPickerDialog</name>
-    <message>
-        <source>Select coordinates</source>
-        <translation>Select coordinates</translation>
-    </message>
-    <message>
-        <source>Scroll to zoom, drag to pan, click to select a location. If the map has no detail when zoomed in, cancel and enter latitude and longitude manually.</source>
-        <translation>Scroll to zoom, drag to pan, click to select a location. If the map has no detail when zoomed in, cancel and enter latitude and longitude manually.</translation>
-    </message>
-    <message>
-        <source>Zoom out</source>
-        <translation>Zoom out</translation>
-    </message>
-    <message>
-        <source>Zoom in</source>
-        <translation>Zoom in</translation>
-    </message>
-    <message>
-        <source>Reset view</source>
-        <translation>Reset view</translation>
-    </message>
-    <message>
-        <source>Cancel</source>
-        <translation>Cancel</translation>
-    </message>
-    <message>
-        <source>Finish and exit</source>
-        <translation>Finish and exit</translation>
-    </message>
-    <message>
-        <source>No location selected</source>
-        <translation>No location selected</translation>
-    </message>
-    <message>
-        <source>Coordinates: %1, %2</source>
-        <translation>Coordinates: %1, %2</translation>
-    </message>
-    <message>
-        <source>Map source:</source>
-        <translation>Map source:</translation>
-    </message>
-    <message>
-        <source>Esri Street Map</source>
-        <translation>Esri Street Map</translation>
-    </message>
-    <message>
-        <source>Esri Topo Map</source>
-        <translation>Esri Topo Map</translation>
-    </message>
-    <message>
-        <source>OpenStreetMap</source>
-        <translation>OpenStreetMap</translation>
-    </message>
-    <message>
-        <source>Custom tiles</source>
-        <translation>Custom tiles</translation>
-    </message>
-    <message>
-        <source>Custom tile source</source>
-        <translation>Custom tile source</translation>
-    </message>
-    <message>
-        <source>Tile URL template</source>
-        <translation>Tile URL template</translation>
-    </message>
-    <message>
-        <source>Tile attribution</source>
-        <translation>Tile attribution</translation>
-    </message>
-    <message>
-        <source>Tile URL must contain {z}, {x} and {y} placeholders.</source>
-        <translation>Tile URL must contain {z}, {x} and {y} placeholders.</translation>
-    </message>
-</context>
-<context>
-    <name>CoordinateMapWidget</name>
-    <message>
-        <source>Loading map...</source>
-        <translation>Loading map...</translation>
     </message>
 </context>
 </TS>

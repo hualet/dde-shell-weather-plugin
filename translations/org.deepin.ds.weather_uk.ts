@@ -31,20 +31,12 @@
         <translation>Налаштування розташування погоди</translation>
     </message>
     <message>
-        <source>Choose whether the weather applet follows your current location or stays fixed on a city.</source>
-        <translation>Виберіть, чи має віджет погоди стежити за вашим поточним розташуванням, чи залишатися закріпленим за містом.</translation>
-    </message>
-    <message>
         <source>Locate</source>
         <translation>Визначити розташування</translation>
     </message>
     <message>
         <source>Current city refreshed.</source>
         <translation>Поточне місто оновлено.</translation>
-    </message>
-    <message>
-        <source>Current city filled in.</source>
-        <translation>Поточне місто заповнено.</translation>
     </message>
     <message>
         <source>Automatic location</source>
@@ -103,7 +95,7 @@
         <translation>Введіть відображувану назву</translation>
     </message>
     <message>
-        <source>City names are for reference only. Names for places outside the People's Republic of China or smaller cities may be inaccurate or fall back to the original or English name. You can edit the display name at any time; changing it does not affect weather lookup.</source>
+        <source>City names are for reference only. Names for places outside the People&apos;s Republic of China or smaller cities may be inaccurate or fall back to the original or English name. You can edit the display name at any time; changing it does not affect weather lookup.</source>
         <translation>Назви міст наведено лише для довідки. Назви місць за межами Китайської Народної Республіки або менших міст можуть бути неточними чи замінюватися оригінальною або англійською назвою. Відображувану назву можна змінити будь-коли; це не впливає на пошук погоди.</translation>
     </message>
     <message>
@@ -123,28 +115,8 @@
         <translation>Введіть дійсну широту (від -90 до 90) і довготу (від -180 до 180).</translation>
     </message>
     <message>
-        <source>No matching city found. Check the spelling, or fill in a custom city name and coordinates below.</source>
-        <translation>Відповідне місто не знайдено. Перевірте написання або введіть власну назву міста й координати нижче.</translation>
-    </message>
-    <message>
         <source>No translation is available for the current language; showing the original name. You can edit the display name above.</source>
         <translation>Для поточної мови переклад відсутній; показано оригінальну назву. Відображувану назву можна змінити вище.</translation>
-    </message>
-    <message>
-        <source>Pick on map</source>
-        <translation>Вибрати на карті</translation>
-    </message>
-    <message>
-        <source>Hide map</source>
-        <translation>Сховати карту</translation>
-    </message>
-    <message>
-        <source>Click the map to pick coordinates</source>
-        <translation>Клацніть карту, щоб вибрати координати</translation>
-    </message>
-    <message>
-        <source>Coordinates selected from the map.</source>
-        <translation>Координати вибрано з карти.</translation>
     </message>
 </context>
 <context>
@@ -315,88 +287,6 @@ Updated: %4</source>
     <message>
         <source>Settings</source>
         <translation>Налаштування</translation>
-    </message>
-</context>
-<context>
-    <name>MapPickerDialog</name>
-    <message>
-        <source>Select coordinates</source>
-        <translation>Виберіть координати</translation>
-    </message>
-    <message>
-        <source>Scroll to zoom, drag to pan, click to select a location. If the map has no detail when zoomed in, cancel and enter latitude and longitude manually.</source>
-        <translation>Прокрутіть для масштабування, перетягніть для переміщення, клацніть для вибору місця. Якщо під час збільшення на карті немає деталей, скасуйте та введіть широту й довготу вручну.</translation>
-    </message>
-    <message>
-        <source>Zoom out</source>
-        <translation>Зменшити</translation>
-    </message>
-    <message>
-        <source>Zoom in</source>
-        <translation>Збільшити</translation>
-    </message>
-    <message>
-        <source>Reset view</source>
-        <translation>Скинути вигляд</translation>
-    </message>
-    <message>
-        <source>Cancel</source>
-        <translation>Скасувати</translation>
-    </message>
-    <message>
-        <source>Finish and exit</source>
-        <translation>Завершити й вийти</translation>
-    </message>
-    <message>
-        <source>No location selected</source>
-        <translation>Місце не вибрано</translation>
-    </message>
-    <message>
-        <source>Coordinates: %1, %2</source>
-        <translation>Координати: %1, %2</translation>
-    </message>
-    <message>
-        <source>Map source:</source>
-        <translation>Джерело карти:</translation>
-    </message>
-    <message>
-        <source>Esri Street Map</source>
-        <translation>Вулична карта Esri</translation>
-    </message>
-    <message>
-        <source>Esri Topo Map</source>
-        <translation>Топографічна карта Esri</translation>
-    </message>
-    <message>
-        <source>OpenStreetMap</source>
-        <translation>OpenStreetMap</translation>
-    </message>
-    <message>
-        <source>Custom tiles</source>
-        <translation>Власні плитки</translation>
-    </message>
-    <message>
-        <source>Custom tile source</source>
-        <translation>Власне джерело плиток</translation>
-    </message>
-    <message>
-        <source>Tile URL template</source>
-        <translation>Шаблон URL плиток</translation>
-    </message>
-    <message>
-        <source>Tile attribution</source>
-        <translation>Атрибуція плиток</translation>
-    </message>
-    <message>
-        <source>Tile URL must contain {z}, {x} and {y} placeholders.</source>
-        <translation>URL плиток має містити заповнювачі {z}, {x} і {y}.</translation>
-    </message>
-</context>
-<context>
-    <name>CoordinateMapWidget</name>
-    <message>
-        <source>Loading map...</source>
-        <translation>Завантаження карти...</translation>
     </message>
 </context>
 </TS>

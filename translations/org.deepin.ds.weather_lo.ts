@@ -31,20 +31,12 @@
         <translation>ການຕັ້ງຄ່າສະຖານທີ່ອາກາດ</translation>
     </message>
     <message>
-        <source>Choose whether the weather applet follows your current location or stays fixed on a city.</source>
-        <translation>ເລືອກວ່າແອັບອາກາດຄວນຕິດຕາມຕຳແໜ່ງປັດຈຸບັນຂອງທ່ານ ຫຼື ຄົງຢູ່ທີ່ເມືອງໜຶ່ງ.</translation>
-    </message>
-    <message>
         <source>Locate</source>
         <translation>ຄົ້ນຫາຕຳແໜ່ງ</translation>
     </message>
     <message>
         <source>Current city refreshed.</source>
         <translation>ເມືອງປັດຈຸບັນຖືກອັບເດດແລ້ວ.</translation>
-    </message>
-    <message>
-        <source>Current city filled in.</source>
-        <translation>ເມືອງປັດຈຸບັນຖືກກອກແລ້ວ.</translation>
     </message>
     <message>
         <source>Automatic location</source>
@@ -103,7 +95,7 @@
         <translation>ໃສ່ຊື່ທີ່ສະແດງ</translation>
     </message>
     <message>
-        <source>City names are for reference only. Names for places outside the People's Republic of China or smaller cities may be inaccurate or fall back to the original or English name. You can edit the display name at any time; changing it does not affect weather lookup.</source>
+        <source>City names are for reference only. Names for places outside the People&apos;s Republic of China or smaller cities may be inaccurate or fall back to the original or English name. You can edit the display name at any time; changing it does not affect weather lookup.</source>
         <translation>ຊື່ເມືອງເປັນພຽງແຕ່ຂໍ້ມູນອ້າງອີງ. ຊື່ສະຖານທີ່ນອກສາທາລະນະລັດປະຊາຊົນຈີນ ຫຼືເມືອງນ້ອຍອາດບໍ່ຖືກຕ້ອງ ຫຼືກັບໄປໃຊ້ຊື່ເດີມ/ອັງກິດ. ທ່ານສາມາດແກ້ໄຂຊື່ທີ່ສະແດງໄດ້ທຸກເວລາ; ການປ່ຽນແປງບໍ່ມີຜົນຕໍ່ການຄົ້ນຫາອາກາດ.</translation>
     </message>
     <message>
@@ -123,28 +115,8 @@
         <translation>ໃສ່ເສັ້ນຂະໜານທີ່ຖືກຕ້ອງ (-90 ຫາ 90) ແລະເສັ້ນແວງ (-180 ຫາ 180).</translation>
     </message>
     <message>
-        <source>No matching city found. Check the spelling, or fill in a custom city name and coordinates below.</source>
-        <translation>ບໍ່ພົບເມືອງທີ່ກົງກັນ. ກວດສອບການສະກົດຄຳ ຫຼືໃສ່ຊື່ເມືອງ ແລະພິກັດແບບກຳນົດເອງຂ້າງລຸ່ມ.</translation>
-    </message>
-    <message>
         <source>No translation is available for the current language; showing the original name. You can edit the display name above.</source>
         <translation>ບໍ່ມີຄຳແປສຳລັບພາສາປັດຈຸບັນ; ສະແດງຊື່ເດີມ. ທ່ານສາມາດແກ້ໄຂຊື່ທີ່ສະແດງຂ້າງເທິງ.</translation>
-    </message>
-    <message>
-        <source>Pick on map</source>
-        <translation>ເລືອກເທິງແຜນທີ່</translation>
-    </message>
-    <message>
-        <source>Hide map</source>
-        <translation>ເຊື່ອງແຜນທີ່</translation>
-    </message>
-    <message>
-        <source>Click the map to pick coordinates</source>
-        <translation>ຄລິກແຜນທີ່ເພື່ອເລືອກພິກັດ</translation>
-    </message>
-    <message>
-        <source>Coordinates selected from the map.</source>
-        <translation>ເລືອກພິກັດຈາກແຜນທີ່ແລ້ວ.</translation>
     </message>
 </context>
 <context>
@@ -315,88 +287,6 @@ Updated: %4</source>
     <message>
         <source>Settings</source>
         <translation>ການຕັ້ງຄ່າ</translation>
-    </message>
-</context>
-<context>
-    <name>MapPickerDialog</name>
-    <message>
-        <source>Select coordinates</source>
-        <translation>ເລືອກພິກັດ</translation>
-    </message>
-    <message>
-        <source>Scroll to zoom, drag to pan, click to select a location. If the map has no detail when zoomed in, cancel and enter latitude and longitude manually.</source>
-        <translation>ເລື່ອນເພື່ອຊູມ, ລາກເພື່ອເລື່ອນ, ຄລິກເພື່ອເລືອກສະຖານທີ່. ຖ້າແຜນທີ່ບໍ່ມີລາຍລະອຽດເມື່ອຊູມໃສ່, ໃຫ້ຍົກເລີກແລ້ວໃສ່ເສັ້ນຂະໜານ ແລະເສັ້ນແວງດ້ວຍຕົນເອງ.</translation>
-    </message>
-    <message>
-        <source>Zoom out</source>
-        <translation>ຫຍໍ້ລົງ</translation>
-    </message>
-    <message>
-        <source>Zoom in</source>
-        <translation>ຂະຫຍາຍ</translation>
-    </message>
-    <message>
-        <source>Reset view</source>
-        <translation>ຕັ້ງຄ່າການສະແດງຄືນ</translation>
-    </message>
-    <message>
-        <source>Cancel</source>
-        <translation>ຍົກເລີກ</translation>
-    </message>
-    <message>
-        <source>Finish and exit</source>
-        <translation>ສຳເລັດ ແລະ ອອກ</translation>
-    </message>
-    <message>
-        <source>No location selected</source>
-        <translation>ບໍ່ໄດ້ເລືອກສະຖານທີ່</translation>
-    </message>
-    <message>
-        <source>Coordinates: %1, %2</source>
-        <translation>ພິກັດ: %1, %2</translation>
-    </message>
-    <message>
-        <source>Map source:</source>
-        <translation>ແຫຼ່ງແຜນທີ່:</translation>
-    </message>
-    <message>
-        <source>Esri Street Map</source>
-        <translation>ແຜນທີ່ຖະໜົນ Esri</translation>
-    </message>
-    <message>
-        <source>Esri Topo Map</source>
-        <translation>ແຜນທີ່ພູມສັນ Esri</translation>
-    </message>
-    <message>
-        <source>OpenStreetMap</source>
-        <translation>OpenStreetMap</translation>
-    </message>
-    <message>
-        <source>Custom tiles</source>
-        <translation>ກະເບື້ອງກຳນົດເອງ</translation>
-    </message>
-    <message>
-        <source>Custom tile source</source>
-        <translation>ແຫຼ່ງກະເບື້ອງກຳນົດເອງ</translation>
-    </message>
-    <message>
-        <source>Tile URL template</source>
-        <translation>ແມ່ແບບ URL ກະເບື້ອງ</translation>
-    </message>
-    <message>
-        <source>Tile attribution</source>
-        <translation>ເຄຣດິດກະເບື້ອງ</translation>
-    </message>
-    <message>
-        <source>Tile URL must contain {z}, {x} and {y} placeholders.</source>
-        <translation>URL ກະເບື້ອງຕ້ອງມີຕົວແທນ {z}, {x} ແລະ {y}.</translation>
-    </message>
-</context>
-<context>
-    <name>CoordinateMapWidget</name>
-    <message>
-        <source>Loading map...</source>
-        <translation>ກຳລັງໂຫຼດແຜນທີ່...</translation>
     </message>
 </context>
 </TS>

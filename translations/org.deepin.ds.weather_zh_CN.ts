@@ -31,10 +31,6 @@
         <translation>天气位置设置</translation>
     </message>
     <message>
-        <source>Choose whether the weather applet follows your current location or stays fixed on a city.</source>
-        <translation>选择天气组件使用当前位置，还是固定显示某个城市的天气。</translation>
-    </message>
-    <message>
         <source>Locate</source>
         <translation>定位</translation>
     </message>
@@ -47,12 +43,8 @@
         <translation>未找到匹配的城市，请检查拼写。</translation>
     </message>
     <message>
-        <source>Current city filled in.</source>
-        <translation>已填入当前城市。</translation>
-    </message>
-    <message>
         <source>Automatic location</source>
-        <translation>自动定位</translation>
+        <translation>自动城市</translation>
     </message>
     <message>
         <source>Manual city</source>
@@ -103,7 +95,7 @@
         <translation>输入显示名称</translation>
     </message>
     <message>
-        <source>City names are for reference only. Names for places outside the People's Republic of China or smaller cities may be inaccurate or fall back to the original or English name. You can edit the display name at any time; changing it does not affect weather lookup.</source>
+        <source>City names are for reference only. Names for places outside the People&apos;s Republic of China or smaller cities may be inaccurate or fall back to the original or English name. You can edit the display name at any time; changing it does not affect weather lookup.</source>
         <translation>城市名称仅供参考。除中华人民共和国全境外或较小城市的名称可能不准确，或回退为原文/英文。您可以随时修改显示名称；修改名称不会影响天气查询。</translation>
     </message>
     <message>
@@ -123,28 +115,8 @@
         <translation>请输入有效的纬度（-90 到 90）和经度（-180 到 180）。</translation>
     </message>
     <message>
-        <source>No matching city found. Check the spelling, or fill in a custom city name and coordinates below.</source>
-        <translation>未找到匹配的城市，请检查拼写，或在下方填写自定义城市名称和经纬度。</translation>
-    </message>
-    <message>
         <source>No translation is available for the current language; showing the original name. You can edit the display name above.</source>
         <translation>当前语言暂无译名，已显示原文。您可以在上方修改显示名称。</translation>
-    </message>
-    <message>
-        <source>Pick on map</source>
-        <translation>地图选点</translation>
-    </message>
-    <message>
-        <source>Hide map</source>
-        <translation>收起地图</translation>
-    </message>
-    <message>
-        <source>Click the map to pick coordinates</source>
-        <translation>点击地图选择经纬度</translation>
-    </message>
-    <message>
-        <source>Coordinates selected from the map.</source>
-        <translation>已从地图选择经纬度。</translation>
     </message>
 </context>
 <context>
@@ -315,88 +287,6 @@ Updated: %4</source>
     <message>
         <source>Settings</source>
         <translation>设置</translation>
-    </message>
-</context>
-<context>
-    <name>MapPickerDialog</name>
-    <message>
-        <source>Select coordinates</source>
-        <translation>选择经纬度</translation>
-    </message>
-    <message>
-        <source>Scroll to zoom, drag to pan, click to select a location. If the map has no detail when zoomed in, cancel and enter latitude and longitude manually.</source>
-        <translation>滚轮缩放，拖动平移，单击选择位置。若放大后地图没有细节，可取消退出并手动填写经纬度。</translation>
-    </message>
-    <message>
-        <source>Zoom out</source>
-        <translation>缩小</translation>
-    </message>
-    <message>
-        <source>Zoom in</source>
-        <translation>放大</translation>
-    </message>
-    <message>
-        <source>Reset view</source>
-        <translation>重置视图</translation>
-    </message>
-    <message>
-        <source>Cancel</source>
-        <translation>取消</translation>
-    </message>
-    <message>
-        <source>Finish and exit</source>
-        <translation>完成并退出</translation>
-    </message>
-    <message>
-        <source>No location selected</source>
-        <translation>未选择位置</translation>
-    </message>
-    <message>
-        <source>Coordinates: %1, %2</source>
-        <translation>经纬度：%1, %2</translation>
-    </message>
-    <message>
-        <source>Map source:</source>
-        <translation>地图源：</translation>
-    </message>
-    <message>
-        <source>Esri Street Map</source>
-        <translation>Esri 街道地图</translation>
-    </message>
-    <message>
-        <source>Esri Topo Map</source>
-        <translation>Esri 地形地图</translation>
-    </message>
-    <message>
-        <source>OpenStreetMap</source>
-        <translation>OpenStreetMap</translation>
-    </message>
-    <message>
-        <source>Custom tiles</source>
-        <translation>自定义瓦片</translation>
-    </message>
-    <message>
-        <source>Custom tile source</source>
-        <translation>自定义瓦片源</translation>
-    </message>
-    <message>
-        <source>Tile URL template</source>
-        <translation>瓦片 URL 模板</translation>
-    </message>
-    <message>
-        <source>Tile attribution</source>
-        <translation>瓦片署名</translation>
-    </message>
-    <message>
-        <source>Tile URL must contain {z}, {x} and {y} placeholders.</source>
-        <translation>瓦片 URL 必须包含 {z}、{x} 和 {y} 占位符。</translation>
-    </message>
-</context>
-<context>
-    <name>CoordinateMapWidget</name>
-    <message>
-        <source>Loading map...</source>
-        <translation>正在加载地图…</translation>
     </message>
 </context>
 </TS>

@@ -11,7 +11,7 @@ set(CMAKE_AUTOMOC ON)
 set(CMAKE_AUTORCC ON)
 
 # Find required packages
-find_package(Qt6 REQUIRED COMPONENTS Core DBus LinguistTools Network Quick QuickControls2 Svg Widgets)
+find_package(Qt6 REQUIRED COMPONENTS Concurrent Core DBus LinguistTools Network Quick QuickControls2 Svg Widgets)
 find_package(Qt6 OPTIONAL_COMPONENTS Positioning Location)
 find_package(Dtk6 REQUIRED COMPONENTS Core Widget)
 find_package(DDEShell REQUIRED)
@@ -24,10 +24,6 @@ add_library(ds-weather-applet SHARED
     src/chinacitydb.cpp
     src/worldcitydb.h
     src/worldcitydb.cpp
-    src/coordinatemap.h
-    src/coordinatemap.cpp
-    src/mappickerdialog.h
-    src/mappickerdialog.cpp
     src/worldcitydb.qrc
     src/locationsettingsdialog.h
     src/locationsettingsdialog.cpp
@@ -42,6 +38,7 @@ target_include_directories(ds-weather-applet PRIVATE
 )
 
 target_link_libraries(ds-weather-applet PRIVATE
+    Qt6::Concurrent
     Dde::Shell
     Qt6::Core
     Qt6::DBus
@@ -69,6 +66,7 @@ set(DS_WEATHER_QML_FILES
     ${CMAKE_CURRENT_SOURCE_DIR}/package/WeatherIcon.qml
 )
 set(DS_WEATHER_SOURCE_FILES
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/locationsettingsdialog.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/weatherapplet.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/weatherprovider.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/src/installprompt.cpp
@@ -215,4 +213,13 @@ if(BUILD_TESTING)
     )
     target_link_libraries(worldcitydb_tests PRIVATE Qt6::Core Qt6::Test)
     add_test(NAME worldcitydb_tests COMMAND worldcitydb_tests)
+
+    add_executable(location_tests tests/location_test.cpp)
+    target_include_directories(location_tests PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
+    target_link_libraries(location_tests PRIVATE ds-weather-applet Qt6::Network Qt6::Widgets Qt6::Test Dtk6::Widget)
+    if(Qt6Positioning_FOUND)
+        target_link_libraries(location_tests PRIVATE Qt6::Positioning)
+    endif()
+    add_test(NAME location_tests COMMAND location_tests)
+    set_tests_properties(location_tests PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen;LANGUAGE=en;LC_ALL=C.UTF-8")
 endif()

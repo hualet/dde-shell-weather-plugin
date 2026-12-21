@@ -83,11 +83,22 @@ WeatherApplet::showSettings ()
       return;
     }
 
-  saveLocationPreference (dialog.autoLocationEnabled (), dialog.manualCity (),
-                          dialog.manualLatitude (), dialog.manualLongitude (),
-                          dialog.manualCityTag (),
-                          dialog.manualCityLanguage (),
-                          dialog.manualCityNameCustomized ());
+  if (dialog.autoLocationEnabled ())
+    {
+      // Keep the last saved manual selection, including a coordinate pair.
+      saveLocationPreference (
+          true, m_weatherProvider->manualLocationCity (),
+          m_weatherProvider->manualLocationLatitude (),
+          m_weatherProvider->manualLocationLongitude (),
+          m_weatherProvider->manualLocationTag (),
+          m_weatherProvider->manualLocationLanguage (),
+          m_weatherProvider->manualLocationNameCustomized ());
+      return;
+    }
+  saveLocationPreference (
+      false, dialog.manualCity (), dialog.manualLatitude (),
+      dialog.manualLongitude (), dialog.manualCityTag (),
+      dialog.manualCityLanguage (), dialog.manualCityNameCustomized ());
 }
 
 QString
@@ -101,13 +112,10 @@ WeatherApplet::settingsGroupKey () const
 }
 
 void
-WeatherApplet::loadLocationPreference (bool *autoLocationEnabled,
-                                       QString *manualCity,
-                                       double *manualLatitude,
-                                       double *manualLongitude,
-                                       QString *manualCityTag,
-                                       QString *manualCityLanguage,
-                                       bool *manualCityNameCustomized) const
+WeatherApplet::loadLocationPreference (
+    bool *autoLocationEnabled, QString *manualCity, double *manualLatitude,
+    double *manualLongitude, QString *manualCityTag,
+    QString *manualCityLanguage, bool *manualCityNameCustomized) const
 {
   QSettings settings (QString::fromLatin1 (kSettingsOrganization),
                       QString::fromLatin1 (kSettingsApplication));
@@ -243,16 +251,16 @@ WeatherApplet::loadLocationPreference (bool *autoLocationEnabled,
 
       if (manualCityTag)
         {
-          *manualCityTag
-              = migratedValues.value (kManualCityTagKey).toString ().trimmed ();
+          *manualCityTag = migratedValues.value (kManualCityTagKey)
+                               .toString ()
+                               .trimmed ();
         }
 
       if (manualCityLanguage)
         {
-          *manualCityLanguage
-              = migratedValues.value (kManualCityLanguageKey)
-                    .toString ()
-                    .trimmed ();
+          *manualCityLanguage = migratedValues.value (kManualCityLanguageKey)
+                                    .toString ()
+                                    .trimmed ();
         }
 
       if (manualCityNameCustomized)
@@ -274,12 +282,14 @@ WeatherApplet::loadLocationPreference (bool *autoLocationEnabled,
       settings.setValue (
           kManualCityTagKey,
           migratedValues.value (kManualCityTagKey).toString ().trimmed ());
-      settings.setValue (
-          kManualCityLanguageKey,
-          migratedValues.value (kManualCityLanguageKey).toString ().trimmed ());
+      settings.setValue (kManualCityLanguageKey,
+                         migratedValues.value (kManualCityLanguageKey)
+                             .toString ()
+                             .trimmed ());
       settings.setValue (
           kManualCityNameCustomizedKey,
-          migratedValues.value (kManualCityNameCustomizedKey, false).toBool ());
+          migratedValues.value (kManualCityNameCustomizedKey, false)
+              .toBool ());
       settings.endGroup ();
       settings.sync ();
       return;
@@ -312,8 +322,7 @@ WeatherApplet::loadLocationPreference (bool *autoLocationEnabled,
 
   if (manualCityTag)
     {
-      *manualCityTag
-          = data.value (kManualCityTagKey).toString ().trimmed ();
+      *manualCityTag = data.value (kManualCityTagKey).toString ().trimmed ();
     }
 
   if (manualCityLanguage)
@@ -330,13 +339,10 @@ WeatherApplet::loadLocationPreference (bool *autoLocationEnabled,
 }
 
 void
-WeatherApplet::saveLocationPreference (bool autoLocationEnabled,
-                                       const QString &manualCity,
-                                       double manualLatitude,
-                                       double manualLongitude,
-                                       const QString &manualCityTag,
-                                       const QString &manualCityLanguage,
-                                       bool manualCityNameCustomized)
+WeatherApplet::saveLocationPreference (
+    bool autoLocationEnabled, const QString &manualCity, double manualLatitude,
+    double manualLongitude, const QString &manualCityTag,
+    const QString &manualCityLanguage, bool manualCityNameCustomized)
 {
   const QString normalizedTag = manualCityTag.trimmed ();
   const QString normalizedLanguage = manualCityLanguage.trimmed ();

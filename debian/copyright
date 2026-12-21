@@ -58,8 +58,3 @@ License: CC-BY-4.0
  International License (CC BY 4.0).
  .
  Full license text: https://creativecommons.org/licenses/by/4.0/legalcode
-
-Files: src/worldmap_offline_*.png
-Copyright: Natural Earth contributors
-License: public-domain
-Comment: Natural Earth 1:110m admin-0 countries data (https://www.naturalearthdata.com/).

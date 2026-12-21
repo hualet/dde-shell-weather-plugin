@@ -31,20 +31,12 @@
         <translation>Innstillinger for værplassering</translation>
     </message>
     <message>
-        <source>Choose whether the weather applet follows your current location or stays fixed on a city.</source>
-        <translation>Velg om værappleten skal følge den nåværende plasseringen din eller være låst til en by.</translation>
-    </message>
-    <message>
         <source>Locate</source>
         <translation>Finn plassering</translation>
     </message>
     <message>
         <source>Current city refreshed.</source>
         <translation>Gjeldende by er oppdatert.</translation>
-    </message>
-    <message>
-        <source>Current city filled in.</source>
-        <translation>Gjeldende by er fylt inn.</translation>
     </message>
     <message>
         <source>Automatic location</source>
@@ -103,7 +95,7 @@
         <translation>Skriv inn et visningsnavn</translation>
     </message>
     <message>
-        <source>City names are for reference only. Names for places outside the People's Republic of China or smaller cities may be inaccurate or fall back to the original or English name. You can edit the display name at any time; changing it does not affect weather lookup.</source>
+        <source>City names are for reference only. Names for places outside the People&apos;s Republic of China or smaller cities may be inaccurate or fall back to the original or English name. You can edit the display name at any time; changing it does not affect weather lookup.</source>
         <translation>Bynavn er kun til referanse. Navn på steder utenfor Folkerepublikken Kina eller mindre byer kan være unøyaktige eller falle tilbake til originalnavnet eller det engelske navnet. Du kan redigere visningsnavnet når som helst; endringen påvirker ikke værsøket.</translation>
     </message>
     <message>
@@ -123,28 +115,8 @@
         <translation>Skriv inn en gyldig breddegrad (-90 til 90) og lengdegrad (-180 til 180).</translation>
     </message>
     <message>
-        <source>No matching city found. Check the spelling, or fill in a custom city name and coordinates below.</source>
-        <translation>Fant ingen samsvarende by. Kontroller stavemåten eller fyll inn et egendefinert bynavn og koordinater nedenfor.</translation>
-    </message>
-    <message>
         <source>No translation is available for the current language; showing the original name. You can edit the display name above.</source>
         <translation>Det finnes ingen oversettelse for gjeldende språk; originalnavnet vises. Du kan redigere visningsnavnet ovenfor.</translation>
-    </message>
-    <message>
-        <source>Pick on map</source>
-        <translation>Velg på kart</translation>
-    </message>
-    <message>
-        <source>Hide map</source>
-        <translation>Skjul kart</translation>
-    </message>
-    <message>
-        <source>Click the map to pick coordinates</source>
-        <translation>Klikk på kartet for å velge koordinater</translation>
-    </message>
-    <message>
-        <source>Coordinates selected from the map.</source>
-        <translation>Koordinater valgt fra kartet.</translation>
     </message>
 </context>
 <context>
@@ -315,88 +287,6 @@ Oppdatert: %4</translation>
     <message>
         <source>Settings</source>
         <translation>Innstillinger</translation>
-    </message>
-</context>
-<context>
-    <name>MapPickerDialog</name>
-    <message>
-        <source>Select coordinates</source>
-        <translation>Velg koordinater</translation>
-    </message>
-    <message>
-        <source>Scroll to zoom, drag to pan, click to select a location. If the map has no detail when zoomed in, cancel and enter latitude and longitude manually.</source>
-        <translation>Rull for å zoome, dra for å panorere, klikk for å velge et sted. Hvis kartet mangler detaljer når du zoomer inn, avbryt og skriv inn bredde- og lengdegrad manuelt.</translation>
-    </message>
-    <message>
-        <source>Zoom out</source>
-        <translation>Zoom ut</translation>
-    </message>
-    <message>
-        <source>Zoom in</source>
-        <translation>Zoom inn</translation>
-    </message>
-    <message>
-        <source>Reset view</source>
-        <translation>Tilbakestill visning</translation>
-    </message>
-    <message>
-        <source>Cancel</source>
-        <translation>Avbryt</translation>
-    </message>
-    <message>
-        <source>Finish and exit</source>
-        <translation>Fullfør og avslutt</translation>
-    </message>
-    <message>
-        <source>No location selected</source>
-        <translation>Ingen plassering valgt</translation>
-    </message>
-    <message>
-        <source>Coordinates: %1, %2</source>
-        <translation>Koordinater: %1, %2</translation>
-    </message>
-    <message>
-        <source>Map source:</source>
-        <translation>Kartkilde:</translation>
-    </message>
-    <message>
-        <source>Esri Street Map</source>
-        <translation>Esri gatekart</translation>
-    </message>
-    <message>
-        <source>Esri Topo Map</source>
-        <translation>Esri topografisk kart</translation>
-    </message>
-    <message>
-        <source>OpenStreetMap</source>
-        <translation>OpenStreetMap</translation>
-    </message>
-    <message>
-        <source>Custom tiles</source>
-        <translation>Egendefinerte fliser</translation>
-    </message>
-    <message>
-        <source>Custom tile source</source>
-        <translation>Egendefinert fliskilde</translation>
-    </message>
-    <message>
-        <source>Tile URL template</source>
-        <translation>URL-mal for fliser</translation>
-    </message>
-    <message>
-        <source>Tile attribution</source>
-        <translation>Flisattribusjon</translation>
-    </message>
-    <message>
-        <source>Tile URL must contain {z}, {x} and {y} placeholders.</source>
-        <translation>Flis-URL-en må inneholde plassholderne {z}, {x} og {y}.</translation>
-    </message>
-</context>
-<context>
-    <name>CoordinateMapWidget</name>
-    <message>
-        <source>Loading map...</source>
-        <translation>Laster inn kart...</translation>
     </message>
 </context>
 </TS>

@@ -96,7 +96,7 @@ python3 -m pip install pypinyin==0.55.0 opencc-python-reimplemented
 python3 scripts/generate_china_cities.py
 ```
 
-## 世界城市库与离线地图
+## 世界城市库
 
 - `WorldCityDb` 从 GeoNames 数据生成 `src/worldcities.bin.z`（Qt qCompress 格式，运行时解压加载），生成脚本为 `scripts/generate_world_cities.py`。
 - 纳入规则：各国首都和一级行政中心（`PPLC` / `PPLA`）、人口 ≥ 10 万的城市，以及 `cities500` 中带有插件支持语言译名的城市；中国大陆、香港、澳门、台湾由 `ChinaCityDb` 覆盖，不重复收录。
@@ -112,17 +112,7 @@ python3 -m pip install opencc-python-reimplemented
 GEONAMES_CACHE_DIR=/path/to/cache python3 scripts/generate_world_cities.py
 ```
 
-- 简繁中文名称和其他多语言名称都在生成阶段写入数据库，运行时不依赖 OpenCC、translate-shell 或翻译 API；插件打包也不新增运行时依赖。
-- 地图选点界面采用 Web Mercator 投影，支持缩放（1–19 级）、拖动平移、点击选择坐标，右下角提供“完成并退出/取消”按钮。
-- 地图选点界面底部提供地图源下拉框，选择会保存到插件 QSettings（`mapTileProvider`、`mapCustomTileUrl`、`mapCustomTileAttribution`）：
-  - **Esri 街道地图**：World Street Map CDN，失败时回退 OpenStreetMap
-  - **Esri 地形地图**：World Topo Map CDN，失败时回退 OpenStreetMap
-  - **OpenStreetMap**：官方瓦片 `https://tile.openstreetmap.org/{z}/{x}/{y}.png`
-  - **自定义瓦片**：输入 URL 模板（必须包含 `{z}`、`{x}`、`{y}`，可选 `{s}` 子域占位符）和署名，用于自建/国内瓦片服务；失败时回退 OpenStreetMap
-- 如果尚未保存过地图源选择，且设置了 `DS_WEATHER_TILE_URL`，则默认使用该自定义源；其署名可用 `DS_WEATHER_TILE_ATTRIBUTION` 覆盖。
-- 地图右下角会根据实际使用的瓦片源显示署名；插件按需缓存最近使用的瓦片到内存。
-- 内置轻量离线世界底图 `worldmap_offline_{en,zh_hans,zh_hant}.png`（Natural Earth 1:110m 国家边界与国名，public domain），仅在当前视图所有在线瓦片请求都失败、且没有瓦片仍在加载时作为底图显示；加载中显示“正在加载地图…”，不会用离线底图遮盖或闪烁替代在线瓦片。
-- 地图瓦片需要网络连接；如果放大后仍缺少细节或离线，界面提示用户取消地图后直接手动填写经纬度。
+- 简繁中文名称和其他多语言名称都在生成阶段写入数据库，运行时不依赖 OpenCC、translate-shell 或翻译 API；搜索和按标签查找通过 Qt Concurrent 在线程池中执行。两份本地库都未命中时才向 Open-Meteo 请求搜索结果。
 - 如果城市名称缺失当前语言译名，界面会回退到英文/原文名称并提示用户可手动编辑显示名称；修改显示名称不会改变天气查询使用的坐标和 `tag`。
 
 ## 相关入口

@@ -31,20 +31,12 @@
         <translation>إعدادات موقع الطقس</translation>
     </message>
     <message>
-        <source>Choose whether the weather applet follows your current location or stays fixed on a city.</source>
-        <translation>اختر ما إذا كان تطبيق الطقس يتبع موقعك الحالي أو يبقى ثابتًا على مدينة محددة.</translation>
-    </message>
-    <message>
         <source>Locate</source>
         <translation>تحديد الموقع</translation>
     </message>
     <message>
         <source>Current city refreshed.</source>
         <translation>تم تحديث المدينة الحالية.</translation>
-    </message>
-    <message>
-        <source>Current city filled in.</source>
-        <translation>تم ملء المدينة الحالية.</translation>
     </message>
     <message>
         <source>Automatic location</source>
@@ -103,7 +95,7 @@
         <translation>أدخل اسم عرض</translation>
     </message>
     <message>
-        <source>City names are for reference only. Names for places outside the People's Republic of China or smaller cities may be inaccurate or fall back to the original or English name. You can edit the display name at any time; changing it does not affect weather lookup.</source>
+        <source>City names are for reference only. Names for places outside the People&apos;s Republic of China or smaller cities may be inaccurate or fall back to the original or English name. You can edit the display name at any time; changing it does not affect weather lookup.</source>
         <translation>أسماء المدن للإشارة فقط. قد تكون أسماء الأماكن خارج جمهورية الصين الشعبية أو المدن الأصغر غير دقيقة أو تعود إلى الاسم الأصلي أو الإنجليزي. يمكنك تعديل اسم العرض في أي وقت؛ لن يؤثر التعديل على البحث عن الطقس.</translation>
     </message>
     <message>
@@ -123,28 +115,8 @@
         <translation>أدخل خط عرض صالحًا (-90 إلى 90) وخط طول (-180 إلى 180).</translation>
     </message>
     <message>
-        <source>No matching city found. Check the spelling, or fill in a custom city name and coordinates below.</source>
-        <translation>لم يتم العثور على مدينة مطابقة. تحقق من الإملاء، أو أدخل اسم مدينة وإحداثيات مخصصة أدناه.</translation>
-    </message>
-    <message>
         <source>No translation is available for the current language; showing the original name. You can edit the display name above.</source>
         <translation>لا تتوفر ترجمة للغة الحالية؛ يتم عرض الاسم الأصلي. يمكنك تعديل اسم العرض أعلاه.</translation>
-    </message>
-    <message>
-        <source>Pick on map</source>
-        <translation>اختيار من الخريطة</translation>
-    </message>
-    <message>
-        <source>Hide map</source>
-        <translation>إخفاء الخريطة</translation>
-    </message>
-    <message>
-        <source>Click the map to pick coordinates</source>
-        <translation>انقر على الخريطة لاختيار الإحداثيات</translation>
-    </message>
-    <message>
-        <source>Coordinates selected from the map.</source>
-        <translation>تم اختيار الإحداثيات من الخريطة.</translation>
     </message>
 </context>
 <context>
@@ -315,88 +287,6 @@ Updated: %4</source>
     <message>
         <source>Settings</source>
         <translation>الإعدادات</translation>
-    </message>
-</context>
-<context>
-    <name>MapPickerDialog</name>
-    <message>
-        <source>Select coordinates</source>
-        <translation>اختر الإحداثيات</translation>
-    </message>
-    <message>
-        <source>Scroll to zoom, drag to pan, click to select a location. If the map has no detail when zoomed in, cancel and enter latitude and longitude manually.</source>
-        <translation>مرر للتمرير للتكبير، واسحب للتنقل، وانقر لاختيار موقع. إذا لم تعرض الخريطة تفاصيل عند التكبير، فألغِ وأدخل خط الطول وخط العرض يدويًا.</translation>
-    </message>
-    <message>
-        <source>Zoom out</source>
-        <translation>تصغير</translation>
-    </message>
-    <message>
-        <source>Zoom in</source>
-        <translation>تكبير</translation>
-    </message>
-    <message>
-        <source>Reset view</source>
-        <translation>إعادة تعيين العرض</translation>
-    </message>
-    <message>
-        <source>Cancel</source>
-        <translation>إلغاء</translation>
-    </message>
-    <message>
-        <source>Finish and exit</source>
-        <translation>إنهاء والخروج</translation>
-    </message>
-    <message>
-        <source>No location selected</source>
-        <translation>لم يتم اختيار موقع</translation>
-    </message>
-    <message>
-        <source>Coordinates: %1, %2</source>
-        <translation>الإحداثيات: %1، %2</translation>
-    </message>
-    <message>
-        <source>Map source:</source>
-        <translation>مصدر الخريطة:</translation>
-    </message>
-    <message>
-        <source>Esri Street Map</source>
-        <translation>خريطة Esri للشوارع</translation>
-    </message>
-    <message>
-        <source>Esri Topo Map</source>
-        <translation>خريطة Esri الطبوغرافية</translation>
-    </message>
-    <message>
-        <source>OpenStreetMap</source>
-        <translation>OpenStreetMap</translation>
-    </message>
-    <message>
-        <source>Custom tiles</source>
-        <translation>بلاطات مخصصة</translation>
-    </message>
-    <message>
-        <source>Custom tile source</source>
-        <translation>مصدر بلاطات مخصص</translation>
-    </message>
-    <message>
-        <source>Tile URL template</source>
-        <translation>قالب عنوان URL للبلاطات</translation>
-    </message>
-    <message>
-        <source>Tile attribution</source>
-        <translation>إسناد البلاطات</translation>
-    </message>
-    <message>
-        <source>Tile URL must contain {z}, {x} and {y} placeholders.</source>
-        <translation>يجب أن يحتوي عنوان URL للبلاطات على العناصر النائبة {z} و{x} و{y}.</translation>
-    </message>
-</context>
-<context>
-    <name>CoordinateMapWidget</name>
-    <message>
-        <source>Loading map...</source>
-        <translation>جارٍ تحميل الخريطة...</translation>
     </message>
 </context>
 </TS>

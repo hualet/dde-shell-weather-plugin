@@ -31,20 +31,12 @@
         <translation>Impostazioni posizione meteo</translation>
     </message>
     <message>
-        <source>Choose whether the weather applet follows your current location or stays fixed on a city.</source>
-        <translation>Scegli se l’applet meteo deve seguire la tua posizione attuale o restare fissata su una città.</translation>
-    </message>
-    <message>
         <source>Locate</source>
         <translation>Localizza</translation>
     </message>
     <message>
         <source>Current city refreshed.</source>
         <translation>Città attuale aggiornata.</translation>
-    </message>
-    <message>
-        <source>Current city filled in.</source>
-        <translation>Città attuale inserita.</translation>
     </message>
     <message>
         <source>Automatic location</source>
@@ -88,7 +80,7 @@
     </message>
     <message>
         <source>No matching city found. Check the spelling.</source>
-        <translation>Nessuna città corrispondente trovata. Controlla l'ortografia.</translation>
+        <translation>Nessuna città corrispondente trovata. Controlla l&apos;ortografia.</translation>
     </message>
     <message>
         <source>Search city</source>
@@ -103,7 +95,7 @@
         <translation>Inserisci un nome visualizzato</translation>
     </message>
     <message>
-        <source>City names are for reference only. Names for places outside the People's Republic of China or smaller cities may be inaccurate or fall back to the original or English name. You can edit the display name at any time; changing it does not affect weather lookup.</source>
+        <source>City names are for reference only. Names for places outside the People&apos;s Republic of China or smaller cities may be inaccurate or fall back to the original or English name. You can edit the display name at any time; changing it does not affect weather lookup.</source>
         <translation>I nomi delle città sono solo di riferimento. I nomi di luoghi al di fuori della Repubblica Popolare Cinese o di città più piccole possono essere imprecisi o ricadere sul nome originale o inglese. Puoi modificare il nome visualizzato in qualsiasi momento; la modifica non influisce sulla ricerca del meteo.</translation>
     </message>
     <message>
@@ -123,28 +115,8 @@
         <translation>Inserisci una latitudine valida (-90 a 90) e una longitudine (-180 a 180).</translation>
     </message>
     <message>
-        <source>No matching city found. Check the spelling, or fill in a custom city name and coordinates below.</source>
-        <translation>Nessuna città corrispondente trovata. Controlla l'ortografia o inserisci di seguito un nome di città e coordinate personalizzati.</translation>
-    </message>
-    <message>
         <source>No translation is available for the current language; showing the original name. You can edit the display name above.</source>
         <translation>Nessuna traduzione disponibile per la lingua corrente; viene mostrato il nome originale. Puoi modificare il nome visualizzato sopra.</translation>
-    </message>
-    <message>
-        <source>Pick on map</source>
-        <translation>Scegli sulla mappa</translation>
-    </message>
-    <message>
-        <source>Hide map</source>
-        <translation>Nascondi mappa</translation>
-    </message>
-    <message>
-        <source>Click the map to pick coordinates</source>
-        <translation>Fai clic sulla mappa per scegliere le coordinate</translation>
-    </message>
-    <message>
-        <source>Coordinates selected from the map.</source>
-        <translation>Coordinate selezionate dalla mappa.</translation>
     </message>
 </context>
 <context>
@@ -315,88 +287,6 @@ Aggiornato: %4</translation>
     <message>
         <source>Settings</source>
         <translation>Impostazioni</translation>
-    </message>
-</context>
-<context>
-    <name>MapPickerDialog</name>
-    <message>
-        <source>Select coordinates</source>
-        <translation>Seleziona coordinate</translation>
-    </message>
-    <message>
-        <source>Scroll to zoom, drag to pan, click to select a location. If the map has no detail when zoomed in, cancel and enter latitude and longitude manually.</source>
-        <translation>Scorri per zoomare, trascina per spostarti, fai clic per selezionare una posizione. Se la mappa non mostra dettagli quando ingrandisci, annulla e inserisci manualmente latitudine e longitudine.</translation>
-    </message>
-    <message>
-        <source>Zoom out</source>
-        <translation>Riduci zoom</translation>
-    </message>
-    <message>
-        <source>Zoom in</source>
-        <translation>Aumenta zoom</translation>
-    </message>
-    <message>
-        <source>Reset view</source>
-        <translation>Reimposta vista</translation>
-    </message>
-    <message>
-        <source>Cancel</source>
-        <translation>Annulla</translation>
-    </message>
-    <message>
-        <source>Finish and exit</source>
-        <translation>Fine ed esci</translation>
-    </message>
-    <message>
-        <source>No location selected</source>
-        <translation>Nessuna posizione selezionata</translation>
-    </message>
-    <message>
-        <source>Coordinates: %1, %2</source>
-        <translation>Coordinate: %1, %2</translation>
-    </message>
-    <message>
-        <source>Map source:</source>
-        <translation>Origine mappa:</translation>
-    </message>
-    <message>
-        <source>Esri Street Map</source>
-        <translation>Mappa stradale Esri</translation>
-    </message>
-    <message>
-        <source>Esri Topo Map</source>
-        <translation>Mappa topografica Esri</translation>
-    </message>
-    <message>
-        <source>OpenStreetMap</source>
-        <translation>OpenStreetMap</translation>
-    </message>
-    <message>
-        <source>Custom tiles</source>
-        <translation>Tile personalizzate</translation>
-    </message>
-    <message>
-        <source>Custom tile source</source>
-        <translation>Origine tile personalizzata</translation>
-    </message>
-    <message>
-        <source>Tile URL template</source>
-        <translation>Modello URL tile</translation>
-    </message>
-    <message>
-        <source>Tile attribution</source>
-        <translation>Attribuzione tile</translation>
-    </message>
-    <message>
-        <source>Tile URL must contain {z}, {x} and {y} placeholders.</source>
-        <translation>L'URL delle tile deve contenere i segnaposto {z}, {x} e {y}.</translation>
-    </message>
-</context>
-<context>
-    <name>CoordinateMapWidget</name>
-    <message>
-        <source>Loading map...</source>
-        <translation>Caricamento mappa...</translation>
     </message>
 </context>
 </TS>

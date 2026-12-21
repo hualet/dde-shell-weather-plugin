@@ -31,20 +31,12 @@
         <translation>Configuración de ubicación del tiempo</translation>
     </message>
     <message>
-        <source>Choose whether the weather applet follows your current location or stays fixed on a city.</source>
-        <translation>Elija si el applet del tiempo sigue su ubicación actual o permanece fijo en una ciudad.</translation>
-    </message>
-    <message>
         <source>Locate</source>
         <translation>Localizar</translation>
     </message>
     <message>
         <source>Current city refreshed.</source>
         <translation>Ciudad actual actualizada.</translation>
-    </message>
-    <message>
-        <source>Current city filled in.</source>
-        <translation>Ciudad actual completada.</translation>
     </message>
     <message>
         <source>Automatic location</source>
@@ -103,7 +95,7 @@
         <translation>Introduzca un nombre mostrado</translation>
     </message>
     <message>
-        <source>City names are for reference only. Names for places outside the People's Republic of China or smaller cities may be inaccurate or fall back to the original or English name. You can edit the display name at any time; changing it does not affect weather lookup.</source>
+        <source>City names are for reference only. Names for places outside the People&apos;s Republic of China or smaller cities may be inaccurate or fall back to the original or English name. You can edit the display name at any time; changing it does not affect weather lookup.</source>
         <translation>Los nombres de ciudades son solo de referencia. Los nombres de lugares fuera de la República Popular China o de ciudades más pequeñas pueden ser inexactos o recurrir al nombre original o en inglés. Puede editar el nombre mostrado en cualquier momento; cambiarlo no afecta a la búsqueda del tiempo.</translation>
     </message>
     <message>
@@ -123,28 +115,8 @@
         <translation>Introduzca una latitud válida (-90 a 90) y una longitud (-180 a 180).</translation>
     </message>
     <message>
-        <source>No matching city found. Check the spelling, or fill in a custom city name and coordinates below.</source>
-        <translation>No se encontró ninguna ciudad coincidente. Compruebe la ortografía o introduzca abajo un nombre de ciudad y coordenadas personalizados.</translation>
-    </message>
-    <message>
         <source>No translation is available for the current language; showing the original name. You can edit the display name above.</source>
         <translation>No hay traducción disponible para el idioma actual; se muestra el nombre original. Puede editar el nombre mostrado arriba.</translation>
-    </message>
-    <message>
-        <source>Pick on map</source>
-        <translation>Elegir en el mapa</translation>
-    </message>
-    <message>
-        <source>Hide map</source>
-        <translation>Ocultar mapa</translation>
-    </message>
-    <message>
-        <source>Click the map to pick coordinates</source>
-        <translation>Haga clic en el mapa para elegir las coordenadas</translation>
-    </message>
-    <message>
-        <source>Coordinates selected from the map.</source>
-        <translation>Coordenadas seleccionadas del mapa.</translation>
     </message>
 </context>
 <context>
@@ -315,88 +287,6 @@ Actualizado: %4</translation>
     <message>
         <source>Settings</source>
         <translation>Ajustes</translation>
-    </message>
-</context>
-<context>
-    <name>MapPickerDialog</name>
-    <message>
-        <source>Select coordinates</source>
-        <translation>Seleccionar coordenadas</translation>
-    </message>
-    <message>
-        <source>Scroll to zoom, drag to pan, click to select a location. If the map has no detail when zoomed in, cancel and enter latitude and longitude manually.</source>
-        <translation>Desplácese para ampliar, arrastre para desplazarse y haga clic para seleccionar una ubicación. Si el mapa no muestra detalles al ampliar, cancele e introduzca la latitud y la longitud manualmente.</translation>
-    </message>
-    <message>
-        <source>Zoom out</source>
-        <translation>Alejar</translation>
-    </message>
-    <message>
-        <source>Zoom in</source>
-        <translation>Acercar</translation>
-    </message>
-    <message>
-        <source>Reset view</source>
-        <translation>Restablecer vista</translation>
-    </message>
-    <message>
-        <source>Cancel</source>
-        <translation>Cancelar</translation>
-    </message>
-    <message>
-        <source>Finish and exit</source>
-        <translation>Finalizar y salir</translation>
-    </message>
-    <message>
-        <source>No location selected</source>
-        <translation>Ninguna ubicación seleccionada</translation>
-    </message>
-    <message>
-        <source>Coordinates: %1, %2</source>
-        <translation>Coordenadas: %1, %2</translation>
-    </message>
-    <message>
-        <source>Map source:</source>
-        <translation>Fuente del mapa:</translation>
-    </message>
-    <message>
-        <source>Esri Street Map</source>
-        <translation>Mapa de calles de Esri</translation>
-    </message>
-    <message>
-        <source>Esri Topo Map</source>
-        <translation>Mapa topográfico de Esri</translation>
-    </message>
-    <message>
-        <source>OpenStreetMap</source>
-        <translation>OpenStreetMap</translation>
-    </message>
-    <message>
-        <source>Custom tiles</source>
-        <translation>Mosaicos personalizados</translation>
-    </message>
-    <message>
-        <source>Custom tile source</source>
-        <translation>Fuente de mosaicos personalizada</translation>
-    </message>
-    <message>
-        <source>Tile URL template</source>
-        <translation>Plantilla de URL de mosaicos</translation>
-    </message>
-    <message>
-        <source>Tile attribution</source>
-        <translation>Atribución de mosaicos</translation>
-    </message>
-    <message>
-        <source>Tile URL must contain {z}, {x} and {y} placeholders.</source>
-        <translation>La URL de los mosaicos debe contener los marcadores {z}, {x} y {y}.</translation>
-    </message>
-</context>
-<context>
-    <name>CoordinateMapWidget</name>
-    <message>
-        <source>Loading map...</source>
-        <translation>Cargando mapa...</translation>
     </message>
 </context>
 </TS>
